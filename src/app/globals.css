@@ -1,0 +1,716 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Sistema visual de Valtus
+
+   Oscuro, pero azul profundo y no negro: el negro puro se lee severo y
+   plano. Las superficies son vidrio translúcido sobre ese fondo, las
+   esquinas son generosas y los acentos son los azules del logo de Valtus
+   (marino #142041 y petróleo #085682), aclarados para que se lean sobre el
+   fondo oscuro.
+
+   Los nombres siguen la convención de Tailwind 4: lo que se declara acá
+   con el prefijo --color- queda como clase (bg-superficie, text-texto-2…).
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* Fondos: azul muy oscuro, de la familia del marino de la marca */
+  --color-fondo: #060a18;
+  --color-fondo-2: #0a1024;
+  --color-superficie: #111733;
+  --color-superficie-2: #171e3d;
+  --color-superficie-3: #1f2750;
+
+  /* Líneas: casi siempre blanco con muy poca opacidad */
+  --color-linea: #1b2342;
+  --color-linea-2: #27315a;
+  --color-linea-3: #3a4578;
+
+  /* Texto */
+  --color-texto: #ffffff;
+  --color-texto-2: #a8aece;
+  --color-texto-3: #7f87b0;
+
+  /* Marca */
+  --color-marca: #1089c6;
+  --color-marca-2: #4fb4ee;
+  --color-marca-3: #9bd3f6;
+  --color-cian: #3fc8e4;
+
+  /* Estados */
+  --color-ok: #3dd68c;
+  --color-alerta: #f5a524;
+  --color-error: #f2707a;
+
+  /* Esquinas: generosas. Es lo que más cambia la sensación del sitio. */
+  --radius-tarjeta: 24px;
+  --radius-bloque: 32px;
+
+  /* Solo los usa el back office (/interno). Ver el bloque del final. */
+  --color-marca-oscura: #085682;
+  --color-marca-suave: #e3f1fa;
+  --color-ok-suave: #e3f6ee;
+  --color-alerta-suave: #fdf1d9;
+  --color-error-suave: #fdebee;
+  --color-info: #2a5fc7;
+  --color-info-suave: #e6eefc;
+
+  /* Tipografías: las inyecta layout.tsx con next/font */
+  --font-display: var(--fuente-display), system-ui, sans-serif;
+  --font-sans: var(--fuente-cuerpo), system-ui, sans-serif;
+  --font-mono: var(--fuente-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* El encabezado queda fijo arriba: sin este margen, al saltar a una
+       sección desde el menú el título queda tapado detrás de la barra. */
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-fondo);
+    color: var(--color-texto-2);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    color: #fff;
+    text-wrap: balance;
+  }
+
+  /* El foco tiene que verse: hay gente que navega todo el sitio con el teclado */
+  :focus-visible {
+    outline: 2px solid var(--color-marca-2);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Contenedor de ancho fijo, igual en todas las secciones */
+  .contenedor {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  /* Rótulo chico en monoespaciada que encabeza cada sección */
+  .rotulo {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-marca-2);
+  }
+
+  /* Superficie de vidrio: lo que reemplaza a las cajas sólidas y planas */
+  .vidrio {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-tarjeta);
+  }
+
+  /* El desenfoque de lo que hay detrás es lo más caro de pintar mientras se
+     scrollea. Lo tenían más de cuarenta tarjetas apoyadas sobre un fondo
+     liso, donde no cambia nada a la vista y sí traba el scroll en máquinas
+     comunes. Ahora lo lleva solo lo que flota sobre una foto. */
+  .con-desenfoque {
+    backdrop-filter: blur(12px);
+  }
+
+  .vidrio-marca {
+    background:
+      linear-gradient(145deg, rgba(16, 137, 198, 0.16), rgba(63, 200, 228, 0.05) 60%, transparent),
+      rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(79, 180, 238, 0.32);
+    border-radius: var(--radius-tarjeta);
+  }
+
+  /* El gradiente de marca: de celeste a marino. Se usa en el botón principal y
+     en una palabra del titular, nunca en bloques grandes de texto. */
+  .degradado {
+    background-image: linear-gradient(96deg, #18a0dc 0%, #0b6aa3 55%, #173f86 100%);
+  }
+
+  .texto-degradado {
+    background-image: linear-gradient(96deg, var(--color-cian) 4%, var(--color-marca-2) 60%, #6d9bf5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Botones en pastilla: es la forma que más separa un sitio moderno de uno
+     que parece un panel de administración. */
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    padding-inline: 1.9rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.98rem;
+    transition: 0.2s;
+  }
+
+  .boton-primario {
+    color: #fff;
+    box-shadow: 0 10px 30px -12px rgba(16, 137, 198, 0.9);
+  }
+  .boton-primario:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 38px -12px rgba(16, 137, 198, 0.95);
+  }
+
+  .boton-secundario {
+    color: var(--color-texto);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .boton-secundario:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Resplandor de fondo: da profundidad sin cargar la página de imágenes. */
+  .aura {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 999px;
+    filter: blur(90px);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Movimiento
+
+   Todo acá es CSS: no entra ninguna librería de animación. La referencia usa
+   siete (GSAP, AOS, WOW, Swiper…) y son casi 400 KB que el cliente paga en
+   datos antes de ver la primera palabra. Lo mismo se consigue con keyframes
+   y un observador de scroll de veinte líneas.
+
+   Regla: nada de esto es necesario para entender la página. Si el visitante
+   pidió menos movimiento en su sistema, se apaga entero (el bloque de
+   prefers-reduced-motion de más arriba) y la página sigue completa.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+@keyframes derivar {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.12); }
+  66% { transform: translate(-30px, 25px) scale(0.92); }
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes latir {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.35); }
+}
+
+/* Acercamiento lentísimo sobre las fotos: no se nota mirando, se nota si se
+   saca la animación. Diez segundos y un 6% de escala. */
+@keyframes acercar {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+/* El destello que cruza el botón principal al pasar el mouse. */
+@keyframes destello {
+  to { left: 140%; }
+}
+
+@keyframes marquesina {
+  to { transform: translateX(-50%); }
+}
+
+.flotar { animation: flotar 7s ease-in-out infinite; }
+.flotar-lento { animation: flotar 11s ease-in-out infinite; }
+.derivar { animation: derivar 22s ease-in-out infinite; will-change: transform; }
+.girar-lento { animation: girar 34s linear infinite; }
+.latir { animation: latir 2.4s ease-in-out infinite; }
+
+@layer components {
+  /* Aparición al entrar en pantalla. El estado inicial lo pone el componente
+     CSS desde el primer pintado (sin parpadeo) y lo saca el observador. Si el
+     JavaScript no corre, el <noscript> del layout lo anula y el contenido se ve
+     igual: la animación nunca puede esconder información. */
+  [data-revelar] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [data-revelar][data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Las tarjetas se levantan apenas y encienden el borde. */
+  .vidrio,
+  .vidrio-marca {
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+  .vidrio-interactivo:hover {
+    transform: translateY(-5px);
+    border-color: rgba(79, 180, 238, 0.45);
+    background-color: rgba(255, 255, 255, 0.07);
+  }
+
+  /* Destello sobre el botón principal. */
+  .boton-primario {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .boton-primario::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -60%;
+    z-index: -1;
+    height: 100%;
+    width: 45%;
+    transform: skewX(-22deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  }
+  .boton-primario:hover::after {
+    animation: destello 0.75s ease;
+  }
+
+  .marquesina-pista {
+    display: flex;
+    width: max-content;
+    animation: marquesina 38s linear infinite;
+  }
+  .marquesina:hover .marquesina-pista {
+    animation-play-state: paused;
+  }
+
+  /* Máscara de los bordes de la marquesina: las marcas entran y salen
+     desvaneciéndose en vez de cortarse contra el borde de la pantalla. */
+  .marquesina {
+    /* overflow oculto, no solo la mascara: la mascara tapa a la vista pero la
+       pista mide mas que la pantalla igual, y eso agrega barra horizontal. */
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  }
+}
+
+/* El trazo que viaja por las líneas del circuito. pathLength=100 en el SVG
+   hace que la cuenta sea en porcentaje del largo de la curva, así que el guión
+   mide siempre lo mismo aunque la curva sea más larga o más corta. */
+@keyframes fluir {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: -8; }
+}
+
+.circuito-flujo {
+  stroke-dasharray: 8 92;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+  animation: fluir 3.2s linear infinite;
+}
+
+/* El panel de la seccion Experiencia se vuelve a montar al cambiar de solapa
+   (lleva key), asi que esta animacion corre de nuevo en cada cambio. */
+@keyframes entradaPanel {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.entrada-panel {
+  animation: entradaPanel 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   El circuito se dibuja con el scroll
+
+   No es "aparece cuando entra en pantalla": el avance de la animación está
+   atado a la posición del scroll. El visitante mueve el dedo y empuja una
+   venta por el sistema — entra por los canales, pasa por el centro, sale a
+   stock, caja, facturación, logística y pauta. Si scrollea para atrás, la
+   venta vuelve atrás.
+
+   Es la única sección del sitio con este efecto, a propósito: acá el
+   movimiento explica el argumento. En el resto sería decoración, y decoración
+   que encima cuesta altura de página.
+
+   Todo con CSS nativo (`animation-timeline`), que corre en el compositor del
+   navegador. La referencia que miramos usa siete librerías para esto mismo:
+   son casi 400 KB que el visitante paga en datos antes de leer una palabra.
+
+   Dos salvaguardas, como con el resto de las animaciones:
+    · navegador sin soporte  -> queda el recorrido en bucle de siempre;
+    · el visitante pidió menos movimiento -> el circuito se ve dibujado entero.
+   En los dos casos la información está completa.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@keyframes dibujarTrazo {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes encender {
+  from { opacity: 0.22; }
+  to { opacity: 1; }
+}
+
+@keyframes crecerLinea {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+/* La línea que une las cuatro etapas de un proyecto integral: se llena de
+   izquierda a derecha. Usa el mismo reloj que el circuito (.circuito-escena). */
+@keyframes avanzarEtapas {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@supports (animation-timeline: view()) {
+  /* El reloj de la escena: arranca cuando el diagrama asoma por abajo de la
+     pantalla y termina cuando sale por arriba. Los hijos se cuelgan de él. */
+  .circuito-escena {
+    view-timeline-name: --circuito;
+    view-timeline-axis: block;
+  }
+
+  /* Cada trazo y cada caja entran en su propio tramo del recorrido: eso es lo
+     que hace la cascada de izquierda a derecha. El tramo lo fija el componente
+     con --desde y --hasta, porque depende de qué lugar ocupa en la secuencia. */
+  .circuito-escena .circuito-flujo {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: dibujarTrazo linear both;
+    animation-timeline: --circuito;
+    animation-range: var(--desde, cover 20%) var(--hasta, cover 55%);
+  }
+
+  .circuito-nodo {
+    opacity: 0.22;
+    animation: encender linear both;
+    animation-timeline: --circuito;
+    animation-range: var(--desde, cover 20%) var(--hasta, cover 55%);
+  }
+
+  /* En el teléfono el diagrama es vertical: las dos líneas que unen los
+     bloques crecen de arriba hacia abajo con el scroll. */
+  .circuito-linea {
+    transform-origin: top;
+    animation: crecerLinea linear both;
+    animation-timeline: --circuito;
+    animation-range: var(--desde, cover 25%) var(--hasta, cover 50%);
+  }
+
+  .etapas-avance {
+    transform-origin: left;
+    animation: avanzarEtapas linear both;
+    animation-timeline: --circuito;
+    animation-range: var(--desde, cover 16%) var(--hasta, cover 44%);
+  }
+}
+
+/* Menos movimiento: el circuito queda dibujado entero y quieto. No se pierde
+   nada, porque la información del diagrama son las cajas y las líneas, no el
+   movimiento. */
+@media (prefers-reduced-motion: reduce) {
+  .circuito-escena .circuito-flujo {
+    animation: none !important;
+    stroke-dasharray: 100 !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .circuito-nodo {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  .circuito-linea,
+  .etapas-avance {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Logos de otras empresas: todos en blanco. Cada uno con su color y su fondo
+   se pelean entre sí y con la página; en un solo tono se leen como conjunto.
+   El filtro pinta de blanco todo lo que no sea transparente, así que el
+   archivo tiene que venir con fondo transparente. */
+.logo-blanco {
+  filter: brightness(0) invert(1);
+  opacity: 0.82;
+  transition: opacity 0.2s;
+}
+.logo-blanco:hover {
+  opacity: 1;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   El antes y después se transforma con el scroll
+
+   Cada renglón tiene su propio reloj (`view()`): cuando el renglón pasa por
+   el medio de la pantalla, primero se tacha el "antes" y enseguida se
+   enciende el "después". No suma altura: usa el scroll que ya existe.
+
+   Sin soporte o con "menos movimiento", la tabla queda como estaba: el antes
+   apagado, el después en blanco, todo legible.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@keyframes tacharAntes {
+  from {
+    text-decoration-color: transparent;
+    opacity: 1;
+  }
+  to {
+    text-decoration-color: currentColor;
+    opacity: 0.62;
+  }
+}
+
+@keyframes encenderDespues {
+  from {
+    opacity: 0.28;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .par-antes {
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+    text-decoration-color: transparent;
+    animation: tacharAntes linear both;
+    animation-timeline: view();
+    animation-range: cover 26% cover 38%;
+  }
+
+  .par-despues > * {
+    animation: encenderDespues linear both;
+    animation-timeline: view();
+    animation-range: cover 30% cover 44%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .par-antes,
+  .par-despues > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* La entrada de la portada es CSS puro, sin esperar al JavaScript.
+   El resto de la pagina se revela con un observador de scroll, que necesita
+   que el JavaScript haya cargado. En la portada eso dejaba la bajada y el boton
+   principal invisibles hasta ese momento: en un celular lento, un par de
+   segundos de portada sin boton. Esto arranca apenas se pinta la pagina. */
+@keyframes entrada {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.entrada {
+  animation: entrada 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Los logos de filas secundarias (la cinta de integraciones, el pie del
+   contacto) van más apagados, a la par del texto que los rodea. */
+.logo-tenue {
+  opacity: 0.55;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Back office (/interno)
+
+   Vive en la misma aplicación que la web, pero es otra cosa: la web es una
+   vidriera oscura; esto es una herramienta para trabajar todo el día leyendo
+   listas, y eso cansa menos sobre fondo claro.
+
+   Cómo conviven sin pisarse: todas las pantallas del back office están
+   envueltas en un bloque con la clase `interno` (src/app/interno/layout.tsx).
+   Adentro de ese bloque, los mismos nombres de color (fondo, texto, línea…)
+   valen otra cosa. No hay una segunda hoja de estilos ni clases duplicadas:
+   `bg-fondo` es azul noche en la web y gris claro acá.
+
+   Las clases propias del back office llevan "i" adelante cuando la web ya
+   tenía una con ese nombre (ibtn, irotulo).
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.interno {
+  --color-fondo: #f4f5fb;
+  --color-fondo-2: #f8f9fd;
+  --color-superficie: #ffffff;
+  --color-superficie-2: #f8f9fd;
+  --color-linea: #e6e8f2;
+  --color-linea-2: #d5d8e6;
+  --color-texto: #142041;
+  --color-texto-2: #565c78;
+  --color-texto-3: #6f7591;
+  --color-marca: #0b6aa3;
+  --color-ok: #0b7d4e;
+  --color-alerta: #96600a;
+  --color-error: #c22a40;
+
+  color: var(--color-texto);
+  color-scheme: light;
+}
+
+/* Lo mismo para la página entera cuando lo que se está viendo es el back
+   office: así el fondo que asoma al rebotar el scroll también es claro. */
+:root:has(.interno) {
+  --color-fondo: #f4f5fb;
+  color-scheme: light;
+}
+
+/* Van en la capa base: asi una clase puesta en el titulo (un color, un
+   tamano) sigue ganando, igual que en el resto del sitio. */
+@layer base {
+  .interno :is(h1, h2, h3, h4, h5) {
+    color: inherit;
+    font-family: inherit;
+    letter-spacing: -0.02em;
+  }
+
+  .interno :focus-visible {
+    outline-color: var(--color-marca);
+    outline-offset: 2px;
+  }
+}
+
+/* En la capa de componentes, para que las utilidades de Tailwind puestas al
+   lado (un tamano de letra, un margen) puedan ajustarlas. */
+@layer components {
+.tarjeta {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-linea);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(23, 26, 43, 0.04);
+}
+
+.irotulo {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-texto-3);
+}
+
+.ibtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 1.15rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.925rem;
+  transition: 0.15s;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ibtn-primario {
+  background: var(--color-marca);
+  color: #fff;
+}
+.ibtn-primario:hover {
+  background: var(--color-marca-oscura);
+}
+.ibtn-secundario {
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  border: 1px solid var(--color-linea-2);
+}
+.ibtn-secundario:hover {
+  border-color: var(--color-marca);
+  color: var(--color-marca);
+}
+.ibtn-chico {
+  min-height: 2.25rem;
+  padding-inline: 0.8rem;
+  font-size: 0.85rem;
+  border-radius: 10px;
+}
+.ibtn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.campo {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--color-linea-2);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font-size: 0.95rem;
+}
+.campo::placeholder {
+  color: var(--color-texto-3);
+}
+.campo:focus {
+  outline: none;
+  border-color: var(--color-marca);
+  box-shadow: 0 0 0 3px rgba(16, 137, 198, 0.16);
+}
+
+.etiqueta-campo {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-texto-2);
+}
+
+/* La pastilla de estado. El color lo pone el componente Estado. */
+.pastilla {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+}
