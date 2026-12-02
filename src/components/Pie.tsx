@@ -1,70 +1,62 @@
 import Link from 'next/link';
 import { Logotipo } from '@/components/logo';
-import { contacto, navegacion, pie } from '@/content/landing';
-import { SISTEMAS } from '@/content/productos';
+import { contacto } from '@/content/landing';
+import { capacidades, plataformas } from '@/content/sitio';
 
+/**
+ * El pie: el logo, el contacto y el mapa del sitio en tres columnas.
+ *
+ * Siempre es oscuro, esté donde esté. Las tres direcciones legales
+ * (privacidad, términos y eliminación de datos) no se tocan: son las que
+ * tienen cargadas las plataformas de terceros.
+ */
 export function Pie() {
   const año = new Date().getFullYear();
 
   return (
-    // El pie no tiene fondo propio: es el mismo de la página, así que no hay
-    // una franja ni un borde donde termina el contenido y empieza el pie.
-    //
-    // El resplandor azul de abajo es un degradado y no una mancha
-    // desenfocada, a propósito: la mancha se cortaba en seco contra el borde de
-    // arriba del pie y dibujaba una línea. El degradado llega a transparente
-    // antes de tocar ese borde, así que se funde solo.
-    <footer className="relative bg-[radial-gradient(ellipse_70%_100%_at_50%_100%,rgba(16,137,198,0.16),transparent_70%)] pt-10 pb-7 text-sm text-texto-3">
-      <div className="contenedor relative">
-        <div className="flex flex-col gap-8 border-b border-white/8 pb-10 md:flex-row md:justify-between">
+    <footer className="relative border-t border-texto/10 bg-fondo pt-14 pb-8 text-chico text-texto-3">
+      <div className="contenedor">
+        <div className="grid gap-10 pb-12 md:grid-cols-[1.2fr_1fr_1fr]">
           <div>
             <Link href="/" aria-label="Valtus, volver al inicio">
-              <Logotipo size={24} />
+              <Logotipo size={20} />
             </Link>
-            <p className="mt-3.5 max-w-[34ch] text-[13.5px]">{pie.bajada}</p>
-            <a
-              href={`mailto:${contacto.email}`}
-              className="mt-5 block text-texto-2 hover:text-marca-2"
-            >
+            <p className="mt-5 max-w-[30ch] text-texto-2">Consultoría en tecnología de operaciones.</p>
+            <a href={`mailto:${contacto.email}`} className="mt-4 block text-texto hover:text-marca-2">
               {contacto.email}
             </a>
             <p className="mt-1">{contacto.ubicacion}</p>
           </div>
 
-          <nav aria-label="Sistemas" className="flex flex-col gap-y-1">
-            {SISTEMAS.map((p) => (
-              <Link
-                key={p.slug}
-                href={`/sistemas/${p.slug}`}
-                className="py-1.5 text-texto-2 hover:text-marca-2"
-              >
+          <nav aria-label="Capacidades" className="flex flex-col">
+            <p className="rotulo mb-3 !text-texto-3">Capacidades</p>
+            {capacidades.lista.map((c) => (
+              <Link key={c.slug} href={`/capacidades/${c.slug}`} className="py-1 text-texto-2 hover:text-texto">
+                {c.nombre}
+              </Link>
+            ))}
+          </nav>
+
+          <nav aria-label="Plataformas" className="flex flex-col">
+            <p className="rotulo mb-3 !text-texto-3">Plataformas</p>
+            {plataformas.lista.map((p) => (
+              <Link key={p.slug} href={`/sistemas/${p.slug}`} className="py-1 text-texto-2 hover:text-texto">
                 {p.nombre}
               </Link>
             ))}
           </nav>
-
-          <nav aria-label="Secciones" className="grid grid-cols-2 gap-x-10 gap-y-1">
-            {navegacion.map((item) => (
-              <Link key={item.href} href={item.href} className="py-1.5 text-texto-2 hover:text-marca-2">
-                {item.etiqueta}
-              </Link>
-            ))}
-            <Link href="/#contacto" className="py-1.5 text-texto-2 hover:text-marca-2">
-              Contacto
-            </Link>
-          </nav>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-6">
-          <p className="font-mono text-[11px] tracking-[0.05em]">© {año} VALTUS</p>
-          <nav aria-label="Legales" className="flex gap-5 text-[12.5px]">
-            <Link href="/privacidad" className="hover:text-marca-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-texto/10 pt-6">
+          <p className="rotulo !text-texto-3">© {año} Valtus</p>
+          <nav aria-label="Legales" className="flex flex-wrap gap-x-5">
+            <Link href="/privacidad" className="hover:text-texto">
               Privacidad
             </Link>
-            <Link href="/terminos" className="hover:text-marca-2">
+            <Link href="/terminos" className="hover:text-texto">
               Términos
             </Link>
-            <Link href="/eliminacion-de-datos" className="hover:text-marca-2">
+            <Link href="/eliminacion-de-datos" className="hover:text-texto">
               Eliminación de datos
             </Link>
           </nav>

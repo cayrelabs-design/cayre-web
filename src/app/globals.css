@@ -3,48 +3,73 @@
 /* ═══════════════════════════════════════════════════════════════════════
    Sistema visual de Valtus
 
-   Oscuro, pero azul profundo y no negro: el negro puro se lee severo y
-   plano. Las superficies son vidrio translúcido sobre ese fondo, las
-   esquinas son generosas y los acentos son los azules del logo de Valtus
-   (marino #142041 y petróleo #085682), aclarados para que se lean sobre el
-   fondo oscuro.
+   Sitio de consultora de tecnología (diciembre de 2026): sobrio, preciso y
+   con muy pocos elementos.
+
+     · noche   casi negro, para las secciones que impactan
+     · hueso   blanco cálido, para las secciones que se leen
+     · azul    un solo acento, el de la marca
+
+   Las secciones oscuras y claras se alternan. Una sección clara lleva la
+   clase `clara`, que da vuelta los colores de todo lo que tiene adentro:
+   ningún componente necesita saber sobre qué fondo está.
+
+   No hay vidrio, ni degradados, ni resplandores, ni esquinas redondeadas.
+   Ordenan la tipografía (una sola familia, grande y sin peso) y las líneas
+   de un píxel.
 
    Los nombres siguen la convención de Tailwind 4: lo que se declara acá
    con el prefijo --color- queda como clase (bg-superficie, text-texto-2…).
    ═══════════════════════════════════════════════════════════════════════ */
 
 @theme {
-  /* Fondos: azul muy oscuro, de la familia del marino de la marca */
-  --color-fondo: #060a18;
-  --color-fondo-2: #0a1024;
-  --color-superficie: #111733;
-  --color-superficie-2: #171e3d;
-  --color-superficie-3: #1f2750;
+  /* Fondos: la noche, y un paso más claro */
+  --color-fondo: #05080f;
+  --color-fondo-2: #0a1120;
+  --color-superficie: #0d1526;
+  --color-superficie-2: #121c31;
+  --color-superficie-3: #1a2742;
 
-  /* Líneas: casi siempre blanco con muy poca opacidad */
-  --color-linea: #1b2342;
-  --color-linea-2: #27315a;
-  --color-linea-3: #3a4578;
+  /* Líneas del mapa y de los bordes sólidos */
+  --color-linea: #141e34;
+  --color-linea-2: #22304f;
+  --color-linea-3: #33456b;
 
-  /* Texto */
-  --color-texto: #ffffff;
-  --color-texto-2: #a8aece;
-  --color-texto-3: #7f87b0;
+  /* Texto sobre noche. --color-white apunta al mismo blanco para que las
+     clases text-white de los componentes viejos no queden más brillantes. */
+  --color-texto: #f4f5f7;
+  --color-texto-2: #aab2c5;
+  --color-texto-3: #7c88a3;
+  --color-white: #f4f5f7;
 
-  /* Marca */
+  /* El otro fondo y su tinta (las secciones `clara`) */
+  --color-hueso: #f3f2ee;
+  --color-tinta: #0b1020;
+
+  /* Acento: uno solo. Las cuatro variables apuntan a la misma familia para
+     que los componentes viejos no tengan que cambiar de nombre. */
   --color-marca: #1089c6;
   --color-marca-2: #4fb4ee;
   --color-marca-3: #9bd3f6;
-  --color-cian: #3fc8e4;
+  --color-cian: #4fb4ee;
 
   /* Estados */
   --color-ok: #3dd68c;
   --color-alerta: #f5a524;
   --color-error: #f2707a;
 
-  /* Esquinas: generosas. Es lo que más cambia la sensación del sitio. */
-  --radius-tarjeta: 24px;
-  --radius-bloque: 32px;
+  /* Esquinas: rectas. */
+  --radius-tarjeta: 2px;
+  --radius-bloque: 2px;
+
+  /* La escala tipográfica: siete pasos, y nada por fuera de ellos. */
+  --text-nota: 0.71875rem;   /* 11,5 · rótulos */
+  --text-chico: 0.875rem;    /* 14 */
+  --text-base: 1rem;         /* 16 */
+  --text-lectura: clamp(1.0625rem, 1.3vw, 1.15625rem); /* 17 → 18,5 · bajadas */
+  --text-titulo-3: clamp(1.5rem, 2.3vw, 2.125rem);      /* 24 → 34 */
+  --text-titulo-2: clamp(2.125rem, 4.2vw, 3.75rem);     /* 34 → 60 */
+  --text-titulo-1: clamp(3.125rem, 6.4vw, 5.75rem);     /* 50 → 92 */
 
   /* Solo los usa el back office (/interno). Ver el bloque del final. */
   --color-marca-oscura: #085682;
@@ -84,9 +109,21 @@
   h4,
   h5 {
     font-family: var(--font-display);
-    letter-spacing: -0.03em;
-    color: #fff;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--color-texto);
     text-wrap: balance;
+  }
+
+  /* Zonas táctiles: nada que se toque con el dedo mide menos de 44 px de
+     alto. */
+  @media (pointer: coarse) {
+    a:not(.boton),
+    button:not(.boton) {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
   }
 
   /* El foco tiene que verse: hay gente que navega todo el sitio con el teclado */
@@ -112,25 +149,73 @@
   /* Contenedor de ancho fijo, igual en todas las secciones */
   .contenedor {
     width: 100%;
-    max-width: 80rem;
+    max-width: 90rem;
     margin-inline: auto;
-    padding-inline: 1.5rem;
+    padding-inline: clamp(1.375rem, 4.4vw, 4rem);
+  }
+
+  /* Una sección clara. Da vuelta los colores de todo lo que tiene adentro:
+     el fondo pasa a hueso, el texto a tinta y el acento al azul petróleo de
+     la marca, que es el que se lee sobre claro. */
+  .clara {
+    --color-fondo: #f3f2ee;
+    --color-fondo-2: #e9e7e0;
+    --color-texto: #0b1020;
+    --color-texto-2: #4b556b;
+    --color-texto-3: #6b7489;
+    --color-marca-2: #085682;
+    --color-cian: #085682;
+    --color-white: #0b1020;
+    background: var(--color-fondo);
+    color: var(--color-texto-2);
+  }
+
+  /* Los dos tamaños de titular del sitio. */
+  .titular-1 {
+    font-size: var(--text-titulo-1);
+    line-height: 0.98;
+  }
+  .titular-2 {
+    font-size: var(--text-titulo-2);
+    line-height: 1.02;
+  }
+
+  /* El encabezado de cada sección: el rótulo en una columna angosta y el
+     título grande al lado. En el teléfono, uno arriba del otro. */
+  .cabeza-seccion {
+    display: grid;
+    gap: 1.25rem 2rem;
+  }
+  @media (min-width: 64rem) {
+    .cabeza-seccion {
+      grid-template-columns: 18.75rem 1fr;
+    }
+    .cabeza-seccion > .rotulo {
+      padding-top: 0.9rem;
+    }
   }
 
   /* Rótulo chico en monoespaciada que encabeza cada sección */
   .rotulo {
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.16em;
+    font-size: var(--text-nota);
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-marca-2);
   }
 
-  /* Superficie de vidrio: lo que reemplaza a las cajas sólidas y planas */
+  /* La celda: lo que antes era una tarjeta de vidrio. Sin fondo y sin caja:
+     una línea fina arriba. El nombre de la clase quedó ("vidrio") porque la
+     siguen usando las páginas de los sistemas y las legales. */
   .vidrio {
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: var(--radius-tarjeta);
+    background: transparent;
+    border: 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-texto) 16%, transparent);
+    border-radius: 0;
+  }
+  .vidrio[class*='rounded-full'] {
+    border: 1px solid color-mix(in srgb, var(--color-texto) 22%, transparent);
+    border-radius: 999px;
   }
 
   /* El desenfoque de lo que hay detrás es lo más caro de pintar mientras se
@@ -141,25 +226,24 @@
     backdrop-filter: blur(12px);
   }
 
+  /* El bloque destacado: borde completo, sin relleno. */
   .vidrio-marca {
-    background:
-      linear-gradient(145deg, rgba(16, 137, 198, 0.16), rgba(63, 200, 228, 0.05) 60%, transparent),
-      rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(79, 180, 238, 0.32);
-    border-radius: var(--radius-tarjeta);
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--color-texto) 22%, transparent);
+    border-radius: var(--radius-bloque) !important;
   }
 
   /* El gradiente de marca: de celeste a marino. Se usa en el botón principal y
      en una palabra del titular, nunca en bloques grandes de texto. */
+  /* Ya no hay degradados. Las dos clases quedan porque las usan componentes
+     anteriores: una no hace nada y la otra apaga la palabra en vez de
+     pintarla. */
   .degradado {
-    background-image: linear-gradient(96deg, #18a0dc 0%, #0b6aa3 55%, #173f86 100%);
+    background-image: none;
   }
 
   .texto-degradado {
-    background-image: linear-gradient(96deg, var(--color-cian) 4%, var(--color-marca-2) 60%, #6d9bf5 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--color-texto-3);
   }
 
   /* Botones en pastilla: es la forma que más separa un sitio moderno de uno
@@ -169,40 +253,42 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 3.25rem;
-    padding-inline: 1.9rem;
-    border-radius: 999px;
-    font-family: var(--font-display);
+    min-height: 3.125rem;
+    padding-inline: 1.625rem;
+    border-radius: 2px;
+    font-family: var(--font-sans);
     font-weight: 600;
-    font-size: 0.98rem;
-    transition: 0.2s;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    transition:
+      background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
+  /* El botón principal toma los colores de la sección donde está: claro
+     sobre noche, oscuro sobre hueso. */
   .boton-primario {
-    color: #fff;
-    box-shadow: 0 10px 30px -12px rgba(16, 137, 198, 0.9);
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
   }
   .boton-primario:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 38px -12px rgba(16, 137, 198, 0.95);
+    background-color: var(--color-marca-2);
   }
 
   .boton-secundario {
     color: var(--color-texto);
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--color-texto) 35%, transparent);
   }
   .boton-secundario:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.2);
+    border-color: var(--color-texto);
   }
 
-  /* Resplandor de fondo: da profundidad sin cargar la página de imágenes. */
+  /* Los resplandores de fondo se fueron. La clase queda vacía porque todavía
+     la nombran algunos componentes. */
   .aura {
-    position: absolute;
-    pointer-events: none;
-    border-radius: 999px;
-    filter: blur(90px);
+    display: none;
   }
 }
 
@@ -218,6 +304,24 @@
    pidió menos movimiento en su sistema, se apaga entero (el bloque de
    prefers-reduced-motion de más arriba) y la página sigue completa.
    ═══════════════════════════════════════════════════════════════════════ */
+
+/* La mancha de calor del deposito: respira, no late. Solo cambia la
+   opacidad, asi no se mueve de lugar. */
+@keyframes respirar {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.respirar { animation: respirar 3.6s ease-in-out infinite; }
+
+@keyframes recorrerRuta {
+  to { offset-distance: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mapa-unidad {
+    animation: none !important;
+  }
+}
 
 @keyframes flotar {
   0%, 100% { transform: translateY(0); }
@@ -268,49 +372,96 @@
      igual: la animación nunca puede esconder información. */
   [data-revelar] {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(24px);
     transition:
-      opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   }
   [data-revelar][data-visible='true'] {
     opacity: 1;
     transform: none;
   }
 
-  /* Las tarjetas se levantan apenas y encienden el borde. */
+  /* Al pasar por una celda, su línea se enciende. */
   .vidrio,
   .vidrio-marca {
-    transition:
-      transform 0.3s ease,
-      border-color 0.3s ease,
-      background-color 0.3s ease;
+    transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .vidrio-interactivo:hover {
-    transform: translateY(-5px);
-    border-color: rgba(79, 180, 238, 0.45);
-    background-color: rgba(255, 255, 255, 0.07);
+    border-color: var(--color-marca-2);
   }
 
-  /* Destello sobre el botón principal. */
-  .boton-primario {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-  }
-  .boton-primario::after {
-    content: '';
+  /* ── La portada ─────────────────────────────────────────────────────────
+     Los velos apagan el mapa donde va el texto. En pantalla ancha el texto
+     está a la izquierda; en el teléfono, abajo. */
+  .velo-portada {
     position: absolute;
-    top: 0;
-    left: -60%;
-    z-index: -1;
-    height: 100%;
-    width: 45%;
-    transform: skewX(-22deg);
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    inset: 0;
+    background: linear-gradient(180deg, rgba(5, 8, 15, 0.35) 0%, rgba(5, 8, 15, 0.2) 20%, #05080f 47%);
   }
-  .boton-primario:hover::after {
-    animation: destello 0.75s ease;
+  @media (min-width: 64rem) {
+    .velo-portada {
+      background:
+        linear-gradient(90deg, #05080f 0%, #05080f 30%, rgba(5, 8, 15, 0.86) 44%, rgba(5, 8, 15, 0.25) 62%, rgba(5, 8, 15, 0) 76%),
+        linear-gradient(0deg, #05080f 2%, rgba(5, 8, 15, 0) 24%);
+    }
+  }
+
+  /* Las unidades del mapa recorren su ruta, ida y vuelta. La ruta, el punto
+     de arranque y la duración los fija cada una (MapaOperacion.tsx). */
+  .mapa-unidad {
+    offset-rotate: 0deg;
+    animation: recorrerRuta linear infinite alternate;
+  }
+  @supports not (offset-path: path('M0 0L1 1')) {
+    .mapa-unidad {
+      display: none;
+    }
+  }
+
+  /* ── Las filas de capacidades ───────────────────────────────────────────
+     Al pasar por una fila se da vuelta: fondo tinta, texto hueso. Es el
+     único "efecto" de la sección, y alcanza: dice que la fila se abre. */
+  .fila-capacidad {
+    transition:
+      background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (hover: hover) {
+    .fila-capacidad:hover {
+      --color-texto: #f3f2ee;
+      --color-texto-2: #b9c0d0;
+      --color-texto-3: #8f98ad;
+      --color-marca-2: #4fb4ee;
+      background-color: #0b1020;
+    }
+  }
+  .fila-capacidad:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* ── El formulario de contacto: campos con una sola línea abajo ─────── */
+  .campo-linea {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-texto) 28%, transparent);
+    border-radius: 0;
+    background: transparent;
+    padding: 0.5rem 0 0.85rem;
+    font-size: var(--text-lectura);
+    color: var(--color-texto);
+    transition: border-color 0.3s;
+  }
+  .campo-linea::placeholder {
+    color: var(--color-texto-3);
+    opacity: 0.8;
+  }
+  .campo-linea:focus {
+    outline: none;
+    border-bottom-color: var(--color-marca-2);
+  }
+  .campo-linea[aria-invalid='true'] {
+    border-bottom-color: var(--color-error);
   }
 
   .marquesina-pista {
@@ -672,6 +823,8 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 .interno {
+  /* El back office es claro: acá el blanco es blanco de verdad. */
+  --color-white: #ffffff;
   --color-fondo: #f4f5fb;
   --color-fondo-2: #f8f9fd;
   --color-superficie: #ffffff;

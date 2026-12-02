@@ -7,8 +7,8 @@ import { contacto } from '@/content/landing';
 import { type CampoConsulta, estadoInicial } from '@/lib/consulta';
 import { Icono } from './Icono';
 
-const estiloCampo =
-  'w-full rounded-2xl border border-white/10 bg-white/4 px-4 py-3.5 text-texto placeholder:text-texto-3 focus:border-marca focus:bg-white/6 focus:ring-2 focus:ring-marca/25 focus:outline-none aria-invalid:border-error';
+// Los campos son una línea, no una caja (clase campo-linea, en globals.css).
+const estiloCampo = 'campo-linea';
 
 export function FormularioConsulta() {
   const [estado, accion, enviando] = useActionState(enviarConsulta, estadoInicial);
@@ -21,9 +21,11 @@ export function FormularioConsulta() {
 
   if (estado.estado === 'ok') {
     return (
-      <div role="status" className="flex flex-col gap-4 py-6">
-        <p className="text-2xl font-bold">¡Gracias! Ya tenemos tu consulta.</p>
-        <p className="text-texto-2">Te respondemos en menos de 4 horas hábiles.</p>
+      <div role="status" className="flex flex-col gap-4 border-t border-texto/20 pt-8">
+        <p className="font-display text-titulo-3 font-medium tracking-tight text-texto">
+          Recibimos tu consulta.
+        </p>
+        <p className="text-lectura text-texto-2">Te respondemos en menos de 4 horas hábiles.</p>
         <a
           href={`mailto:${contacto.email}`}
           className="boton boton-secundario self-start"
@@ -38,7 +40,7 @@ export function FormularioConsulta() {
   const valor = (campo: CampoConsulta) => estado.valores?.[campo] ?? '';
 
   return (
-    <form action={accion} noValidate className="flex flex-col gap-4">
+    <form action={accion} noValidate className="flex flex-col gap-6">
       <Campo etiqueta="Nombre" nombre="nombre" error={error('nombre')}>
         <input
           id="nombre"
@@ -62,8 +64,8 @@ export function FormularioConsulta() {
         />
       </Campo>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Campo etiqueta="WhatsApp" nombre="telefono" error={error('telefono')}>
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Campo etiqueta="Teléfono" nombre="telefono" error={error('telefono')}>
           <input
             id="telefono"
             name="telefono"
@@ -89,13 +91,13 @@ export function FormularioConsulta() {
         </Campo>
       </div>
 
-      <Campo etiqueta="¿Qué te está costando hoy?" nombre="mensaje" error={error('mensaje')}>
+      <Campo etiqueta="Qué querés resolver" nombre="mensaje" error={error('mensaje')}>
         <textarea
           id="mensaje"
           name="mensaje"
-          rows={4}
+          rows={3}
           required
-          placeholder="Por ejemplo: tengo tienda online pero el stock no cuadra con el del local."
+          placeholder="Contalo como se lo contarías a un colega."
           defaultValue={valor('mensaje')}
           {...aria('mensaje', error('mensaje'))}
           className={`${estiloCampo} resize-y`}
@@ -112,7 +114,7 @@ export function FormularioConsulta() {
       <input ref={inicio} type="hidden" name="inicio" defaultValue="" />
 
       {estado.estado === 'error' && estado.mensaje && (
-        <p role="alert" className="rounded-2xl border border-error/40 bg-error/10 px-4 py-3 text-sm font-semibold text-error">
+        <p role="alert" className="border border-error/50 px-4 py-3 text-chico font-semibold text-error">
           {estado.mensaje}
         </p>
       )}
@@ -120,13 +122,13 @@ export function FormularioConsulta() {
       <button
         type="submit"
         disabled={enviando}
-        className="boton boton-primario degradado disabled:opacity-60"
+        className="boton boton-primario self-start disabled:opacity-60"
       >
         {enviando ? 'Enviando…' : 'Enviar consulta'}
         {!enviando && <Icono nombre="flecha" className="size-4" />}
       </button>
 
-      <p className="text-xs text-texto-3">
+      <p className="text-chico text-texto-3">
         Usamos tus datos solo para responderte.{' '}
         <Link href="/privacidad" className="underline underline-offset-2 hover:text-marca-2">
           Política de privacidad
@@ -158,13 +160,13 @@ function Campo({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={nombre} className="text-sm font-semibold text-texto">
-        {etiqueta} {opcional && <span className="font-normal text-texto-3">(opcional)</span>}
+    <div className="flex flex-col">
+      <label htmlFor={nombre} className="rotulo !text-texto-3">
+        {etiqueta} {opcional && <span className="normal-case tracking-normal">(opcional)</span>}
       </label>
       {children}
       {error && (
-        <p id={`${nombre}-error`} className="text-sm text-error">
+        <p id={`${nombre}-error`} className="mt-1.5 text-chico text-error">
           {error}
         </p>
       )}

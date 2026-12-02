@@ -1,52 +1,42 @@
-import { Circuito } from '@/components/Circuito';
-import { Contacto } from '@/components/Contacto';
-import { Diagnostico } from '@/components/Diagnostico';
+import type { Metadata } from 'next';
+import { Capacidades } from '@/components/Capacidades';
+import { Cierre } from '@/components/Cierre';
 import { Encabezado } from '@/components/Encabezado';
-import { Experiencia } from '@/components/Experiencia';
-import { Funciones } from '@/components/Funciones';
 import { Metodo } from '@/components/Metodo';
 import { Pie } from '@/components/Pie';
-import { PorQue } from '@/components/PorQue';
+import { Plataformas } from '@/components/Plataformas';
 import { Portada } from '@/components/Portada';
-import { PuntoDePartida } from '@/components/PuntoDePartida';
-import { Productos } from '@/components/Productos';
 import { Proyectos } from '@/components/Proyectos';
 import { Revelador } from '@/components/Revelador';
-import { experiencia } from '@/content/landing';
-import { logoPublicado } from '@/lib/logos';
-import { aSlug } from '@/lib/slug';
 
+// La dirección oficial de la portada. Sin esto, la misma página figura para
+// Google en dos direcciones (con y sin "www") y se reparte el mérito.
+export const metadata: Metadata = { alternates: { canonical: '/' } };
+
+/**
+ * La portada: seis secciones, oscuras y claras alternadas.
+ *
+ *   Portada      (oscura)  qué es Valtus, y el mapa de operación
+ *   Capacidades  (clara)   los seis frentes
+ *   Proyectos    (clara)   en qué se está trabajando
+ *   Método       (oscura)  cómo se trabaja
+ *   Plataformas  (clara)   los sistemas propios y las industrias
+ *   Cierre       (oscura)  clientes y contacto
+ */
 export default function Inicio() {
-  // Experiencia es un componente de cliente (tiene solapas) y desde el
-  // navegador no se puede mirar si un archivo existe. Se resuelve aca, en el
-  // servidor, y se le pasa la respuesta.
-  const logosDeClientes = Object.fromEntries(
-    experiencia.casos.map((c) => [c.cliente, logoPublicado('clientes', aSlug(c.cliente))]),
-  );
-
   return (
     <>
       <Encabezado />
-      {/* Un solo componente de cliente anima todo el sitio: las secciones
-          siguen siendo de servidor. */}
+      {/* Un solo componente de cliente hace aparecer los bloques al bajar:
+          las secciones siguen siendo de servidor. */}
       <Revelador />
       <main id="contenido">
         <Portada />
-        <PuntoDePartida />
-        {/* El problema recién contado, resuelto en un dibujo y sin un párrafo. */}
-        <Circuito />
-        <Metodo />
-        <Productos />
-        {/* ValtusCorp, la quinta línea, con sección propia: es la que dice de
-            qué tamaño son los problemas que se toman. */}
+        <Capacidades />
         <Proyectos />
-        {/* El diagnóstico va justo después: el visitante acaba de ver todo lo
-            que se hace y la pregunta que le queda es por dónde empieza él. */}
-        <Diagnostico />
-        <Funciones />
-        <Experiencia logos={logosDeClientes} />
-        <PorQue />
-        <Contacto />
+        <Metodo />
+        <Plataformas />
+        <Cierre />
       </main>
       <Pie />
     </>

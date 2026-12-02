@@ -265,12 +265,11 @@ export const PRODUCTOS: Producto[] = [
     ],
   },
 
-  // ⚠️ ValtusCorp NO se muestra con esta ficha. Desde el 12/11/2026 tiene
-  // sección propia en la portada (src/components/Proyectos.tsx), con los textos
-  // de `proyectos` en landing.ts: es la línea de proyectos integrales, donde
-  // Valtus se hace cargo de una operación entera con condiciones propias de
-  // cada cliente. Lo de acá abajo queda como registro de la parte "desarrollos
-  // a medida", que es solo una porción de lo que es Corp.
+  // ⚠️ ValtusCorp NO se muestra con esta ficha. Los proyectos integrales (una
+  // operación entera, con condiciones propias de cada cliente) son hoy el
+  // centro del sitio: capacidades, proyectos y método, en src/content/sitio.ts.
+  // Lo de acá abajo queda como registro de la parte "desarrollos a medida",
+  // que es solo una porción de lo que es Corp.
   {
     slug: 'corp',
     nombre: 'ValtusCorp',

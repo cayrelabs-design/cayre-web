@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { V_EXTERIOR, V_INTERIOR } from '@/components/logo';
-import { pie, portada } from '@/content/landing';
+import { portada } from '@/content/sitio';
 
 /**
  * La imagen que aparece cuando alguien comparte el link por WhatsApp,
@@ -14,7 +14,7 @@ import { pie, portada } from '@/content/landing';
  * la portada: si mañana cambia el titular, la imagen cambia sola.
  */
 
-export const alt = 'Valtus — E-commerce, sistemas de gestión y marketing digital';
+export const alt = 'Valtus — Tecnología para operaciones complejas';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -33,10 +33,8 @@ export default function Imagen() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: 72,
-          backgroundColor: '#060a18',
-          backgroundImage:
-            'radial-gradient(circle at 12% 0%, rgba(16,137,198,0.55), transparent 55%), radial-gradient(circle at 95% 100%, rgba(63,200,228,0.28), transparent 50%)',
-          color: '#ffffff',
+          backgroundColor: '#05080f',
+          color: '#f4f5f7',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
@@ -49,7 +47,7 @@ export default function Imagen() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.08, letterSpacing: -2.5 }}>
+          <div style={{ fontSize: 84, fontWeight: 500, lineHeight: 1.02, letterSpacing: -3.5 }}>
             {principio}
           </div>
           <div
@@ -65,7 +63,7 @@ export default function Imagen() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', fontSize: 28, color: '#a8aece' }}>{pie.bajada}</div>
+        <div style={{ display: 'flex', fontSize: 28, color: '#aab2c5' }}>{portada.etiqueta}</div>
       </div>
     ),
     size,

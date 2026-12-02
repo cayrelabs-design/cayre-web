@@ -3,8 +3,8 @@
 Un solo proyecto: una carpeta, un repositorio, un proyecto de Vercel y una base
 de Supabase.
 
-- **La web pública** (`/`, `/privacidad`, `/terminos`): la vidriera. Oscura,
-  estática, sin sesiones.
+- **La web pública** (`/`, `/capacidades/…`, `/sistemas/…`, las legales): la
+  vidriera. Secciones oscuras y claras alternadas, estática, sin sesiones.
 - **El back office** (`/interno`): la herramienta de los socios — consultas que
   llegan de la web, agenda de reuniones y proyectos con tareas. Clara, con
   inicio de sesión.
@@ -16,7 +16,8 @@ habitual. Leer la guía que corresponda en `node_modules/next/dist/docs/`.
 
 | Qué | Dónde |
 |---|---|
-| Textos de la web | `src/content/landing.ts`, `productos.ts`, `legal.ts` |
+| Textos de la web | `src/content/sitio.ts` (portada, capacidades, proyectos, método), `productos.ts` (las plataformas), `legal.ts`, `landing.ts` (contacto y empresas autorizadas) |
+| El mapa de la portada | `src/lib/mapa.ts` (lo arma) y `src/components/MapaOperacion.tsx` (lo dibuja) |
 | Secciones de la web | `src/components/` |
 | Pantallas del back office | `src/app/interno/` |
 | Piezas y lógica del back office | `src/interno/` |
@@ -28,12 +29,15 @@ habitual. Leer la guía que corresponda en `node_modules/next/dist/docs/`.
 
 ## Reglas de la web pública
 
-0. **Qué tiene que quedar del sitio** (decisión del dueño, 12/11/2026): Valtus
-   es un equipo de gerentes de operación que hace sus propios sistemas y puede
-   hacerse cargo de una operación grande. No es un proveedor de software para
-   comercios ni una agencia de marketing. La portada dice quiénes son; los
-   sistemas son las herramientas; **ValtusCorp** (proyectos integrales) tiene
-   sección propia y no vuelve a ser una tarjeta chica.
+0. **Qué tiene que quedar del sitio** (decisión del dueño, 2/12/2026; reemplaza
+   a la del 12/11): Valtus es una consultora en tecnología de operaciones.
+   Estudia cómo opera una empresa y diseña, construye e implementa la
+   tecnología que la hace rendir. Tono empresarial, técnico y sobrio, de
+   primer nivel. Por ahora le habla a Argentina. Tiene que quedar a la vista
+   que también hace e-commerce, marketing digital y CRM con inteligencia
+   artificial: son tres de las seis capacidades y se nombran en la portada.
+   Las plataformas propias (Valtus360, ValtusCRM, ValtusPOS) son la base sobre
+   la que se construye, no el titular.
 1. **Regla de honestidad:** no se publica antigüedad, cantidad de clientes,
    testimonios, porcentajes ni estadísticas. El dueño la ratificó el
    12/11/2026: el tamaño se cuenta con el alcance de los proyectos, sin cifras.
@@ -43,14 +47,12 @@ habitual. Leer la guía que corresponda en `node_modules/next/dist/docs/`.
    `src/content/landing.ts`). No se agrega ninguna sin permiso del dueño, y
    ninguna aparece como cliente antes de firmar.
 4. **No se muestran caras ni nombres del equipo.**
-5. **Una sola oferta:** el diagnóstico de 30 minutos. No sumar botones que
-   compitan. El botón de ValtusCorp ("Contanos tu operación") lleva al mismo
-   formulario: es la misma puerta con otro cartel.
+5. **Una sola oferta:** la primera conversación ("Hablemos de tu operación").
+   Todos los botones llevan al mismo formulario. No sumar botones que compitan.
 9. **Cada sistema tiene su página** (`/sistemas/valtus360`, `/sistemas/crm`,
    `/sistemas/pos`; decisión del dueño, 12/11/2026). No tienen textos propios:
-   salen de `src/content/productos.ts`, igual que las tarjetas de la portada,
-   para que no puedan decir cosas distintas. Los servicios (ValtusCorp y
-   ValtusMKT) no tienen página.
+   salen de `src/content/productos.ts`. Cada capacidad también tiene la suya
+   (`/capacidades/…`), con los textos de `src/content/sitio.ts`.
 10. **Las tres páginas legales llevan primero el texto de la plataforma, sin
     tocar** (`/privacidad`, `/terminos`, `/eliminacion-de-datos`). Son las
     direcciones que Meta tiene cargadas para la aplicación de
@@ -59,12 +61,15 @@ habitual. Leer la guía que corresponda en `node_modules/next/dist/docs/`.
     de esta web va debajo, en `src/content/legal.ts`. No cambiarles la
     dirección ni sacar el texto de la plataforma sin hablarlo con quien maneja
     esa aplicación.
-7. **Los hallazgos de la sección de diagnóstico son ejemplos genéricos.** Lo
-   que se encuentra adentro de un cliente es del cliente: no se publica, ni
-   siquiera sin nombre, sin su autorización expresa.
-8. **ValtusCorp no dice cómo se cobra ni promete resultados.** Cada proyecto
-   integral tiene condiciones propias, escritas en su propuesta. El "abono
-   fijo" de los compromisos vale para los sistemas, y así está aclarado.
+7. **Los proyectos se muestran con su estado real** ("En curso", "En diseño"),
+   nunca como caso terminado si no lo están, y sin nombrar al cliente salvo
+   autorización. Lo que se encuentra adentro de un cliente es del cliente.
+8. **Los dibujos son ilustraciones y lo dicen.** El mapa de la portada y los
+   dibujos de los proyectos están hechos en código: no son capturas ni datos
+   de nadie, y llevan la leyenda "Ilustración". No se publican fotos generadas
+   como si fueran la operación de un cliente.
+11. **No se dice cómo se cobra ni se prometen resultados.** Cada proyecto tiene
+    condiciones propias, escritas en su propuesta. Sin superlativos.
 6. **Una animación nunca esconde información:** todo se ve igual sin
    JavaScript y con "menos movimiento" activado.
 
@@ -93,7 +98,8 @@ habitual. Leer la guía que corresponda en `node_modules/next/dist/docs/`.
 - Comentarios y textos en castellano, explicando el porqué en lenguaje llano.
 - **Ninguna clave en ningún archivo del repositorio.** Viven en `.env.local`
   (que no se sube) y en Vercel.
-- La web y el back office comparten la hoja de estilos (`globals.css`). Los
+- La web y el back office comparten la hoja de estilos (`globals.css`). Las
+  secciones claras de la web cambian los colores con la clase `clara`. Los
   colores del back office valen adentro de la clase `interno`; sus clases
   propias llevan "i" adelante cuando chocan con las de la web (`ibtn`,
   `irotulo`).

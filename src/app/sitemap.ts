@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SISTEMAS } from '@/content/productos';
+import { capacidades } from '@/content/sitio';
 
 const SITIO = 'https://valtus.com.ar';
 
@@ -8,6 +9,11 @@ const SITIO = 'https://valtus.com.ar';
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITIO, changeFrequency: 'monthly', priority: 1 },
+    ...capacidades.lista.map((c) => ({
+      url: `${SITIO}/capacidades/${c.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    })),
     ...SISTEMAS.map((p) => ({
       url: `${SITIO}/sistemas/${p.slug}`,
       changeFrequency: 'monthly' as const,

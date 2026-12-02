@@ -1,23 +1,25 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Mono, Urbanist } from 'next/font/google';
-import { pie } from '@/content/landing';
+import { IBM_Plex_Mono, Inter, Inter_Tight } from 'next/font/google';
 import './globals.css';
 
 // next/font descarga y aloja las tipografías en nuestro propio dominio: no hay
 // pedido a Google en la visita y no hay salto de maquetado mientras carga.
-// Una sola familia para todo el sitio. Urbanist es redondeada y abierta: lo
-// contrario de la condensada técnica que teníamos, que hacía ver la página como
-// un panel de administración y no como el sitio de una empresa de software.
-const display = Urbanist({
+//
+// Tres voces, cada una con un trabajo:
+//  · Inter Tight para los títulos: neutra, grande y sin peso. Es el tono de
+//    una consultora de tecnología: no grita.
+//  · Inter para leer.
+//  · IBM Plex Mono para rótulos y datos: la letra de un tablero de control.
+// Sin lista de pesos: Inter Tight es variable y viaja en un solo archivo con
+// todos. (Con la lista de pesos, la herramienta de armado de Next fallaba.)
+const display = Inter_Tight({
   subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
   variable: '--fuente-display',
   display: 'swap',
 });
 
-const cuerpo = Urbanist({
+const cuerpo = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
   variable: '--fuente-cuerpo',
   display: 'swap',
 });
@@ -32,19 +34,20 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://valtus.com.ar'),
   title: {
-    default: 'Valtus — E-commerce, sistemas de gestión y marketing digital',
+    default: 'Valtus — Tecnología para operaciones complejas',
     template: '%s · Valtus',
   },
   // Es lo que muestra Google debajo del título y lo que aparece al pegar el
   // enlace en WhatsApp: dice lo mismo que la portada.
-  description: `Un equipo de gerentes que entra a tu operación y la ordena con sistemas propios. ${pie.bajada}, para empresas argentinas.`,
+  description:
+    'Consultoría en tecnología de operaciones. Estudiamos cómo opera tu empresa y construimos la tecnología que la hace rendir: sistemas de gestión, e-commerce, CRM con inteligencia artificial, marketing digital y visibilidad en tiempo real.',
   openGraph: {
     type: 'website',
     locale: 'es_AR',
     siteName: 'Valtus',
-    title: 'Valtus — E-commerce, sistemas de gestión y marketing digital',
+    title: 'Valtus — Tecnología para operaciones complejas',
     description:
-      'Un equipo de gerentes que entra a tu operación y la ordena con sistemas propios.',
+      'Estudiamos cómo opera tu empresa y construimos la tecnología que la hace rendir.',
   },
   robots: { index: true, follow: true },
 };

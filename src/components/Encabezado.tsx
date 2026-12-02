@@ -3,11 +3,14 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { Logotipo } from '@/components/logo';
-import { contacto, navegacion } from '@/content/landing';
+import { contacto } from '@/content/landing';
+import { menu } from '@/content/sitio';
 
 /**
+ * La barra de arriba: el logo, cuatro secciones y el contacto.
+ *
  * `contactoEnLaPagina`: la página tiene su propio formulario al pie (las de
- * cada sistema). El botón de diagnóstico baja a ese formulario en vez de
+ * cada capacidad y cada sistema). El botón baja a ese formulario en vez de
  * llevar a la portada: el visitante no pierde la página que estaba leyendo.
  */
 export function Encabezado({ contactoEnLaPagina = false }: { contactoEnLaPagina?: boolean }) {
@@ -15,23 +18,20 @@ export function Encabezado({ contactoEnLaPagina = false }: { contactoEnLaPagina?
   const haciaContacto = contactoEnLaPagina ? '#contacto' : '/#contacto';
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/6 bg-fondo/80 backdrop-blur-xl">
-      <div className="contenedor flex h-18 items-center justify-between gap-6">
+    <header className="sticky top-0 z-50 border-b border-texto/10 bg-fondo/85 backdrop-blur-md">
+      {/* Con el teléfono acostado la pantalla mide menos de 400 px de alto: la
+          barra se achica para no llevarse la quinta parte. */}
+      <div className="contenedor flex h-20 items-center justify-between gap-6 [@media(max-height:480px)]:h-13">
         <Link href="/" aria-label="Valtus, volver al inicio" className="shrink-0">
-          <Logotipo />
+          <Logotipo size={21} />
         </Link>
 
-        {/* El menú va dentro de una pastilla de vidrio: flota sobre la página en
-            vez de quedar pegado a una barra. */}
-        <nav
-          aria-label="Secciones"
-          className="vidrio hidden items-center gap-1 !rounded-full px-2 py-1.5 xl:flex"
-        >
-          {navegacion.map((item) => (
+        <nav aria-label="Secciones" className="hidden items-center gap-9 lg:flex">
+          {menu.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-full px-3.5 py-2 text-sm font-medium text-texto-2 transition-colors hover:bg-white/8 hover:text-white"
+              className="text-chico text-texto-2 transition-colors duration-300 hover:text-texto"
             >
               {item.etiqueta}
             </Link>
@@ -39,19 +39,16 @@ export function Encabezado({ contactoEnLaPagina = false }: { contactoEnLaPagina?
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link
-            href={haciaContacto}
-            className="boton boton-primario degradado hidden !min-h-11 !px-6 !text-sm sm:inline-flex"
-          >
-            Diagnóstico gratis
+          <Link href={haciaContacto} className="boton boton-secundario hidden !min-h-[2.625rem] !px-5 !text-chico sm:inline-flex">
+            Contacto
           </Link>
           <button
             onClick={() => setAbierto((v) => !v)}
             aria-expanded={abierto}
             aria-controls="nav-movil"
-            className="boton boton-secundario !min-h-11 !px-5 font-mono !text-[11px] tracking-[0.1em] xl:hidden"
+            className="rotulo !text-texto min-h-11 px-1 lg:hidden"
           >
-            {abierto ? 'CERRAR' : 'MENÚ'}
+            {abierto ? 'Cerrar' : 'Menú'}
           </button>
         </div>
       </div>
@@ -60,31 +57,26 @@ export function Encabezado({ contactoEnLaPagina = false }: { contactoEnLaPagina?
         <nav
           id="nav-movil"
           aria-label="Secciones"
-          className="max-h-[70vh] overflow-y-auto border-t border-white/6 bg-fondo-2 px-6 pb-6 xl:hidden"
+          className="max-h-[70vh] overflow-y-auto border-t border-texto/10 bg-fondo pb-8 lg:hidden"
         >
-          {navegacion.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setAbierto(false)}
-              className="block border-b border-white/6 py-3.5 text-[15px] text-texto-2"
-            >
-              {item.etiqueta}
+          <div className="contenedor flex flex-col">
+            {menu.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setAbierto(false)}
+                className="border-b border-texto/10 py-4 font-display text-titulo-3 font-medium tracking-tight text-texto"
+              >
+                {item.etiqueta}
+              </Link>
+            ))}
+            <Link href={haciaContacto} onClick={() => setAbierto(false)} className="boton boton-primario mt-6 w-full">
+              Hablemos de tu operación
             </Link>
-          ))}
-          <Link
-            href={haciaContacto}
-            onClick={() => setAbierto(false)}
-            className="boton boton-primario degradado mt-5 w-full"
-          >
-            Diagnóstico gratis
-          </Link>
-          <a
-            href={`mailto:${contacto.email}`}
-            className="mt-3 block text-center text-sm text-texto-3"
-          >
-            {contacto.email}
-          </a>
+            <a href={`mailto:${contacto.email}`} className="mt-3 justify-center text-chico text-texto-3">
+              {contacto.email}
+            </a>
+          </div>
         </nav>
       )}
     </header>
