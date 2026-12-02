@@ -19,9 +19,10 @@ export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 export default function Imagen() {
-  const corte = portada.titulo.lastIndexOf('.', portada.titulo.length - 2);
-  const principio = corte > 0 ? portada.titulo.slice(0, corte + 1) : portada.titulo;
-  const remate = corte > 0 ? portada.titulo.slice(corte + 1).trim() : '';
+  const tituloPortada = portada.titulo.join(" ");
+  const corte = tituloPortada.lastIndexOf('.', tituloPortada.length - 2);
+  const principio = corte > 0 ? tituloPortada.slice(0, corte + 1) : tituloPortada;
+  const remate = corte > 0 ? tituloPortada.slice(corte + 1).trim() : '';
 
   return new ImageResponse(
     (

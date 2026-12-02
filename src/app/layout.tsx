@@ -34,7 +34,7 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://valtus.com.ar'),
   title: {
-    default: 'Valtus — Tecnología para operaciones complejas',
+    default: 'Valtus — Hacemos crecer empresas con tecnología',
     template: '%s · Valtus',
   },
   // Es lo que muestra Google debajo del título y lo que aparece al pegar el
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'es_AR',
     siteName: 'Valtus',
-    title: 'Valtus — Tecnología para operaciones complejas',
+    title: 'Valtus — Hacemos crecer empresas con tecnología',
     description:
       'Estudiamos cómo opera tu empresa y construimos la tecnología que la hace rendir.',
   },

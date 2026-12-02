@@ -18,13 +18,39 @@
 //    de las seis capacidades y tienen que leerse de un vistazo.
 
 export const portada = {
-  etiqueta: 'Consultoría en tecnología de operaciones',
-  titulo: 'Tecnología para operaciones complejas.',
+  etiqueta: 'Consultoría · Software · E-commerce · Marketing',
+  // Tres renglones: cada uno entra por separado. El último va en color.
+  titulo: ['Hacemos crecer', 'empresas con', 'tecnología.'],
   bajada:
-    'Estudiamos cómo opera tu empresa y diseñamos, construimos e implementamos la tecnología que la hace rendir: sistemas de gestión, e-commerce, CRM con inteligencia artificial, marketing digital y visibilidad en tiempo real.',
-  bajadaCorta: 'Estudiamos cómo opera tu empresa y construimos la tecnología que la hace rendir.',
-  ctaPrincipal: 'Hablemos de tu operación',
-  ctaSecundario: 'Ver proyectos',
+    'Estudiamos cómo funciona tu negocio y construimos lo que necesita para vender más y trabajar mejor.',
+  ctaPrincipal: 'Quiero una reunión',
+  ctaSecundario: 'Ver qué hacemos',
+};
+
+/**
+ * La lista de servicios de la portada: el orden comercial y la frase que vende
+ * cada uno. Los datos de cada servicio (nombre, página, entregables) siguen
+ * en `capacidades`, más abajo.
+ */
+export const servicios: { etiqueta: string; titulo: string; orden: string[]; gancho: Record<string, string> } = {
+  etiqueta: 'Qué hacemos',
+  titulo: 'Todo lo que tu empresa necesita para crecer, hecho por un solo equipo.',
+  orden: [
+    'e-commerce',
+    'sistemas-de-gestion',
+    'crm-ia',
+    'marketing-digital',
+    'visibilidad-en-tiempo-real',
+    'estudio-de-la-operacion',
+  ],
+  gancho: {
+    'e-commerce': 'Tiendas que venden solas, conectadas a tu stock y a tus precios.',
+    'sistemas-de-gestion': 'Stock, ventas, caja y facturación en un solo lugar.',
+    'crm-ia': 'Agentes de inteligencia artificial que atienden y venden a toda hora.',
+    'marketing-digital': 'Campañas que se miden en ventas, no en clics.',
+    'visibilidad-en-tiempo-real': 'Tu empresa entera en una pantalla, mientras pasa.',
+    'estudio-de-la-operacion': 'Miramos tu negocio de punta a punta y te decimos por dónde empezar.',
+  },
 };
 
 export type Capacidad = {
@@ -52,7 +78,7 @@ export const capacidades: {
   lista: [
     {
       slug: 'estudio-de-la-operacion',
-      nombre: 'Estudio de la operación',
+      nombre: 'Consultoría de operaciones',
       resumen:
         'Relevamos el circuito real, medimos dónde se pierde tiempo, stock y margen, y definimos qué conviene resolver primero.',
       titular: 'Antes de proponer tecnología, entendemos cómo trabaja tu empresa.',
@@ -137,7 +163,7 @@ export const capacidades: {
     },
     {
       slug: 'visibilidad-en-tiempo-real',
-      nombre: 'Visibilidad en tiempo real',
+      nombre: 'Tableros en vivo',
       resumen:
         'Flotas, depósitos y sucursales a la vista mientras operan: seguimiento en vivo, sensores, visión por computadora y drones.',
       titular: 'La operación a la vista mientras ocurre, no en el informe del mes siguiente.',
@@ -163,27 +189,29 @@ export type Proyecto = {
   texto: string;
 };
 
-export const proyectos: { etiqueta: string; titulo: string; lista: Proyecto[] } = {
-  etiqueta: '02 — Proyectos',
-  titulo: 'Problemas de operación distintos. El mismo rigor para resolverlos.',
+export const proyectos: { etiqueta: string; titulo: string; texto: string; lista: Proyecto[] } = {
+  etiqueta: 'Soluciones a medida',
+  titulo: '¿Lo tuyo es distinto? Mejor.',
+  texto:
+    'Toda empresa tiene un problema que ningún sistema enlatado resuelve. Lo estudiamos, lo diseñamos y lo construimos.',
   lista: [
     {
       clave: 'logistica',
       sector: 'Logística y distribución',
-      titulo: 'Seguimiento en vivo de toda la operatoria de una red logística',
+      titulo: 'Seguimiento en vivo para una red logística',
       texto: 'Cada unidad, cada entrega y cada demora, visibles en un solo tablero mientras ocurren.',
     },
     {
       clave: 'ecosistema',
       sector: 'Retail con sucursales',
-      titulo: 'Un ecosistema de venta online, administración y agentes de IA',
+      titulo: 'Venta online, sucursales y agentes de IA en un solo sistema',
       texto:
         'Comercio electrónico, gestión interna de todas las sucursales y atención automatizada, sobre una misma base.',
     },
     {
       clave: 'deposito',
       sector: 'Depósitos',
-      titulo: 'Control de depósito con drones y cámaras infrarrojas',
+      titulo: 'Control de depósito con drones e infrarrojo',
       texto:
         'Inventario y detección de anomalías sin detener la operación ni subir a una persona a la estantería.',
     },
@@ -191,14 +219,14 @@ export const proyectos: { etiqueta: string; titulo: string; lista: Proyecto[] } 
 };
 
 export const metodo = {
-  etiqueta: '03 — Método',
-  titulo: 'Primero entendemos la operación. Después escribimos la primera línea de código.',
+  etiqueta: 'Cómo trabajamos',
+  titulo: 'Primero entendemos tu negocio. Después construimos.',
   pasos: [
-    { nombre: 'Estudiar', texto: 'Semanas adentro de la operación, área por área, hasta tener el circuito real por escrito.' },
-    { nombre: 'Diseñar', texto: 'La solución, su alcance y su orden. Lo que queda afuera también se escribe.' },
-    { nombre: 'Construir', texto: 'Sobre plataformas propias que ya funcionan, con desarrollo a medida encima.' },
-    { nombre: 'Implementar', texto: 'Por etapas, con la operación andando y el equipo capacitado en cada una.' },
-    { nombre: 'Optimizar', texto: 'Medimos contra el punto de partida y ajustamos lo que no rinde.' },
+    { nombre: 'Escuchamos', texto: 'Entramos a tu empresa y vemos cómo se trabaja de verdad.' },
+    { nombre: 'Diseñamos', texto: 'Te mostramos la solución, con alcance y plazos por escrito.' },
+    { nombre: 'Construimos', texto: 'Sobre plataformas propias que ya funcionan. Por eso llegamos antes.' },
+    { nombre: 'Implementamos', texto: 'Por etapas, sin frenar tu operación y con tu equipo capacitado.' },
+    { nombre: 'Mejoramos', texto: 'Medimos resultados y ajustamos. No desaparecemos al entregar.' },
   ],
   principios: [
     { titulo: 'Un equipo, de punta a punta', texto: 'El que estudia la operación es el mismo que después construye y responde.' },
@@ -208,10 +236,10 @@ export const metodo = {
 };
 
 export const plataformas = {
-  etiqueta: '04 — Plataformas',
-  titulo: 'No empezamos de cero.',
+  etiqueta: 'Plataformas propias',
+  titulo: 'No arrancamos de cero.',
   texto:
-    'Tres plataformas propias, en uso todos los días, son la base sobre la que construimos cada proyecto. Acortan los plazos y bajan el riesgo.',
+    'Tenemos tres plataformas propias funcionando todos los días. Tu proyecto se construye sobre ellas: menos espera, menos riesgo.',
   lista: [
     {
       slug: 'valtus360',
@@ -243,16 +271,15 @@ export const plataformas = {
 };
 
 export const cierre = {
-  clientesTitulo: 'Trabajan con Valtus',
-  titulo: 'Contanos cómo opera tu empresa.',
-  texto:
-    'Una primera conversación para entender el problema y decirte, con franqueza, si lo podemos resolver y cómo.',
+  clientesTitulo: 'Empresas que trabajan con Valtus',
+  titulo: '¿Hablamos?',
+  texto: 'Contanos qué querés resolver. La primera reunión es sin cargo: salís sabiendo por dónde empezar.',
 };
 
 /** El menú. Cada entrada lleva a una sección de la portada. */
 export const menu = [
-  { href: '/#capacidades', etiqueta: 'Capacidades' },
-  { href: '/#proyectos', etiqueta: 'Proyectos' },
-  { href: '/#metodo', etiqueta: 'Método' },
+  { href: '/#capacidades', etiqueta: 'Servicios' },
+  { href: '/#proyectos', etiqueta: 'A medida' },
+  { href: '/#metodo', etiqueta: 'Cómo trabajamos' },
   { href: '/#plataformas', etiqueta: 'Plataformas' },
 ];

@@ -1,76 +1,91 @@
 import Link from 'next/link';
-import { capacidades, portada } from '@/content/sitio';
+import { clientes } from '@/content/landing';
+import { capacidades, cierre, portada, servicios } from '@/content/sitio';
+import { logoPublicado } from '@/lib/logos';
+import { aSlug } from '@/lib/slug';
 import { Icono } from './Icono';
-import { MapaOperacion } from './MapaOperacion';
+import { Marca } from './Marca';
+import { MuroDeSoluciones } from './MuroDeSoluciones';
 
 /**
  * La portada.
  *
- * Una sola idea: la operación vista desde arriba, como en una sala de control.
- * Es la mirada de quien estudia una empresa entera. El mapa es una
- * ilustración (así lo dice el rótulo) y se dibuja sin imágenes ni librerías,
- * así que lo primero que carga es el titular.
- *
- * En pantalla ancha el texto va a la izquierda y el mapa ocupa el resto. En el
- * teléfono el mapa queda arriba y el texto debajo.
+ * Tres cosas, en este orden: una frase enorme que dice qué gana el cliente, el
+ * muro con todo lo que Valtus hace a la vez, y el botón para pedir la reunión.
+ * Abajo, la cinta con los servicios y los logos de quienes ya trabajan con
+ * Valtus: lo primero que busca alguien que está por contratar.
  */
 export function Portada() {
+  const nombres = servicios.orden
+    .map((slug) => capacidades.lista.find((c) => c.slug === slug)?.nombre)
+    .filter(Boolean) as string[];
+
   return (
     <section id="inicio" className="relative overflow-hidden bg-fondo">
-      <MapaOperacion
-        variante="portada"
-        className="absolute inset-x-0 top-0 h-[52svh] w-full lg:inset-0 lg:h-full"
-      />
-      <div className="velo-portada" />
+      <div className="relative">
+        <MuroDeSoluciones />
 
-      <p className="rotulo absolute top-8 right-[clamp(1.375rem,4.4vw,4rem)] hidden items-center gap-2.5 !text-texto lg:flex" aria-hidden>
-        <span className="latir size-2 rounded-full bg-ok" />
-        En vivo
-        <span className="ml-3 text-texto-3">Ilustración</span>
-      </p>
-
-      <div className="contenedor relative flex min-h-[calc(100svh-5rem)] flex-col justify-end lg:justify-between">
-        <div className="max-w-[46.25rem] pt-[34svh] pb-10 lg:pt-[clamp(4rem,11svh,6.5rem)] lg:pb-0">
+        <div className="contenedor relative flex min-h-[calc(100svh-5rem)] flex-col justify-end pt-[36svh] pb-10 lg:justify-center lg:pt-16 lg:pb-16">
           <p className="rotulo">{portada.etiqueta}</p>
 
-          {/* El titular no lleva animación de entrada: es el elemento más
-              grande de la pantalla y el que mide Google para la velocidad. */}
-          <h1 className="titular-1 mt-5 lg:mt-7">{portada.titulo}</h1>
+          <h1 className="titular-0 mt-5 lg:mt-7">
+            {portada.titulo.map((renglon, i) => (
+              <span key={renglon} className="renglon">
+                <span
+                  className={i === portada.titulo.length - 1 ? 'text-marca-2' : undefined}
+                  style={{ animationDelay: `${i * 90}ms` }}
+                >
+                  {renglon}{' '}
+                </span>
+              </span>
+            ))}
+          </h1>
 
-          <p className="mt-5 max-w-[37.5rem] text-lectura leading-relaxed text-texto-2 lg:mt-7">
-            <span className="lg:hidden">{portada.bajadaCorta}</span>
-            <span className="hidden lg:inline">{portada.bajada}</span>
-          </p>
+          <p className="mt-6 max-w-[31rem] text-lectura leading-relaxed text-texto-2 lg:mt-8">{portada.bajada}</p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row lg:mt-9">
-            <Link href="#contacto" className="boton boton-primario">
+            <Link href="#contacto" className="boton boton-primario boton-grande">
               {portada.ctaPrincipal}
               <Icono nombre="flecha" className="size-4" />
             </Link>
-            <Link href="#proyectos" className="boton hidden text-texto hover:text-marca-2 sm:inline-flex">
+            <Link href="#capacidades" className="boton boton-secundario boton-grande">
               {portada.ctaSecundario}
             </Link>
           </div>
         </div>
+      </div>
 
-        {/* Las seis capacidades, nombradas desde la primera pantalla: el que
-            entra tiene que leer "e-commerce", "CRM + IA" y "marketing
-            digital" sin bajar. */}
-        <ul className="grid grid-cols-2 gap-x-4 border-t border-texto/15 py-5 lg:mt-12 lg:grid-cols-6 lg:py-0">
-          {capacidades.lista.map((c, i) => (
-            <li key={c.slug}>
-              <Link
-                href={`/capacidades/${c.slug}`}
-                className="group block w-full py-1.5 lg:pt-6 lg:pb-7"
-              >
-                <span className="rotulo hidden lg:block">{String(i + 1).padStart(2, '0')}</span>
-                <span className="block text-chico text-texto-2 transition-colors duration-300 group-hover:text-marca-2 lg:mt-2.5 lg:font-display lg:text-[1.125rem] lg:font-medium lg:tracking-tight lg:text-texto">
-                  {c.nombre}
-                </span>
-              </Link>
-            </li>
+      {/* La cinta: los servicios pasando, en letra grande. */}
+      <div className="cinta border-y border-texto/12 py-5 lg:py-7" aria-hidden>
+        <div className="cinta-pista">
+          {[0, 1].map((copia) => (
+            <ul key={copia} className="cinta-tanda">
+              {nombres.map((nombre) => (
+                <li key={nombre}>{nombre}</li>
+              ))}
+            </ul>
           ))}
-        </ul>
+        </div>
+      </div>
+
+      {/* Quiénes ya trabajan con Valtus. */}
+      <div className="contenedor py-9 lg:py-11">
+        <div className="flex flex-col items-center gap-7 lg:flex-row lg:gap-14">
+          <p className="flex-none text-chico text-texto-3">{cierre.clientesTitulo}</p>
+          <ul className="flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-6 sm:flex-nowrap sm:justify-between">
+            {clientes.map((cliente) => (
+              <li key={cliente} className="flex basis-[calc(33.333%-1rem)] items-center justify-center sm:basis-auto">
+                <Marca
+                  nombre={cliente}
+                  logo={logoPublicado('clientes', aSlug(cliente))}
+                  alto={26}
+                  tenue
+                  className="font-display text-[1.375rem] font-semibold tracking-tight text-texto-2"
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

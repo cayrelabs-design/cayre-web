@@ -108,33 +108,35 @@ function Dibujo({ clave }: { clave: Proyecto['clave'] }) {
   return <DibujoDeposito />;
 }
 
+// El orden en que se muestran. Ninguno es "el" producto de Valtus: son tres
+// ejemplos de lo que se hace a medida, y el más amplio va primero.
+const ORDEN: Proyecto['clave'][] = ['ecosistema', 'deposito', 'logistica'];
+
 export function Proyectos() {
   return (
-    <section id="proyectos" className="clara border-t border-texto/10 py-20 lg:py-28">
+    <section id="proyectos" className="azul py-20 lg:py-32">
       <div className="contenedor">
-        <div className="cabeza-seccion" data-revelar>
-          <p className="rotulo">{proyectos.etiqueta}</p>
-          <h2 className="titular-2 max-w-[22ch]">{proyectos.titulo}</h2>
+        <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-20" data-revelar>
+          <div>
+            <p className="rotulo">{proyectos.etiqueta}</p>
+            <h2 className="titular-1 mt-5">{proyectos.titulo}</h2>
+          </div>
+          <p className="max-w-[30rem] text-lectura leading-relaxed text-texto-2 lg:pb-3">{proyectos.texto}</p>
         </div>
 
-        <ul className="mt-12 grid gap-x-7 gap-y-14 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
-          {proyectos.lista.map((p) => (
+        <ul className="mt-12 grid gap-x-5 gap-y-12 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+          {ORDEN.map((clave) => proyectos.lista.find((p) => p.clave === clave)!).map((p) => (
             <li key={p.clave} data-revelar>
-              {/* El lienzo es siempre oscuro, aunque la sección sea clara:
-                  es una ventana a la sala de control. */}
-              <div className="relative aspect-[418/296] overflow-hidden bg-[#05080f]">
+              <div className="relative aspect-[418/296] overflow-hidden rounded-3xl bg-[#05080f] shadow-[0_30px_60px_-30px_rgba(2,12,30,0.7)]">
                 <Dibujo clave={p.clave} />
               </div>
-              <p className="rotulo mt-4">{p.sector}</p>
-              <h3 className="mt-3.5 text-[1.5625rem] leading-[1.12] tracking-[-0.03em]">{p.titulo}</h3>
-              <p className="mt-2.5 text-[0.9375rem] leading-normal text-texto-2">{p.texto}</p>
+              <p className="mt-6 text-chico font-semibold text-texto-2">{p.sector}</p>
+              <h3 className="mt-2 text-[1.75rem] leading-[1.08] font-semibold tracking-[-0.035em]">{p.titulo}</h3>
+              <p className="mt-3 text-base leading-normal text-texto-2">{p.texto}</p>
             </li>
           ))}
         </ul>
 
-        <p className="rotulo mt-12 !text-texto-3" data-revelar>
-          Los dibujos son ilustraciones. No representan datos de ningún cliente.
-        </p>
       </div>
     </section>
   );

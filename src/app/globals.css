@@ -963,3 +963,278 @@
   white-space: nowrap;
 }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Rediseño comercial (rama rediseno-3)
+
+   La dirección: sitio de agencia. Letra enorme, pocas palabras, movimiento,
+   botones redondos y un bloque de azul pleno. Lo que cambia respecto de la
+   versión anterior está todo en este bloque; va al final para pisar las
+   reglas de más arriba.
+   ═══════════════════════════════════════════════════════════════════════ */
+@layer components {
+  /* Los rótulos dejan la letra de máquina: se leía a panel técnico. */
+  .rotulo {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  /* Tres tamaños de titular. El 0 es el de la portada y el del cierre. */
+  .titular-0 {
+    font-size: clamp(3.1rem, 8.6vw, 8.75rem);
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+    font-weight: 600;
+  }
+  .titular-1 {
+    font-size: clamp(2.75rem, 6.6vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    font-weight: 600;
+  }
+  .titular-2 {
+    font-size: clamp(2.125rem, 4.4vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-weight: 600;
+  }
+
+  /* El titular de la portada entra renglón por renglón, desde abajo. El
+     relleno de abajo evita que se corten la "g" y la "p". */
+  .renglon {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+  .renglon > span {
+    display: inline-block;
+    animation: subirRenglon 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes subirRenglon {
+    from {
+      transform: translateY(108%);
+    }
+  }
+
+  /* Botones en pastilla. */
+  .boton {
+    border-radius: 999px;
+  }
+  .boton-grande {
+    min-height: 3.625rem;
+    padding-inline: 2rem;
+    font-size: 1rem;
+  }
+
+  /* Una sección de azul pleno: el corte de color del sitio. */
+  .azul {
+    --color-fondo: #0b65a0;
+    --color-fondo-2: #0a5a8f;
+    --color-texto: #ffffff;
+    --color-texto-2: #dcecf8;
+    --color-texto-3: #b9d8ed;
+    --color-marca-2: #cbe9fb;
+    --color-cian: #cbe9fb;
+    --color-white: #ffffff;
+    background: var(--color-fondo);
+    color: var(--color-texto-2);
+  }
+
+  /* ── El muro de soluciones ────────────────────────────────────────────
+     Tres columnas de pantallas, inclinadas, que suben y bajan sin parar.
+     En el teléfono ocupa la mitad de arriba; en pantalla ancha, la derecha. */
+  .muro {
+    --g: 1rem;
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 42svh;
+    overflow: hidden;
+    perspective: 1500px;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent);
+    mask-image: linear-gradient(to bottom, #000 50%, transparent);
+  }
+  .muro-plano {
+    position: absolute;
+    top: -14%;
+    left: 50%;
+    display: flex;
+    gap: var(--g);
+    transform: translateX(-46%) rotateX(16deg) rotateY(-18deg) rotateZ(6deg) scale(0.8);
+    transform-origin: center top;
+  }
+  .muro-columna {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: var(--g);
+    width: 17rem;
+    animation: muroSube 60s linear infinite;
+    will-change: transform;
+  }
+  .muro-tanda {
+    display: flex;
+    flex-direction: column;
+    gap: var(--g);
+  }
+  /* Cada columna lleva tres copias: avanza una y vuelve a empezar. */
+  @keyframes muroSube {
+    to {
+      transform: translateY(calc(-33.3333% - var(--g) / 3));
+    }
+  }
+  @media (min-width: 64rem) {
+    .muro {
+      --g: 1.25rem;
+      inset: 0 0 0 auto;
+      width: 60%;
+      height: auto;
+      -webkit-mask-image: linear-gradient(to right, transparent 6%, rgba(0, 0, 0, 0.5) 34%, #000 56%),
+        linear-gradient(to bottom, transparent, #000 14%, #000 80%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to right, transparent 6%, rgba(0, 0, 0, 0.5) 34%, #000 56%),
+        linear-gradient(to bottom, transparent, #000 14%, #000 80%, transparent);
+      mask-composite: intersect;
+    }
+    .muro-plano {
+      top: -20%;
+      right: -3%;
+      left: auto;
+      transform: rotateX(14deg) rotateY(-22deg) rotateZ(7deg);
+      transform-origin: 70% 40%;
+    }
+    .muro-columna {
+      width: 18.5rem;
+    }
+  }
+
+  /* Una pantalla del muro. */
+  .pantalla {
+    border-radius: 1.125rem;
+    background: #0e1628;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 1rem;
+    box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.8);
+    font-family: var(--font-sans);
+  }
+  .pantalla-clara {
+    background: #eef1f5;
+    border-color: transparent;
+  }
+  .pantalla-rotulo {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #4fb4ee;
+  }
+  .pantalla-clara .pantalla-rotulo {
+    color: #0b65a0;
+  }
+
+  /* ── La cinta ─────────────────────────────────────────────────────────
+     Palabras grandes que pasan de costado. Dos copias: avanza una entera. */
+  .cinta {
+    overflow: hidden;
+  }
+  .cinta-pista {
+    display: flex;
+    width: max-content;
+    animation: cintaPasa 42s linear infinite;
+  }
+  .cinta-tanda {
+    display: flex;
+    flex: none;
+    align-items: center;
+  }
+  .cinta-tanda li {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 4.2vw, 3.75rem);
+    letter-spacing: -0.045em;
+    line-height: 1;
+    color: var(--color-texto);
+    white-space: nowrap;
+  }
+  .cinta-tanda li::after {
+    content: '';
+    width: 0.3em;
+    height: 0.3em;
+    margin-inline: 0.6em;
+    border-radius: 999px;
+    background: var(--color-marca-2);
+  }
+  .cinta-contorno .cinta-tanda li {
+    color: transparent;
+    letter-spacing: 0;
+    font-weight: 500;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--color-texto) 60%, transparent);
+  }
+  @keyframes cintaPasa {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* ── Los servicios: un renglón enorme por cada uno ─────────────────── */
+  .renglon-servicio {
+    display: block;
+    border-top: 1px solid color-mix(in srgb, var(--color-texto) 12%, transparent);
+    padding-block: clamp(1.25rem, 2.3vw, 2.125rem);
+    transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .renglon-servicio:hover,
+  .renglon-servicio:focus-visible {
+    background-color: #0b65a0;
+  }
+  .renglon-servicio-nombre {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2rem, 6vw, 5.75rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--color-texto);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .renglon-servicio:hover .renglon-servicio-nombre {
+    transform: translateX(0.14em);
+  }
+
+  /* El número de cada paso de "Cómo trabajamos". */
+  .numero-paso {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(4.5rem, 8vw, 7.5rem);
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    color: var(--color-marca-2);
+  }
+
+  /* Las tres plataformas propias. */
+  .tarjeta-plataforma {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+    min-height: 21rem;
+    padding: 1.75rem;
+    border-radius: 1.5rem;
+    background: var(--color-superficie);
+    border: 1px solid color-mix(in srgb, var(--color-texto) 8%, transparent);
+    transition:
+      background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .tarjeta-plataforma:hover,
+  .tarjeta-plataforma:focus-visible {
+    background: #0b65a0;
+    transform: translateY(-4px);
+  }
+}
