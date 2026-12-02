@@ -61,9 +61,11 @@ habitual. Leer la guía que corresponda en `node_modules/next/dist/docs/`.
     de esta web va debajo, en `src/content/legal.ts`. No cambiarles la
     dirección ni sacar el texto de la plataforma sin hablarlo con quien maneja
     esa aplicación.
-7. **Los proyectos se muestran con su estado real** ("En curso", "En diseño"),
-   nunca como caso terminado si no lo están, y sin nombrar al cliente salvo
-   autorización. Lo que se encuentra adentro de un cliente es del cliente.
+7. **Es un sitio comercial: los proyectos van sin cartel de avance** ("en
+   curso", "en diseño"; decisión del dueño, 2/12/2026, que repite la del
+   12/11 para los sistemas). Se cuentan como soluciones, sin nombrar al
+   cliente salvo autorización. Ningún ejemplo de un cliente puntual puede
+   parecer el producto central de Valtus.
 8. **Los dibujos son ilustraciones y lo dicen.** El mapa de la portada y los
    dibujos de los proyectos están hechos en código: no son capturas ni datos
    de nadie, y llevan la leyenda "Ilustración". No se publican fotos generadas

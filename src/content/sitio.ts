@@ -11,9 +11,9 @@
 //  · "Primer nivel" se demuestra, no se escribe. Ningún superlativo, ninguna
 //    cifra, ningún "líderes". (Sigue valiendo la regla de honestidad: no se
 //    publican antigüedad, cantidad de clientes, testimonios ni estadísticas.)
-//  · Un proyecto se muestra con su estado real. Lo que está en curso dice "en
-//    curso"; no se presenta como caso terminado. Sin nombre del cliente salvo
-//    autorización expresa.
+//  · Es un sitio comercial: los proyectos se cuentan como soluciones, SIN
+//    cartel de avance ("en curso", "en diseño"). Decisión del dueño, 2/12/2026.
+//    Sin nombre del cliente salvo autorización expresa.
 //  · E-commerce, CRM + IA y marketing digital van con nombre propio: son tres
 //    de las seis capacidades y tienen que leerse de un vistazo.
 
@@ -156,14 +156,9 @@ export const capacidades: {
 
 export const capacidadPorSlug = (slug: string) => capacidades.lista.find((c) => c.slug === slug);
 
-// ⚠️ El estado de cada proyecto es un dato que tiene que confirmar el dueño.
-// Los tres salieron de consultas y trabajos que contó el 3/12/2026; los
-// estados de acá ("en curso", "en diseño") son la mejor lectura de lo que
-// dijo, no un dato verificado. Si un estado cambia, se cambia acá.
 export type Proyecto = {
   clave: 'logistica' | 'ecosistema' | 'deposito';
   sector: string;
-  estado: 'En curso' | 'En diseño' | 'En producción';
   titulo: string;
   texto: string;
 };
@@ -175,14 +170,12 @@ export const proyectos: { etiqueta: string; titulo: string; lista: Proyecto[] } 
     {
       clave: 'logistica',
       sector: 'Logística y distribución',
-      estado: 'En curso',
       titulo: 'Seguimiento en vivo de toda la operatoria de una red logística',
       texto: 'Cada unidad, cada entrega y cada demora, visibles en un solo tablero mientras ocurren.',
     },
     {
       clave: 'ecosistema',
       sector: 'Retail con sucursales',
-      estado: 'En curso',
       titulo: 'Un ecosistema de venta online, administración y agentes de IA',
       texto:
         'Comercio electrónico, gestión interna de todas las sucursales y atención automatizada, sobre una misma base.',
@@ -190,7 +183,6 @@ export const proyectos: { etiqueta: string; titulo: string; lista: Proyecto[] } 
     {
       clave: 'deposito',
       sector: 'Depósitos',
-      estado: 'En diseño',
       titulo: 'Control de depósito con drones y cámaras infrarrojas',
       texto:
         'Inventario y detección de anomalías sin detener la operación ni subir a una persona a la estantería.',

@@ -8,8 +8,8 @@ import { MapaOperacion } from './MapaOperacion';
  * desde arriba. Son ilustraciones hechas en código, no fotos ni capturas, y no
  * representan los datos de ningún cliente.
  *
- * El estado va a la vista ("en curso", "en diseño"). No se presenta como caso
- * terminado algo que no lo está.
+ * Sin cartel de avance: es un sitio comercial y cada proyecto se cuenta como
+ * una solución (decisión del dueño, 2/12/2026).
  */
 
 /** Un ecosistema: la plataforma central y todo lo que se le conecta. */
@@ -125,13 +125,7 @@ export function Proyectos() {
               <div className="relative aspect-[418/296] overflow-hidden bg-[#05080f]">
                 <Dibujo clave={p.clave} />
               </div>
-              <div className="mt-4 flex items-center justify-between gap-4">
-                <span className="rotulo">{p.sector}</span>
-                <span className="rotulo flex items-center gap-2 !text-texto-2">
-                  <span className="size-[7px] rounded-full bg-marca" aria-hidden />
-                  {p.estado}
-                </span>
-              </div>
+              <p className="rotulo mt-4">{p.sector}</p>
               <h3 className="mt-3.5 text-[1.5625rem] leading-[1.12] tracking-[-0.03em]">{p.titulo}</h3>
               <p className="mt-2.5 text-[0.9375rem] leading-normal text-texto-2">{p.texto}</p>
             </li>
