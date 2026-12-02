@@ -17,7 +17,8 @@ habitual. Leer la guía que corresponda en `node_modules/next/dist/docs/`.
 | Qué | Dónde |
 |---|---|
 | Textos de la web | `src/content/sitio.ts` (portada, capacidades, proyectos, método), `productos.ts` (las plataformas), `legal.ts`, `landing.ts` (contacto y empresas autorizadas) |
-| El mapa de la portada | `src/lib/mapa.ts` (lo arma) y `src/components/MapaOperacion.tsx` (lo dibuja) |
+| El muro de la portada | `src/components/MuroDeSoluciones.tsx` |
+| El mapa (solo en un ejemplo de "A medida" y en el 404) | `src/lib/mapa.ts` y `src/components/MapaOperacion.tsx` |
 | Secciones de la web | `src/components/` |
 | Pantallas del back office | `src/app/interno/` |
 | Piezas y lógica del back office | `src/interno/` |
@@ -32,8 +33,9 @@ habitual. Leer la guía que corresponda en `node_modules/next/dist/docs/`.
 0. **Qué tiene que quedar del sitio** (decisión del dueño, 2/12/2026; reemplaza
    a la del 12/11): Valtus es una consultora en tecnología de operaciones.
    Estudia cómo opera una empresa y diseña, construye e implementa la
-   tecnología que la hace rendir. Tono empresarial, técnico y sobrio, de
-   primer nivel. Por ahora le habla a Argentina. Tiene que quedar a la vista
+   tecnología que la hace rendir. Es un sitio COMERCIAL, con estilo de agencia
+   digital: letra enorme, pocas palabras, movimiento y textos que venden.
+   Por ahora le habla a Argentina. Tiene que quedar a la vista
    que también hace e-commerce, marketing digital y CRM con inteligencia
    artificial: son tres de las seis capacidades y se nombran en la portada.
    Las plataformas propias (Valtus360, ValtusCRM, ValtusPOS) son la base sobre
@@ -47,8 +49,9 @@ habitual. Leer la guía que corresponda en `node_modules/next/dist/docs/`.
    `src/content/landing.ts`). No se agrega ninguna sin permiso del dueño, y
    ninguna aparece como cliente antes de firmar.
 4. **No se muestran caras ni nombres del equipo.**
-5. **Una sola oferta:** la primera conversación ("Hablemos de tu operación").
-   Todos los botones llevan al mismo formulario. No sumar botones que compitan.
+5. **Una sola oferta:** la primera reunión, sin cargo ("Quiero una reunión",
+   "¿Hablamos?"). Todos los botones llevan al mismo formulario. No sumar
+   botones que compitan.
 9. **Cada sistema tiene su página** (`/sistemas/valtus360`, `/sistemas/crm`,
    `/sistemas/pos`; decisión del dueño, 12/11/2026). No tienen textos propios:
    salen de `src/content/productos.ts`. Cada capacidad también tiene la suya
@@ -66,9 +69,10 @@ habitual. Leer la guía que corresponda en `node_modules/next/dist/docs/`.
    12/11 para los sistemas). Se cuentan como soluciones, sin nombrar al
    cliente salvo autorización. Ningún ejemplo de un cliente puntual puede
    parecer el producto central de Valtus.
-8. **Los dibujos son ilustraciones y lo dicen.** El mapa de la portada y los
-   dibujos de los proyectos están hechos en código: no son capturas ni datos
-   de nadie, y llevan la leyenda "Ilustración". No se publican fotos generadas
+8. **La imagen de la portada es el muro de soluciones**
+   (`src/components/MuroDeSoluciones.tsx`): varias pantallas de muestra a la
+   vez, dibujadas en código, con datos inventados. Ninguna puede dominar ni
+   llevar el nombre o los datos de un cliente. No se publican fotos generadas
    como si fueran la operación de un cliente.
 11. **No se dice cómo se cobra ni se prometen resultados.** Cada proyecto tiene
     condiciones propias, escritas en su propuesta. Sin superlativos.
