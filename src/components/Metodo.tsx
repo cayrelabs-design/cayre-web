@@ -15,7 +15,7 @@ import { metodo } from '@/content/sitio';
  */
 export function Metodo() {
   return (
-    <section id="metodo" className="bg-fondo py-20 lg:py-32">
+    <section id="metodo" className="bg-fondo pt-14 pb-6 lg:pt-20 lg:pb-8">
       <div className="contenedor">
         <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.15fr]">
           <div className="lg:sticky lg:top-28 lg:self-start" data-revelar>
@@ -40,7 +40,7 @@ export function Metodo() {
           </ol>
         </div>
 
-        <ul className="mt-6 grid gap-4 md:grid-cols-3 lg:mt-14">
+        <ul className="mt-4 grid gap-4 md:grid-cols-3 lg:mt-8">
           {metodo.principios.map((p) => (
             <li key={p.titulo} data-revelar className="rounded-3xl bg-texto/[0.055] p-7 lg:p-8">
               <p className="font-display text-[1.375rem] leading-tight font-semibold tracking-[-0.03em] text-texto">

@@ -81,8 +81,8 @@
   --color-info-suave: #e6eefc;
 
   /* Tipografías: las inyecta layout.tsx con next/font */
-  --font-display: var(--fuente-display), system-ui, sans-serif;
-  --font-sans: var(--fuente-cuerpo), system-ui, sans-serif;
+  --font-display: var(--fuente-archivo), system-ui, sans-serif;
+  --font-sans: var(--fuente-archivo), system-ui, sans-serif;
   --font-mono: var(--fuente-mono), ui-monospace, monospace;
 }
 
@@ -110,9 +110,14 @@
   h5 {
     font-family: var(--font-display);
     font-weight: 500;
-    letter-spacing: -0.04em;
+    font-stretch: 118%;
+    letter-spacing: -0.035em;
     color: var(--color-texto);
     text-wrap: balance;
+  }
+  /* Todo lo que usa la letra de títulos sin ser un título. */
+  .font-display {
+    font-stretch: 118%;
   }
 
   /* Zonas táctiles: nada que se toque con el dedo mide menos de 44 px de
@@ -853,7 +858,9 @@
 /* Van en la capa base: asi una clase puesta en el titulo (un color, un
    tamano) sigue ganando, igual que en el resto del sitio. */
 @layer base {
-  .interno :is(h1, h2, h3, h4, h5) {
+  .interno :is(h1, h2, h3, h4, h5),
+  .interno .font-display {
+    font-stretch: 100%;
     color: inherit;
     font-family: inherit;
     letter-spacing: -0.02em;
@@ -983,22 +990,30 @@
 
   /* Tres tamaños de titular. El 0 es el de la portada y el del cierre. */
   .titular-0 {
-    font-size: clamp(3.1rem, 8.6vw, 8.75rem);
-    line-height: 0.92;
-    letter-spacing: -0.055em;
-    font-weight: 600;
+    font-size: clamp(1.85rem, 9.6vw, 4.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    font-weight: 700;
   }
   .titular-1 {
-    font-size: clamp(2.75rem, 6.6vw, 6.5rem);
-    line-height: 0.95;
-    letter-spacing: -0.05em;
-    font-weight: 600;
+    font-size: clamp(2rem, 8.6vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-weight: 700;
   }
   .titular-2 {
-    font-size: clamp(2.125rem, 4.4vw, 4rem);
-    line-height: 1;
-    letter-spacing: -0.045em;
-    font-weight: 600;
+    font-size: clamp(1.75rem, 3.4vw, 3.125rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+  }
+  @media (min-width: 64rem) {
+    .titular-0 {
+      font-size: clamp(4rem, 6.7vw, 7rem);
+    }
+    .titular-1 {
+      font-size: clamp(3.25rem, 5vw, 5.125rem);
+    }
   }
 
   /* El titular de la portada entra renglón por renglón, desde abajo. El
@@ -1154,9 +1169,10 @@
     display: flex;
     align-items: center;
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(1.75rem, 4.2vw, 3.75rem);
-    letter-spacing: -0.045em;
+    font-stretch: 118%;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3.4vw, 3rem);
+    letter-spacing: -0.035em;
     line-height: 1;
     color: var(--color-texto);
     white-space: nowrap;
@@ -1185,10 +1201,11 @@
   .numero-paso {
     display: block;
     font-family: var(--font-display);
-    font-weight: 600;
+    font-stretch: 118%;
+    font-weight: 700;
     font-size: clamp(4.5rem, 8vw, 7.5rem);
     line-height: 0.8;
-    letter-spacing: -0.06em;
+    letter-spacing: -0.04em;
     color: var(--color-marca-2);
   }
 }
@@ -1344,9 +1361,9 @@
      pleno y los demás, apagados. */
   @media (min-width: 64rem) {
     .explorador-cuerpo {
-      grid-template-columns: 0.74fr 1.26fr;
+      grid-template-columns: 0.84fr 1.16fr;
       align-items: center;
-      gap: 3rem;
+      gap: 2.5rem;
     }
     .explorador-lista {
       flex-direction: column;
@@ -1383,9 +1400,11 @@
     .explorador-nombre,
     .explorador-opcion:has(input:checked) .explorador-nombre {
       font-family: var(--font-display);
-      font-size: clamp(2.25rem, 3.5vw, 3.375rem);
-      line-height: 1.04;
-      letter-spacing: -0.05em;
+      font-stretch: 118%;
+      font-weight: 700;
+      font-size: clamp(1.875rem, 2.9vw, 2.875rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
       color: var(--color-texto);
       white-space: normal;
     }
@@ -1472,10 +1491,11 @@
   }
   .abanico-nombre {
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.75rem;
+    font-stretch: 118%;
+    font-weight: 700;
+    font-size: 1.5rem;
     line-height: 1;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.035em;
     color: var(--color-texto);
     white-space: nowrap;
   }
@@ -1548,7 +1568,7 @@
     .abanico-nombre {
       writing-mode: vertical-rl;
       transform: rotate(180deg);
-      font-size: clamp(2.25rem, 3.2vw, 3.125rem);
+      font-size: clamp(2rem, 2.8vw, 2.75rem);
     }
     .abanico-rubro {
       display: none;
@@ -1613,7 +1633,7 @@
     flex-direction: column;
     gap: 1rem;
     /* Aire abajo: el mazo completo se queda un rato antes de irse. */
-    padding-bottom: 4.5rem;
+    padding-bottom: 2.5rem;
   }
   .mazo-carta {
     --color-texto: #ffffff;
@@ -1708,8 +1728,8 @@
     }
     @keyframes deslizar {
       from {
-        opacity: 0.2;
-        transform: translateX(-7%);
+        opacity: 0.35;
+        transform: translateX(-2.5rem);
       }
     }
   }

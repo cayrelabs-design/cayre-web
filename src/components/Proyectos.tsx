@@ -118,7 +118,7 @@ const ORDEN: Proyecto['clave'][] = ['ecosistema', 'deposito', 'logistica'];
 
 export function Proyectos() {
   return (
-    <section id="proyectos" className="azul azul-seccion py-20 lg:py-32">
+    <section id="proyectos" className="azul azul-seccion py-14 lg:py-20">
       <div className="contenedor">
         <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-20" data-revelar>
           <div>
@@ -128,7 +128,7 @@ export function Proyectos() {
           <p className="max-w-[30rem] text-lectura leading-relaxed text-texto-2 lg:pb-3">{proyectos.texto}</p>
         </div>
 
-        <ul className="panorama mt-12 grid gap-5 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+        <ul className="panorama mt-9 grid gap-5 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
           {ORDEN.map((clave) => proyectos.lista.find((p) => p.clave === clave)!).map((p) => (
             <li key={p.clave} className="ficha-medida" data-revelar>
               <div className="ficha-medida-dibujo relative aspect-[418/296] overflow-hidden">

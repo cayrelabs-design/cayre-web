@@ -27,7 +27,7 @@ const PANTALLAS: Record<string, ClaveDePantalla[]> = {
 
 export function Plataformas() {
   return (
-    <section id="plataformas" className="bg-fondo pt-10 lg:pt-16">
+    <section id="plataformas" className="bg-fondo pt-2 lg:pt-6">
       <div className="contenedor">
         <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-20" data-revelar>
           <div>
@@ -37,7 +37,7 @@ export function Plataformas() {
           <p className="max-w-[30rem] text-lectura leading-relaxed text-texto-2 lg:pb-3">{plataformas.texto}</p>
         </div>
 
-        <div className="abanico mt-10 lg:mt-16" role="radiogroup" aria-label="Elegí una plataforma" data-revelar>
+        <div className="abanico mt-8 lg:mt-10" role="radiogroup" aria-label="Elegí una plataforma" data-revelar>
           {plataformas.lista.map((p, i) => {
             const sistema = SISTEMAS.find((s) => s.slug === p.slug);
             if (!sistema) return null;
@@ -97,7 +97,7 @@ export function Plataformas() {
 
       {/* Los rubros, pasando. Quien lee la página por voz los recibe como
           una lista común. */}
-      <div className="cinta cinta-contorno mt-16 border-y border-texto/12 py-6 lg:mt-24 lg:py-9">
+      <div className="cinta cinta-contorno mt-12 border-y border-texto/12 py-5 lg:mt-16 lg:py-7">
         <p className="sr-only">Rubros: {plataformas.industrias.join(', ')}.</p>
         <div className="cinta-pista" aria-hidden style={{ animationDirection: 'reverse' }}>
           {[0, 1].map((copia) => (

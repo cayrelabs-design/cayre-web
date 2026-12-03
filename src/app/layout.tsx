@@ -1,26 +1,22 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Mono, Inter, Inter_Tight } from 'next/font/google';
+import { Archivo, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 
 // next/font descarga y aloja las tipografías en nuestro propio dominio: no hay
 // pedido a Google en la visita y no hay salto de maquetado mientras carga.
 //
-// Tres voces, cada una con un trabajo:
-//  · Inter Tight para los títulos: neutra, grande y sin peso. Es el tono de
-//    una consultora de tecnología: no grita.
-//  · Inter para leer.
-//  · IBM Plex Mono para rótulos y datos: la letra de un tablero de control.
-// Sin lista de pesos: Inter Tight es variable y viaja en un solo archivo con
-// todos. (Con la lista de pesos, la herramienta de armado de Next fallaba.)
-const display = Inter_Tight({
+// Dos voces:
+//  · Archivo para todo. Es una sola letra con ancho variable: los títulos la
+//    usan ensanchada (ancha y contundente, la eligió Leo el 2/12/2026) y el
+//    texto de lectura, en su ancho normal. El ensanchado se pide en
+//    globals.css (font-stretch).
+//  · IBM Plex Mono para los datos de los dibujos.
+// Sin lista de pesos: es variable y viaja en un solo archivo con todos. (Con
+// la lista de pesos, la herramienta de armado de Next fallaba.)
+const archivo = Archivo({
   subsets: ['latin'],
-  variable: '--fuente-display',
-  display: 'swap',
-});
-
-const cuerpo = Inter({
-  subsets: ['latin'],
-  variable: '--fuente-cuerpo',
+  axes: ['wdth'],
+  variable: '--fuente-archivo',
   display: 'swap',
 });
 
@@ -56,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="es-AR"
-      className={`${display.variable} ${cuerpo.variable} ${mono.variable} h-full antialiased`}
+      className={`${archivo.variable} ${mono.variable} h-full antialiased`}
     >
       <head>
         {/* Si el navegador no corre JavaScript, el observador que revela los

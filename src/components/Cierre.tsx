@@ -9,7 +9,7 @@ import { FormularioConsulta } from './FormularioConsulta';
  */
 export function Cierre() {
   return (
-    <section id="contacto" className="bg-fondo py-10 lg:py-16">
+    <section id="contacto" className="bg-fondo py-8 lg:py-12">
       <div className="contenedor">
         {/* Un bloque de azul pleno, redondeado: el mismo material de las
             escenas de más arriba. */}

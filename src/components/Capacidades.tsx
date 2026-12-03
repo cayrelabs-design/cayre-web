@@ -33,13 +33,13 @@ export function Capacidades() {
     .filter((c) => c !== undefined);
 
   return (
-    <section id="capacidades" className="explorador bg-fondo py-20 lg:py-28">
+    <section id="capacidades" className="explorador bg-fondo pt-8 pb-12 lg:pt-10 lg:pb-16">
       <div className="contenedor" data-revelar>
         <p className="rotulo">{servicios.etiqueta}</p>
         <h2 className="titular-1 desliza mt-5 max-w-[14ch]">{servicios.titulo}</h2>
       </div>
 
-      <div className="contenedor explorador-cuerpo mt-10 lg:mt-16">
+      <div className="contenedor explorador-cuerpo mt-8 lg:mt-10">
         <div className="explorador-lista" role="radiogroup" aria-label="Elegí un servicio" data-revelar>
           {lista.map((c, i) => (
             <label key={c.slug} className="explorador-opcion">
