@@ -1562,6 +1562,60 @@
     }
   }
 
+  /* El pulso: de las flechas sin elegir sale un aro que se abre y se apaga,
+     una después de la otra, de arriba hacia abajo. Es la invitación a tocar.
+     No late la elegida ni la que tiene el cursor encima, y no hay pulso si
+     el visitante pidió menos movimiento. Solo cambian el tamaño y la
+     opacidad del aro: no mueve nada de lugar. */
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    .explorador-flecha {
+      position: relative;
+    }
+    .explorador-flecha::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      border: 1px solid var(--color-marca-2);
+      opacity: 0;
+      pointer-events: none;
+      animation: pulsoFlecha 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    .explorador-opcion:nth-child(2) .explorador-flecha::after {
+      animation-delay: 0.16s;
+    }
+    .explorador-opcion:nth-child(3) .explorador-flecha::after {
+      animation-delay: 0.32s;
+    }
+    .explorador-opcion:nth-child(4) .explorador-flecha::after {
+      animation-delay: 0.48s;
+    }
+    .explorador-opcion:nth-child(5) .explorador-flecha::after {
+      animation-delay: 0.64s;
+    }
+    .explorador-opcion:nth-child(6) .explorador-flecha::after {
+      animation-delay: 0.8s;
+    }
+    .explorador-opcion:has(input:checked) .explorador-flecha::after,
+    .explorador-opcion:hover .explorador-flecha::after {
+      animation: none;
+    }
+    @keyframes pulsoFlecha {
+      0% {
+        opacity: 0;
+        transform: scale(1);
+      }
+      12% {
+        opacity: 0.6;
+      }
+      48%,
+      100% {
+        opacity: 0;
+        transform: scale(1.5);
+      }
+    }
+  }
+
   /* La escena de un servicio. Hay seis, una encima de la otra; se ve la
      del servicio elegido. */
   .escena {
