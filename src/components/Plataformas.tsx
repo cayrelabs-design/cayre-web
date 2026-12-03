@@ -93,7 +93,7 @@ export function Plataformas() {
 
       {/* Los rubros, pasando. Quien lee la página por voz los recibe como
           una lista común. */}
-      <div className="cinta cinta-contorno mt-12 border-y border-texto/12 py-5 lg:mt-16 lg:py-7">
+      <div className="cinta cinta-contorno mt-12 border-y border-texto/12 py-4 lg:mt-16 lg:py-5">
         <p className="sr-only">Rubros: {plataformas.industrias.join(', ')}.</p>
         <div className="cinta-pista" aria-hidden style={{ animationDirection: 'reverse' }}>
           {[0, 1].map((copia) => (

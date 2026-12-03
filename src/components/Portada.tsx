@@ -56,7 +56,7 @@ export function Portada() {
       </div>
 
       {/* La cinta: los servicios pasando, en letra grande. */}
-      <div className="cinta border-y border-texto/12 py-5 lg:py-7" aria-hidden>
+      <div className="cinta border-y border-texto/12 py-4 lg:py-5" aria-hidden>
         <div className="cinta-pista">
           {[0, 1].map((copia) => (
             <ul key={copia} className="cinta-tanda">

@@ -1228,7 +1228,7 @@
     font-family: var(--font-display);
     font-stretch: 118%;
     font-weight: 700;
-    font-size: clamp(1.5rem, 3.4vw, 3rem);
+    font-size: clamp(1.25rem, 2.5vw, 2.125rem);
     letter-spacing: -0.035em;
     line-height: 1;
     color: var(--color-texto);
@@ -1438,13 +1438,40 @@
     outline-offset: 4px;
   }
 
-  /* En pantalla ancha: los seis nombres en letra enorme. El elegido queda
-     pleno y los demás, apagados. */
+  /* La pista: una línea que dice qué hacer. En una prueba con una persona,
+     la lista se leyó como un título y no como algo para tocar. */
+  .explorador-pista {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.875rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-texto);
+  }
+  .explorador-pista svg {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-marca-2);
+  }
+  .explorador-flecha {
+    display: none;
+  }
+
+  /* En pantalla ancha: los seis nombres en letra grande, como un menú. Cada
+     uno es un renglón con su línea y un botón redondo con flecha a la
+     derecha: se ve que se toca. El elegido queda en blanco, con el botón
+     lleno; los demás, tenues pero legibles (antes quedaban tan apagados que
+     parecían desactivados). */
   @media (min-width: 64rem) {
     .explorador-cuerpo {
       grid-template-columns: 0.84fr 1.16fr;
       align-items: center;
       gap: 2.5rem;
+    }
+    .explorador-pista {
+      margin-bottom: 1rem;
     }
     .explorador-lista {
       flex-direction: column;
@@ -1452,42 +1479,86 @@
       margin: 0;
       padding: 0;
       overflow: visible;
+      border-bottom: 1px solid color-mix(in srgb, var(--color-texto) 14%, transparent);
     }
-    .explorador-opcion {
+    .explorador-opcion,
+    .explorador-opcion:has(input:checked) {
+      display: grid;
+      grid-template-columns: 1.75rem 1fr auto;
       align-items: baseline;
       gap: 1.125rem;
       min-height: 0;
-      padding: 0.55rem 0;
+      padding: 0.9rem 0;
       border: 0;
+      border-top: 1px solid color-mix(in srgb, var(--color-texto) 14%, transparent);
       border-radius: 0;
-      opacity: 0.3;
-    }
-    .explorador-opcion:hover {
-      opacity: 0.72;
-      transform: translateX(0.5rem);
-    }
-    .explorador-opcion:has(input:checked) {
       background: transparent;
-      opacity: 1;
-      transform: translateX(0.5rem);
     }
     .explorador-num {
       display: block;
-      width: 1.75rem;
       font-size: 0.8125rem;
       font-weight: 600;
       color: var(--color-marca-2);
+      opacity: 0.6;
+      transition: opacity 0.4s;
     }
     .explorador-nombre,
     .explorador-opcion:has(input:checked) .explorador-nombre {
       font-family: var(--font-display);
       font-stretch: 118%;
       font-weight: 700;
-      font-size: clamp(1.875rem, 2.9vw, 2.875rem);
+      font-size: clamp(1.75rem, 2.6vw, 2.625rem);
       line-height: 1.08;
       letter-spacing: -0.035em;
-      color: var(--color-texto);
       white-space: normal;
+      transition:
+        color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .explorador-nombre {
+      color: color-mix(in srgb, var(--color-texto) 52%, transparent);
+    }
+    .explorador-flecha {
+      display: grid;
+      place-items: center;
+      align-self: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--color-texto) 24%, transparent);
+      color: color-mix(in srgb, var(--color-texto) 62%, transparent);
+      transition:
+        background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .explorador-flecha svg {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    /* Al pasar el cursor: el nombre se enciende y la flecha avanza. */
+    .explorador-opcion:hover .explorador-nombre {
+      color: color-mix(in srgb, var(--color-texto) 88%, transparent);
+      transform: translateX(0.375rem);
+    }
+    .explorador-opcion:hover .explorador-flecha {
+      border-color: color-mix(in srgb, var(--color-texto) 70%, transparent);
+      color: var(--color-texto);
+    }
+    .explorador-opcion:hover .explorador-flecha svg {
+      transform: translateX(3px);
+    }
+    /* El elegido. */
+    .explorador-opcion:has(input:checked) .explorador-nombre {
+      color: var(--color-texto);
+      transform: translateX(0.375rem);
+    }
+    .explorador-opcion:has(input:checked) .explorador-num {
+      opacity: 1;
+    }
+    .explorador-opcion:has(input:checked) .explorador-flecha {
+      background: #ffffff;
+      border-color: transparent;
+      color: #05080f;
     }
   }
 

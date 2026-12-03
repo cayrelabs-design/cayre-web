@@ -6,7 +6,10 @@ import { Vitrina, VITRINA_DE_SERVICIO } from './Vitrina';
 /**
  * Los servicios: un explorador.
  *
- * A la izquierda, los seis nombres en letra enorme. A la derecha, una escena
+ * A la izquierda, los seis nombres en letra grande, como un menú: cada uno
+ * con su línea y un botón redondo con flecha, y arriba una pista que dice
+ * qué hacer (en una prueba, sin eso no se entendía que se tocaban). A la
+ * derecha, una escena
  * de azul pleno con la pantalla de ese servicio (una captura grande, como la
  * de un sistema real, y una chica encima), su titular, lo que incluye y el
  * botón. Al tocar un nombre, la escena cambia y las pantallas entran.
@@ -30,16 +33,30 @@ export function Capacidades() {
       </div>
 
       <div className="contenedor explorador-cuerpo mt-8 lg:mt-10">
-        <div className="explorador-lista" role="radiogroup" aria-label="Elegí un servicio" data-revelar>
-          {lista.map((c, i) => (
-            <label key={c.slug} className="explorador-opcion">
-              <input type="radio" name="servicio" value={`s${i}`} defaultChecked={i === 0} className="sr-only" />
-              <span className="explorador-num" aria-hidden>
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <span className="explorador-nombre">{c.nombre}</span>
-            </label>
-          ))}
+        <div data-revelar>
+          {/* La pista: dice qué hacer. Sin ella la lista se leía como un
+              título, no como algo para tocar. */}
+          <p className="explorador-pista" aria-hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m4 4 6.5 16 2.3-6.7L19.5 11 4 4Z" />
+              <path d="m13.5 13.5 5.5 5.5" />
+            </svg>
+            Elegí un servicio y mirá qué incluye
+          </p>
+          <div className="explorador-lista" role="radiogroup" aria-label="Elegí un servicio y mirá qué incluye">
+            {lista.map((c, i) => (
+              <label key={c.slug} className="explorador-opcion">
+                <input type="radio" name="servicio" value={`s${i}`} defaultChecked={i === 0} className="sr-only" />
+                <span className="explorador-num" aria-hidden>
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span className="explorador-nombre">{c.nombre}</span>
+                <span className="explorador-flecha" aria-hidden>
+                  <Icono nombre="flecha" className="size-4" />
+                </span>
+              </label>
+            ))}
+          </div>
         </div>
 
         <div data-revelar>
