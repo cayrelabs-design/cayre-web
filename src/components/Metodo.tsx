@@ -10,8 +10,12 @@ import { metodo } from '@/content/sitio';
  * (position: sticky): no hay JavaScript y no se traba al bajar.
  *
  * Las cartas van del azul noche al azul de la marca: cada paso es un poco más
- * luminoso que el anterior. Debajo, los tres compromisos que le importan al
- * que está por contratar.
+ * luminoso que el anterior. Cuando están las cinco, el mazo se va entero, sin
+ * que una tape a otra.
+ *
+ * Debajo, los tres compromisos que le importan al que está por contratar, en
+ * un solo párrafo de letra grande: lo que se promete en blanco y la
+ * explicación más tenue. (Antes eran tres tarjetas iguales.)
  */
 export function Metodo() {
   return (
@@ -23,7 +27,7 @@ export function Metodo() {
             <h2 className="titular-1 desliza mt-5 max-w-[12ch]">{metodo.titulo}</h2>
           </div>
 
-          <ol className="mazo">
+          <ol className="mazo" style={{ '--n': metodo.pasos.length } as CSSProperties}>
             {metodo.pasos.map((paso, i) => (
               <li key={paso.nombre} className="mazo-carta" style={{ '--i': i } as CSSProperties}>
                 <span className="numero-paso" aria-hidden>
@@ -40,16 +44,13 @@ export function Metodo() {
           </ol>
         </div>
 
-        <ul className="mt-4 grid gap-4 md:grid-cols-3 lg:mt-8">
+        <p className="principios mt-10 lg:mt-14" data-revelar>
           {metodo.principios.map((p) => (
-            <li key={p.titulo} data-revelar className="rounded-3xl bg-texto/[0.055] p-7 lg:p-8">
-              <p className="font-display text-[1.375rem] leading-tight font-semibold tracking-[-0.03em] text-texto">
-                {p.titulo}
-              </p>
-              <p className="mt-2.5 text-base leading-normal text-texto-2">{p.texto}</p>
-            </li>
+            <span key={p.titulo}>
+              <strong>{p.titulo}.</strong> {p.texto}{' '}
+            </span>
           ))}
-        </ul>
+        </p>
       </div>
     </section>
   );

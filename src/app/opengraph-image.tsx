@@ -14,7 +14,7 @@ import { portada } from '@/content/sitio';
  * la portada: si mañana cambia el titular, la imagen cambia sola.
  */
 
-export const alt = 'Valtus — Tecnología para operaciones complejas';
+export const alt = 'Valtus — Hacemos crecer empresas con tecnología';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 

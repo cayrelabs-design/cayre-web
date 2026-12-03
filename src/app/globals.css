@@ -988,6 +988,16 @@
     letter-spacing: 0.06em;
   }
 
+  /* En el teléfono el rótulo de la portada entra en un solo renglón: partido
+     en dos quedaba escrito encima de una pantalla del muro. */
+  @media (max-width: 39.99rem) {
+    .rotulo-portada {
+      font-size: min(0.8125rem, 3.05vw);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+  }
+
   /* Tres tamaños de titular. El 0 es el de la portada y el del cierre. */
   .titular-0 {
     font-size: clamp(1.85rem, 9.6vw, 4.25rem);
@@ -1069,8 +1079,10 @@
     overflow: hidden;
     perspective: 1500px;
     pointer-events: none;
-    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent);
-    mask-image: linear-gradient(to bottom, #000 50%, transparent);
+    /* Se desvanece del todo antes del rótulo (que empieza al 36 % del alto):
+       así ninguna pantalla queda detrás del texto. */
+    -webkit-mask-image: linear-gradient(to bottom, #000 46%, transparent 83%);
+    mask-image: linear-gradient(to bottom, #000 46%, transparent 83%);
   }
   .muro-plano {
     position: absolute;
@@ -1123,6 +1135,20 @@
     }
     .muro-columna {
       width: 18.5rem;
+    }
+  }
+  /* Las columnas tienen ancho fijo y el titular crece con la pantalla: en
+     las medianas el muro llegaba hasta la palabra "crecer". Se corre a la
+     derecha (más cuanto más angosta es la pantalla) y se desvanece antes. */
+  @media (min-width: 64rem) and (max-width: 87.99rem) {
+    .muro-plano {
+      right: calc(-3% - clamp(0.75rem, 41rem - 46.9vw, 11rem));
+    }
+    .muro {
+      -webkit-mask-image: linear-gradient(to right, transparent 16%, rgba(0, 0, 0, 0.5) 42%, #000 60%),
+        linear-gradient(to bottom, transparent, #000 14%, #000 80%, transparent);
+      mask-image: linear-gradient(to right, transparent 16%, rgba(0, 0, 0, 0.5) 42%, #000 60%),
+        linear-gradient(to bottom, transparent, #000 14%, #000 80%, transparent);
     }
   }
 
@@ -1740,8 +1766,14 @@
   /* ── Cómo trabajamos: el mazo ─────────────────────────────────────────
      Cada carta frena un poco más abajo que la anterior: de las que ya
      pasaron queda a la vista la franja con el número y el nombre. Van del
-     azul noche al azul de la marca. */
+     azul noche al azul de la marca.
+
+     Para que al final el mazo se vaya entero (antes la última carta subía
+     sola y tapaba a las de arriba), cada carta lleva abajo un margen igual a
+     lo que le falta bajar a las siguientes, y la que sigue lo descuenta
+     arriba: en la página ocupan lo mismo, pero todas se sueltan a la vez. */
   .mazo {
+    --paso: 4.5rem;
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -1753,7 +1785,8 @@
     --color-texto-2: #d3e2f0;
     --color-marca-2: #ffffff;
     position: sticky;
-    top: calc(6.25rem + var(--i) * 4.5rem);
+    top: calc(6.25rem + var(--i) * var(--paso));
+    margin-bottom: calc((var(--n) - 1 - var(--i)) * var(--paso));
     display: grid;
     grid-template-columns: auto 1fr;
     align-items: start;
@@ -1767,6 +1800,9 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.1),
       0 -22px 44px -26px rgba(0, 0, 0, 0.75);
   }
+  .mazo-carta + .mazo-carta {
+    margin-top: calc((var(--n) - var(--i)) * var(--paso) * -1);
+  }
   .mazo-carta:nth-child(2) {
     background: #0b2a4a;
   }
@@ -1776,7 +1812,10 @@
   .mazo-carta:nth-child(4) {
     background: #0b5187;
   }
+  /* Sobre el azul más claro el texto va en blanco pleno: el celeste no
+     llegaba al contraste que pide la norma (4,05 contra 4,5). */
   .mazo-carta:nth-child(5) {
+    --color-texto-2: #ffffff;
     background: #0e6fb0;
   }
   .mazo-carta .numero-paso {
@@ -1788,8 +1827,11 @@
     padding-top: 0.2rem;
   }
   @media (max-width: 47.99rem) {
+    .mazo {
+      --paso: 3.9rem;
+    }
     .mazo-carta {
-      top: calc(5.75rem + var(--i) * 3.9rem);
+      top: calc(5.75rem + var(--i) * var(--paso));
     }
     .mazo-carta .numero-paso {
       font-size: 2.5rem;
@@ -1797,8 +1839,102 @@
   }
   /* En pantallas muy bajas (teléfono acostado) el mazo no entra: van en fila. */
   @media (max-height: 640px) {
+    .mazo {
+      --paso: 0rem;
+    }
     .mazo-carta {
       position: static;
+    }
+  }
+
+  /* Los tres compromisos, en un solo párrafo de letra grande: lo que se
+     promete en blanco, la explicación más tenue. */
+  .principios {
+    max-width: 66rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 2.55vw, 2.375rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--color-texto-3);
+    text-wrap: pretty;
+  }
+  .principios strong {
+    font-weight: 600;
+    color: var(--color-texto);
+  }
+
+  /* ── El escenario: la pantalla grande de cada página interna ──────────
+     La misma pareja de la vitrina, pero a lo ancho y a tamaño de lectura:
+     un bloque de azul con la pantalla grande agrandada (zoom, que sí ocupa
+     su lugar en la página) y la chica flotando sobre su borde derecho. En
+     el teléfono la pantalla se sale por la derecha, como en la portada. */
+  .escenario {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    padding: 1.25rem 0 1.25rem 1.25rem;
+  }
+  .escenario-ventana {
+    width: max-content;
+    zoom: 0.62;
+    animation: entrarPieza 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .escenario-flotante {
+    display: none;
+  }
+  @media (min-width: 40rem) {
+    .escenario {
+      border-radius: 2rem;
+      padding: 2rem 0 2rem 2rem;
+    }
+    .escenario-ventana {
+      zoom: 0.98;
+    }
+  }
+  @media (min-width: 64rem) {
+    .escenario {
+      padding: 3rem 0 3rem 3rem;
+    }
+    .escenario-ventana {
+      zoom: 1.08;
+    }
+    .escenario-flotante {
+      display: block;
+      position: absolute;
+      right: 1.25rem;
+      bottom: 3rem;
+      width: 17.5rem;
+      zoom: 0.8;
+      animation: entrarPieza 1s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+    }
+    .escenario-flotante > .pantalla {
+      animation: flotar 5.5s ease-in-out infinite alternate;
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        0 36px 60px -22px rgba(2, 14, 34, 0.95);
+    }
+  }
+  @media (min-width: 80rem) {
+    .escenario {
+      padding: 3.5rem 0 3.5rem 3.5rem;
+    }
+    .escenario-ventana {
+      zoom: 1.3;
+    }
+    .escenario-flotante {
+      right: 1.5rem;
+      bottom: 3.5rem;
+      zoom: 1;
+    }
+  }
+  @media (min-width: 90rem) {
+    .escenario-ventana {
+      zoom: 1.5;
+    }
+    .escenario-flotante {
+      right: 2rem;
+      zoom: 1.08;
     }
   }
 

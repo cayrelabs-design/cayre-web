@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import { capacidades, servicios } from '@/content/sitio';
 import { Icono } from './Icono';
-import type { ClaveDePantalla } from './MuroDeSoluciones';
-import { type ClaveDeVitrina, Vitrina } from './Vitrina';
+import { Vitrina, VITRINA_DE_SERVICIO } from './Vitrina';
 
 /**
  * Los servicios: un explorador.
@@ -17,16 +16,6 @@ import { type ClaveDeVitrina, Vitrina } from './Vitrina';
  * teclado. En el teléfono los nombres pasan a ser una fila de botones que se
  * desliza con el dedo.
  */
-
-// La pantalla grande de cada servicio y la chica que flota encima.
-const VITRINAS: Record<string, [ClaveDeVitrina, ClaveDePantalla]> = {
-  'e-commerce': ['tienda', 'mayorista'],
-  'sistemas-de-gestion': ['gestion', 'caja'],
-  'crm-ia': ['crm', 'automatizacion'],
-  'marketing-digital': ['marketing', 'tienda'],
-  'visibilidad-en-tiempo-real': ['dashboards', 'seguimiento'],
-  'estudio-de-la-operacion': ['consultoria', 'tablero'],
-};
 
 export function Capacidades() {
   const lista = servicios.orden
@@ -55,7 +44,7 @@ export function Capacidades() {
 
         <div data-revelar>
           {lista.map((c, i) => {
-            const [grande, chica] = VITRINAS[c.slug] ?? ['dashboards', 'tienda'];
+            const [grande, chica] = VITRINA_DE_SERVICIO[c.slug] ?? ['dashboards', 'tienda'];
             return (
             <article key={c.slug} className="escena" data-i={`s${i}`}>
               <Vitrina clave={grande} flotante={chica} />

@@ -754,3 +754,43 @@ export function Vitrina({ clave, flotante }: { clave: ClaveDeVitrina; flotante: 
     </div>
   );
 }
+
+/**
+ * La misma pareja de pantallas, a lo ancho: la cabecera de la página de cada
+ * servicio y de cada plataforma. Un bloque de azul con la pantalla grande a
+ * tamaño de lectura (se agranda en vez de achicarse) y la chica al costado.
+ */
+export function VitrinaAncha({ clave, flotante }: { clave: ClaveDeVitrina; flotante: ClaveDePantalla }) {
+  const Ventana = VENTANAS[clave];
+  const Flotante = PANTALLAS[flotante];
+  return (
+    <div className="escenario degradado-azul" aria-hidden>
+      <div className="escenario-ventana">
+        <Ventana />
+      </div>
+      <div className="escenario-flotante">
+        <Flotante />
+      </div>
+    </div>
+  );
+}
+
+// Qué pantallas muestra cada servicio y cada plataforma: la grande y la chica
+// que flota encima. Las usan la portada y la página de cada uno, para que el
+// visitante vea la misma imagen en los dos lugares.
+type Pareja = [ClaveDeVitrina, ClaveDePantalla];
+
+export const VITRINA_DE_SERVICIO: Record<string, Pareja> = {
+  'e-commerce': ['tienda', 'mayorista'],
+  'sistemas-de-gestion': ['gestion', 'caja'],
+  'crm-ia': ['crm', 'automatizacion'],
+  'marketing-digital': ['marketing', 'tienda'],
+  'visibilidad-en-tiempo-real': ['dashboards', 'seguimiento'],
+  'estudio-de-la-operacion': ['consultoria', 'tablero'],
+};
+
+export const VITRINA_DE_PLATAFORMA: Record<string, Pareja> = {
+  valtus360: ['gestion', 'tablero'],
+  crm: ['crm', 'campana'],
+  pos: ['pos', 'deposito'],
+};

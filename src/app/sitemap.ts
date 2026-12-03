@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { SISTEMAS } from '@/content/productos';
 import { capacidades } from '@/content/sitio';
 
-const SITIO = 'https://valtus.com.ar';
+const SITIO = 'https://www.valtus.com.ar';
 
 // El mapa del sitio para los buscadores. Las páginas de los sistemas salen de
 // la misma lista que las crea: si se suma un sistema, aparece acá solo.

@@ -4,6 +4,7 @@ import { Encabezado } from '@/components/Encabezado';
 import { Icono } from '@/components/Icono';
 import { Pie } from '@/components/Pie';
 import { Revelador } from '@/components/Revelador';
+import { VitrinaAncha, VITRINA_DE_PLATAFORMA } from '@/components/Vitrina';
 import { SISTEMAS, type Producto } from '@/content/productos';
 
 /**
@@ -18,6 +19,7 @@ import { SISTEMAS, type Producto } from '@/content/productos';
  */
 export function PaginaSistema({ p }: { p: Producto }) {
   const otros = SISTEMAS.filter((s) => s.slug !== p.slug);
+  const [grande, chica] = VITRINA_DE_PLATAFORMA[p.slug] ?? ['gestion', 'tablero'];
 
   return (
     <>
@@ -25,7 +27,7 @@ export function PaginaSistema({ p }: { p: Producto }) {
       <Revelador />
       <main id="contenido">
         {/* ── Presentación ── */}
-        <section className="bg-fondo pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <section className="bg-fondo pt-12 pb-14 lg:pt-16 lg:pb-20">
           <div className="contenedor">
             <nav aria-label="Dónde estás" className="rotulo flex flex-wrap items-center gap-x-2 !text-texto-3">
               <Link href="/#plataformas" className="hover:text-texto">
@@ -65,6 +67,11 @@ export function PaginaSistema({ p }: { p: Producto }) {
                   ))}
                 </ul>
               </div>
+            </div>
+
+            {/* La misma pantalla que la plataforma tiene en la portada, en grande. */}
+            <div className="mt-12 lg:mt-16">
+              <VitrinaAncha clave={grande} flotante={chica} />
             </div>
           </div>
         </section>

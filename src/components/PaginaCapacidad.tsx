@@ -4,7 +4,8 @@ import { Encabezado } from '@/components/Encabezado';
 import { Icono } from '@/components/Icono';
 import { Pie } from '@/components/Pie';
 import { Revelador } from '@/components/Revelador';
-import { capacidades, metodo, plataformas, type Capacidad } from '@/content/sitio';
+import { VitrinaAncha, VITRINA_DE_SERVICIO } from '@/components/Vitrina';
+import { capacidades, metodo, plataformas, servicios, type Capacidad } from '@/content/sitio';
 
 /**
  * La página de una capacidad (E-commerce, CRM + IA, Marketing digital…).
@@ -12,11 +13,19 @@ import { capacidades, metodo, plataformas, type Capacidad } from '@/content/siti
  * Es a donde lleva cada fila de la lista de la portada, y la página que se le
  * manda a alguien que preguntó por eso en particular. No tiene textos sueltos:
  * todo sale de src/content/sitio.ts.
+ *
+ * Abre con la misma pantalla que ese servicio tiene en la portada, en grande,
+ * y lleva el mismo número (E-commerce es el 01 acá y allá).
  */
 export function PaginaCapacidad({ c }: { c: Capacidad }) {
-  const numero = capacidades.lista.findIndex((x) => x.slug === c.slug) + 1;
+  // El número y el orden son los de la portada, no los de la lista interna.
+  const numero = servicios.orden.indexOf(c.slug) + 1;
+  const [grande, chica] = VITRINA_DE_SERVICIO[c.slug] ?? ['dashboards', 'tienda'];
   const plataforma = c.plataforma ? plataformas.lista.find((p) => p.slug === c.plataforma) : undefined;
-  const otras = capacidades.lista.filter((x) => x.slug !== c.slug);
+  const otras = servicios.orden
+    .filter((slug) => slug !== c.slug)
+    .map((slug) => capacidades.lista.find((x) => x.slug === slug))
+    .filter((x) => x !== undefined);
 
   return (
     <>
@@ -24,11 +33,11 @@ export function PaginaCapacidad({ c }: { c: Capacidad }) {
       <Revelador />
       <main id="contenido">
         {/* ── Presentación ── */}
-        <section className="bg-fondo pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <section className="bg-fondo pt-12 pb-14 lg:pt-16 lg:pb-20">
           <div className="contenedor">
             <nav aria-label="Dónde estás" className="rotulo flex flex-wrap items-center gap-x-2 !text-texto-3">
               <Link href="/#capacidades" className="hover:text-texto">
-                Capacidades
+                Servicios
               </Link>
               <span aria-hidden>/</span>
               <span className="text-texto-2">
@@ -36,9 +45,9 @@ export function PaginaCapacidad({ c }: { c: Capacidad }) {
               </span>
             </nav>
 
-            <h1 className="titular-1 mt-10 max-w-[18ch]">{c.titular}</h1>
+            <h1 className="titular-1 mt-8 max-w-[18ch]">{c.titular}</h1>
 
-            <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
+            <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
               <p className="max-w-[37.5rem] text-lectura leading-relaxed text-texto-2">{c.texto}</p>
               <div className="flex flex-col gap-3 sm:flex-row lg:justify-end lg:self-end">
                 <a href="#contacto" className="boton boton-primario">
@@ -46,6 +55,10 @@ export function PaginaCapacidad({ c }: { c: Capacidad }) {
                   <Icono nombre="flecha" className="size-4" />
                 </a>
               </div>
+            </div>
+
+            <div className="mt-12 lg:mt-16">
+              <VitrinaAncha clave={grande} flotante={chica} />
             </div>
           </div>
         </section>

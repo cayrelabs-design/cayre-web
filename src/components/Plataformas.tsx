@@ -2,8 +2,7 @@ import Link from 'next/link';
 import { SISTEMAS } from '@/content/productos';
 import { plataformas } from '@/content/sitio';
 import { Icono } from './Icono';
-import type { ClaveDePantalla } from './MuroDeSoluciones';
-import { type ClaveDeVitrina, Vitrina } from './Vitrina';
+import { Vitrina, VITRINA_DE_PLATAFORMA } from './Vitrina';
 
 /**
  * Las plataformas propias: tres paneles que se abren como un abanico.
@@ -19,13 +18,6 @@ import { type ClaveDeVitrina, Vitrina } from './Vitrina';
  * otro. Los datos salen de src/content/productos.ts, los mismos de cada
  * página.
  */
-
-// La pantalla grande de cada plataforma y la chica que flota encima.
-const VITRINAS: Record<string, [ClaveDeVitrina, ClaveDePantalla]> = {
-  valtus360: ['gestion', 'tablero'],
-  crm: ['crm', 'campana'],
-  pos: ['pos', 'deposito'],
-};
 
 export function Plataformas() {
   return (
@@ -43,7 +35,7 @@ export function Plataformas() {
           {plataformas.lista.map((p, i) => {
             const sistema = SISTEMAS.find((s) => s.slug === p.slug);
             if (!sistema) return null;
-            const [grande, chica] = VITRINAS[p.slug] ?? ['gestion', 'tablero'];
+            const [grande, chica] = VITRINA_DE_PLATAFORMA[p.slug] ?? ['gestion', 'tablero'];
             return (
               <div key={p.slug} className="abanico-panel">
                 <input
@@ -52,6 +44,7 @@ export function Plataformas() {
                   id={`plataforma-${p.slug}`}
                   value={p.slug}
                   defaultChecked={i === 0}
+                  aria-label={p.nombre}
                   className="sr-only"
                 />
 

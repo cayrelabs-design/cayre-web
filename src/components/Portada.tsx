@@ -26,7 +26,7 @@ export function Portada() {
         <MuroDeSoluciones />
 
         <div className="contenedor relative flex min-h-[calc(100svh-5rem)] flex-col justify-end pt-[36svh] pb-10 lg:justify-center lg:pt-16 lg:pb-16">
-          <p className="rotulo">{portada.etiqueta}</p>
+          <p className="rotulo rotulo-portada">{portada.etiqueta}</p>
 
           <h1 className="titular-0 mt-5 lg:mt-7">
             {portada.titulo.map((renglon, i) => (

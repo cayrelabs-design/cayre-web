@@ -47,6 +47,7 @@ export function FormularioConsulta() {
           name="nombre"
           autoComplete="name"
           required
+          placeholder="Nombre y apellido"
           defaultValue={valor('nombre')}
           {...aria('nombre', error('nombre'))}
           className={estiloCampo}
@@ -58,6 +59,7 @@ export function FormularioConsulta() {
           id="empresa"
           name="empresa"
           autoComplete="organization"
+          placeholder="Nombre de tu empresa"
           defaultValue={valor('empresa')}
           {...aria('empresa', error('empresa'))}
           className={estiloCampo}
@@ -84,6 +86,7 @@ export function FormularioConsulta() {
             name="email"
             type="email"
             autoComplete="email"
+            placeholder="vos@empresa.com"
             defaultValue={valor('email')}
             {...aria('email', error('email'))}
             className={estiloCampo}

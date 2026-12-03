@@ -274,6 +274,15 @@ export const cierre = {
   clientesTitulo: 'Empresas que trabajan con Valtus',
   titulo: '¿Hablamos?',
   texto: 'Contanos qué querés resolver. La primera reunión es sin cargo: salís sabiendo por dónde empezar.',
+  // Qué pasa después de enviar. No promete nada nuevo: el plazo de respuesta
+  // es el del mensaje de "recibimos tu consulta" y lo de "por escrito" es el
+  // paso 2 de Cómo trabajamos.
+  pasosTitulo: 'Qué pasa después',
+  pasos: [
+    'Te respondemos en menos de 4 horas hábiles.',
+    'Hacemos una primera reunión, sin cargo, para entender tu operación.',
+    'Si seguimos, la propuesta llega con alcance y plazos por escrito.',
+  ],
 };
 
 /** El menú. Cada entrada lleva a una sección de la portada. */

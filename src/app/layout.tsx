@@ -28,7 +28,8 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://valtus.com.ar'),
+  // Con www: es la dirección en la que el sitio responde (la otra redirige).
+  metadataBase: new URL('https://www.valtus.com.ar'),
   title: {
     default: 'Valtus — Hacemos crecer empresas con tecnología',
     template: '%s · Valtus',
@@ -36,14 +37,14 @@ export const metadata: Metadata = {
   // Es lo que muestra Google debajo del título y lo que aparece al pegar el
   // enlace en WhatsApp: dice lo mismo que la portada.
   description:
-    'Consultoría en tecnología de operaciones. Estudiamos cómo opera tu empresa y construimos la tecnología que la hace rendir: sistemas de gestión, e-commerce, CRM con inteligencia artificial, marketing digital y visibilidad en tiempo real.',
+    'Consultora digital. Estudiamos cómo funciona tu negocio y construimos lo que necesita para vender más y trabajar mejor: e-commerce, sistemas de gestión, CRM con inteligencia artificial, marketing digital y dashboards.',
   openGraph: {
     type: 'website',
     locale: 'es_AR',
     siteName: 'Valtus',
     title: 'Valtus — Hacemos crecer empresas con tecnología',
     description:
-      'Estudiamos cómo opera tu empresa y construimos la tecnología que la hace rendir.',
+      'Estudiamos cómo funciona tu negocio y construimos lo que necesita para vender más y trabajar mejor.',
   },
   robots: { index: true, follow: true },
 };

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Logotipo } from '@/components/logo';
 import { contacto } from '@/content/landing';
-import { capacidades, plataformas } from '@/content/sitio';
+import { capacidades, plataformas, portada, servicios } from '@/content/sitio';
 
 /**
  * El pie: el logo, el contacto y el mapa del sitio en tres columnas.
@@ -12,6 +12,10 @@ import { capacidades, plataformas } from '@/content/sitio';
  */
 export function Pie() {
   const año = new Date().getFullYear();
+  // El mismo orden que la portada y el menú: E-commerce primero.
+  const lista = servicios.orden
+    .map((slug) => capacidades.lista.find((c) => c.slug === slug))
+    .filter((c) => c !== undefined);
 
   return (
     <footer className="relative border-t border-texto/10 bg-fondo pt-14 pb-8 text-chico text-texto-3">
@@ -21,16 +25,16 @@ export function Pie() {
             <Link href="/" aria-label="Valtus, volver al inicio">
               <Logotipo size={20} />
             </Link>
-            <p className="mt-5 max-w-[30ch] text-texto-2">Consultoría en tecnología de operaciones.</p>
+            <p className="mt-5 max-w-[30ch] text-texto-2">{portada.titulo.join(' ')}</p>
             <a href={`mailto:${contacto.email}`} className="mt-4 block text-texto hover:text-marca-2">
               {contacto.email}
             </a>
             <p className="mt-1">{contacto.ubicacion}</p>
           </div>
 
-          <nav aria-label="Capacidades" className="flex flex-col">
-            <p className="rotulo mb-3 !text-texto-3">Capacidades</p>
-            {capacidades.lista.map((c) => (
+          <nav aria-label="Servicios" className="flex flex-col">
+            <p className="rotulo mb-3 !text-texto-3">Servicios</p>
+            {lista.map((c) => (
               <Link key={c.slug} href={`/capacidades/${c.slug}`} className="py-1 text-texto-2 hover:text-texto">
                 {c.nombre}
               </Link>
