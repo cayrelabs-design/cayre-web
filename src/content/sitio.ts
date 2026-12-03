@@ -34,7 +34,7 @@ export const portada = {
  */
 export const servicios: { etiqueta: string; titulo: string; orden: string[]; gancho: Record<string, string> } = {
   etiqueta: 'Qué hacemos',
-  titulo: 'Todo lo que tu empresa necesita para crecer, hecho por un solo equipo.',
+  titulo: 'Todo lo que tu empresa necesita para crecer.',
   orden: [
     'e-commerce',
     'sistemas-de-gestion',
@@ -279,7 +279,7 @@ export const cierre = {
 /** El menú. Cada entrada lleva a una sección de la portada. */
 export const menu = [
   { href: '/#capacidades', etiqueta: 'Servicios' },
+  { href: '/#plataformas', etiqueta: 'Plataformas' },
   { href: '/#proyectos', etiqueta: 'A medida' },
   { href: '/#metodo', etiqueta: 'Cómo trabajamos' },
-  { href: '/#plataformas', etiqueta: 'Plataformas' },
 ];

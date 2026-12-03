@@ -296,14 +296,14 @@ const PANTALLAS = {
 
 export type ClaveDePantalla = keyof typeof PANTALLAS;
 
-/** Dos pantallas apenas giradas, una encima de la otra. De adorno. */
-export function DuoDePantallas({ claves, className = '' }: { claves: ClaveDePantalla[]; className?: string }) {
+/** Un racimo de pantallas en perspectiva, como un recorte del muro. De adorno. */
+export function RacimoDePantallas({ claves, className = '' }: { claves: ClaveDePantalla[]; className?: string }) {
   return (
-    <div className={`duo ${className}`} aria-hidden>
-      {claves.map((clave) => {
+    <div className={`racimo ${className}`} aria-hidden>
+      {claves.map((clave, i) => {
         const Pieza = PANTALLAS[clave];
         return (
-          <div key={clave} className="duo-pieza">
+          <div key={clave} className="racimo-pieza" style={{ '--n': i } as CSSProperties}>
             <Pieza />
           </div>
         );

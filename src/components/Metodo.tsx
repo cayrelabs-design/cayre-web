@@ -9,17 +9,18 @@ import { metodo } from '@/content/sitio';
  * cartas (se sigue viendo el borde de las que ya pasaron). Es todo CSS
  * (position: sticky): no hay JavaScript y no se traba al bajar.
  *
- * Va en claro para cortar entre dos secciones oscuras. Debajo, los tres
- * compromisos que le importan al que está por contratar.
+ * Las cartas van del azul noche al azul de la marca: cada paso es un poco más
+ * luminoso que el anterior. Debajo, los tres compromisos que le importan al
+ * que está por contratar.
  */
 export function Metodo() {
   return (
-    <section id="metodo" className="clara py-20 lg:py-32">
+    <section id="metodo" className="bg-fondo py-20 lg:py-32">
       <div className="contenedor">
         <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.15fr]">
           <div className="lg:sticky lg:top-28 lg:self-start" data-revelar>
             <p className="rotulo">{metodo.etiqueta}</p>
-            <h2 className="titular-2 mt-5 max-w-[14ch]">{metodo.titulo}</h2>
+            <h2 className="titular-1 desliza mt-5 max-w-[12ch]">{metodo.titulo}</h2>
           </div>
 
           <ol className="mazo">

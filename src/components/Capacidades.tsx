@@ -1,28 +1,30 @@
 import Link from 'next/link';
 import { capacidades, servicios } from '@/content/sitio';
 import { Icono } from './Icono';
-import { type ClaveDePantalla, DuoDePantallas } from './MuroDeSoluciones';
+import { type ClaveDePantalla, RacimoDePantallas } from './MuroDeSoluciones';
 
 /**
- * Los servicios: seis renglones enormes que se abren al tocarlos.
+ * Los servicios: un explorador.
  *
- * Al hacer clic, el renglón se pinta de azul y se despliega ahí mismo: qué es,
- * qué incluye, cómo se ve y el botón para pedirlo. No hay que irse a otra
- * página para entender el servicio (la página completa sigue estando, con su
- * enlace). Se abre de a uno por vez.
+ * A la izquierda, los seis nombres en letra enorme. A la derecha, una escena
+ * de azul pleno con las pantallas de ese servicio en perspectiva (el mismo
+ * material del muro de la portada), su titular, lo que incluye y el botón.
+ * Al tocar un nombre, la escena cambia y las pantallas entran de a una.
  *
- * Está hecho con <details>, el desplegable propio del navegador: funciona con
- * teclado, con lector de pantalla y sin JavaScript. El movimiento es CSS.
+ * Por dentro los nombres son una opción de seis (<input type="radio">) y el
+ * cambio lo hace el CSS: anda sin JavaScript y se recorre con las flechas del
+ * teclado. En el teléfono los nombres pasan a ser una fila de botones que se
+ * desliza con el dedo.
  */
 
-// Qué pantallas acompañan a cada servicio cuando se abre.
+// Qué pantallas arman la escena de cada servicio.
 const PANTALLAS: Record<string, ClaveDePantalla[]> = {
-  'e-commerce': ['tienda', 'mayorista'],
-  'sistemas-de-gestion': ['caja', 'deposito'],
-  'crm-ia': ['chat', 'campana'],
-  'marketing-digital': ['campana', 'tienda'],
-  'visibilidad-en-tiempo-real': ['tablero', 'seguimiento'],
-  'estudio-de-la-operacion': ['automatizacion', 'tablero'],
+  'e-commerce': ['tienda', 'mayorista', 'caja'],
+  'sistemas-de-gestion': ['deposito', 'caja', 'tablero'],
+  'crm-ia': ['chat', 'tablero', 'campana'],
+  'marketing-digital': ['campana', 'tienda', 'chat'],
+  'visibilidad-en-tiempo-real': ['tablero', 'seguimiento', 'deposito'],
+  'estudio-de-la-operacion': ['automatizacion', 'tablero', 'seguimiento'],
 };
 
 export function Capacidades() {
@@ -31,65 +33,58 @@ export function Capacidades() {
     .filter((c) => c !== undefined);
 
   return (
-    <section id="capacidades" className="bg-fondo pt-20 pb-10 lg:pt-32 lg:pb-16">
+    <section id="capacidades" className="explorador bg-fondo py-20 lg:py-28">
       <div className="contenedor" data-revelar>
         <p className="rotulo">{servicios.etiqueta}</p>
-        <h2 className="titular-2 mt-5 max-w-[20ch]">{servicios.titulo}</h2>
-        <p className="mt-5 text-chico text-texto-3">Tocá un servicio para ver qué incluye.</p>
+        <h2 className="titular-1 desliza mt-5 max-w-[14ch]">{servicios.titulo}</h2>
       </div>
 
-      <ul className="mt-10 border-b border-texto/12 lg:mt-16">
-        {lista.map((c, i) => (
-          <li key={c.slug} data-revelar>
-            <details name="servicios" className="servicio group" open={i === 0}>
-              <summary className="servicio-cabeza">
-                <span className="contenedor grid items-baseline gap-x-8 gap-y-2 lg:grid-cols-[3.5rem_1fr_22rem_2.5rem]">
-                  <span className="hidden text-chico font-semibold text-texto-3 lg:block">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="renglon-servicio-nombre">{c.nombre}</span>
-                  <span className="max-w-[26rem] pr-10 text-base leading-snug text-texto-2 lg:pr-0 lg:text-[1.0625rem]">
-                    {servicios.gancho[c.slug]}
-                  </span>
-                  <span className="servicio-mas" aria-hidden />
-                </span>
-              </summary>
+      <div className="contenedor explorador-cuerpo mt-10 lg:mt-16">
+        <div className="explorador-lista" role="radiogroup" aria-label="Elegí un servicio" data-revelar>
+          {lista.map((c, i) => (
+            <label key={c.slug} className="explorador-opcion">
+              <input type="radio" name="servicio" value={`s${i}`} defaultChecked={i === 0} className="sr-only" />
+              <span className="explorador-num" aria-hidden>
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span className="explorador-nombre">{c.nombre}</span>
+            </label>
+          ))}
+        </div>
 
-              <div className="servicio-panel">
-                <div className="contenedor grid gap-x-8 gap-y-10 pt-4 pb-12 lg:grid-cols-[3.5rem_1.15fr_1fr] lg:pt-6 lg:pb-16">
-                  <span className="hidden lg:block" />
-                  <div>
-                    <p className="max-w-[22ch] font-display text-[clamp(1.5rem,2.5vw,2.375rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-texto">
-                      {c.titular}
-                    </p>
-                    <p className="mt-5 max-w-[36rem] text-base leading-relaxed text-texto-2 lg:text-[1.0625rem]">{c.texto}</p>
-                    <ul className="mt-7 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
-                      {c.entregables.map((e) => (
-                        <li key={e} className="flex gap-2.5 text-[0.9375rem] leading-snug text-texto">
-                          <span aria-hidden className="mt-[0.2em] text-marca-2">
-                            ✓
-                          </span>
-                          {e}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                      <Link href="/#contacto" className="boton boton-primario">
-                        Quiero esto
-                        <Icono nombre="flecha" className="size-4" />
-                      </Link>
-                      <Link href={`/capacidades/${c.slug}`} className="boton boton-secundario">
-                        Ver el servicio completo
-                      </Link>
-                    </div>
-                  </div>
-                  <DuoDePantallas claves={PANTALLAS[c.slug] ?? ['tablero']} className="hidden md:block" />
+        <div data-revelar>
+          {lista.map((c, i) => (
+            <article key={c.slug} className="escena" data-i={`s${i}`}>
+              <RacimoDePantallas claves={PANTALLAS[c.slug] ?? ['tablero', 'tienda', 'chat']} />
+              <div className="escena-ficha">
+                <p className="text-chico font-semibold text-marca-2">{servicios.gancho[c.slug]}</p>
+                <h3 className="mt-3 max-w-[20ch] text-[clamp(1.625rem,2.7vw,2.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">
+                  {c.titular}
+                </h3>
+                <ul className="mt-6 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+                  {c.entregables.slice(0, 4).map((e) => (
+                    <li key={e} className="flex gap-2.5 text-[0.9375rem] leading-snug text-texto">
+                      <span aria-hidden className="mt-[0.2em] text-marca-2">
+                        ✓
+                      </span>
+                      {e}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <Link href="/#contacto" className="boton boton-primario">
+                    Quiero esto
+                    <Icono nombre="flecha" className="size-4" />
+                  </Link>
+                  <Link href={`/capacidades/${c.slug}`} className="boton boton-secundario">
+                    Ver el servicio completo
+                  </Link>
                 </div>
               </div>
-            </details>
-          </li>
-        ))}
-      </ul>
+            </article>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

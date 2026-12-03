@@ -10,6 +10,10 @@ import { MapaOperacion } from './MapaOperacion';
  *
  * Sin cartel de avance: es un sitio comercial y cada proyecto se cuenta como
  * una solución (decisión del dueño, 2/12/2026).
+ *
+ * Cada uno es una ficha oscura sobre el azul, como las pantallas de las
+ * escenas de más arriba. En pantalla ancha la fila entra inclinada y se
+ * endereza a medida que se baja (CSS atado al scroll).
  */
 
 /** Un ecosistema: la plataforma central y todo lo que se le conecta. */
@@ -114,7 +118,7 @@ const ORDEN: Proyecto['clave'][] = ['ecosistema', 'deposito', 'logistica'];
 
 export function Proyectos() {
   return (
-    <section id="proyectos" className="azul py-20 lg:py-32">
+    <section id="proyectos" className="azul azul-seccion py-20 lg:py-32">
       <div className="contenedor">
         <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-20" data-revelar>
           <div>
@@ -124,15 +128,17 @@ export function Proyectos() {
           <p className="max-w-[30rem] text-lectura leading-relaxed text-texto-2 lg:pb-3">{proyectos.texto}</p>
         </div>
 
-        <ul className="mt-12 grid gap-x-5 gap-y-12 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+        <ul className="panorama mt-12 grid gap-5 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
           {ORDEN.map((clave) => proyectos.lista.find((p) => p.clave === clave)!).map((p) => (
-            <li key={p.clave} data-revelar>
-              <div className="relative aspect-[418/296] overflow-hidden rounded-3xl bg-[#05080f] shadow-[0_30px_60px_-30px_rgba(2,12,30,0.7)]">
+            <li key={p.clave} className="ficha-medida" data-revelar>
+              <div className="ficha-medida-dibujo relative aspect-[418/296] overflow-hidden">
                 <Dibujo clave={p.clave} />
               </div>
-              <p className="mt-6 text-chico font-semibold text-texto-2">{p.sector}</p>
-              <h3 className="mt-2 text-[1.75rem] leading-[1.08] font-semibold tracking-[-0.035em]">{p.titulo}</h3>
-              <p className="mt-3 text-base leading-normal text-texto-2">{p.texto}</p>
+              <div className="p-7 lg:p-9">
+                <p className="text-chico font-semibold text-marca-2">{p.sector}</p>
+                <h3 className="mt-2 text-[1.75rem] leading-[1.08] font-semibold tracking-[-0.035em]">{p.titulo}</h3>
+                <p className="mt-3 text-base leading-normal text-texto-2">{p.texto}</p>
+              </div>
             </li>
           ))}
         </ul>

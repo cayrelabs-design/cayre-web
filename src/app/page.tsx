@@ -14,14 +14,14 @@ import { Revelador } from '@/components/Revelador';
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 /**
- * La portada: seis secciones, oscuras y claras alternadas.
+ * La portada, de arriba hacia abajo:
  *
- *   Portada      (oscura)  qué es Valtus, y el mapa de operación
- *   Capacidades  (clara)   los seis frentes
- *   Proyectos    (clara)   en qué se está trabajando
- *   Método       (oscura)  cómo se trabaja
- *   Plataformas  (clara)   los sistemas propios y las industrias
- *   Cierre       (oscura)  clientes y contacto
+ *   Portada      el titular y el muro de soluciones
+ *   Capacidades  los seis servicios, en un explorador
+ *   Plataformas  los tres productos propios, en abanico, y los rubros
+ *   Proyectos    lo que se hace a medida (azul pleno)
+ *   Método       cómo se trabaja: el mazo de cinco pasos
+ *   Cierre       la pregunta y el formulario de contacto
  */
 export default function Inicio() {
   return (
@@ -33,9 +33,9 @@ export default function Inicio() {
       <main id="contenido">
         <Portada />
         <Capacidades />
+        <Plataformas />
         <Proyectos />
         <Metodo />
-        <Plataformas />
         <Cierre />
       </main>
       <Pie />

@@ -1181,31 +1181,6 @@
     }
   }
 
-  /* ── Los servicios: un renglón enorme por cada uno ─────────────────── */
-  .renglon-servicio {
-    display: block;
-    border-top: 1px solid color-mix(in srgb, var(--color-texto) 12%, transparent);
-    padding-block: clamp(1.25rem, 2.3vw, 2.125rem);
-    transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .renglon-servicio:hover,
-  .renglon-servicio:focus-visible {
-    background-color: #0b65a0;
-  }
-  .renglon-servicio-nombre {
-    display: block;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(2rem, 6vw, 5.75rem);
-    line-height: 1;
-    letter-spacing: -0.05em;
-    color: var(--color-texto);
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .renglon-servicio:hover .renglon-servicio-nombre {
-    transform: translateX(0.14em);
-  }
-
   /* El número de cada paso de "Cómo trabajamos". */
   .numero-paso {
     display: block;
@@ -1216,85 +1191,311 @@
     letter-spacing: -0.06em;
     color: var(--color-marca-2);
   }
-
-  /* Las tres plataformas propias. */
-  .tarjeta-plataforma {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    height: 100%;
-    min-height: 21rem;
-    padding: 1.75rem;
-    border-radius: 1.5rem;
-    background: var(--color-superficie);
-    border: 1px solid color-mix(in srgb, var(--color-texto) 8%, transparent);
-    transition:
-      background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .tarjeta-plataforma:hover,
-  .tarjeta-plataforma:focus-visible {
-    background: #0b65a0;
-    transform: translateY(-4px);
-  }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   Interacción (de la portada para abajo)
+   Escenas (de la portada para abajo)
 
-   Tres ideas: los servicios se abren al tocarlos, las plataformas se eligen
-   y cambian en el lugar, y los pasos de "Cómo trabajamos" se apilan al
-   bajar. Todo es CSS: no entra ninguna librería ni JavaScript nuevo.
+   La portada tiene tres cosas que el resto no tenía: profundidad, color y
+   pantallas que se mueven. Este bloque lleva ese mismo material a todas las
+   secciones: escenas de azul con un racimo de pantallas en perspectiva, que
+   cambian al tocar. Todo es CSS: no entra ninguna librería ni JavaScript.
    ═══════════════════════════════════════════════════════════════════════ */
 @layer components {
-  /* ── Un servicio: renglón que se abre ─────────────────────────────── */
-  .servicio {
-    border-top: 1px solid color-mix(in srgb, var(--color-texto) 12%, transparent);
-    transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    /* Deja animar el alto hasta "lo que mida el contenido". */
-    interpolate-size: allow-keywords;
-  }
-  /* Abierto: el renglón entero pasa al azul y da vuelta sus colores. */
-  .servicio[open] {
-    --color-fondo: #0b65a0;
+  /* ── El azul de las escenas ───────────────────────────────────────────
+     Un degradado que nace arriba a la derecha (donde van las pantallas) y
+     se hace profundo abajo (donde va el texto). Da vuelta los colores de
+     lo que tiene adentro, igual que .azul. */
+  .escena,
+  .abanico-panel:has(input:checked),
+  .degradado-azul {
+    --color-fondo: #07385f;
     --color-fondo-2: #0a5a8f;
     --color-texto: #ffffff;
     --color-texto-2: #dcecf8;
     --color-texto-3: #b9d8ed;
     --color-marca-2: #cbe9fb;
+    --color-cian: #cbe9fb;
     --color-white: #ffffff;
-    background: var(--color-fondo);
-    border-top-color: transparent;
-  }
-  .servicio-cabeza {
-    position: relative;
-    display: block;
-    list-style: none;
-    cursor: pointer;
-    padding-block: clamp(1.25rem, 2.3vw, 2.125rem);
-    transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .servicio-cabeza::-webkit-details-marker {
-    display: none;
-  }
-  .servicio:not([open]) .servicio-cabeza:hover {
-    background: var(--color-fondo-2);
-  }
-  .servicio:not([open]) .servicio-cabeza:hover .renglon-servicio-nombre {
-    transform: translateX(0.14em);
+    color: var(--color-texto-2);
+    background: radial-gradient(125% 100% at 85% 0%, #1c9fe2 0%, #0d76b8 34%, #083f6b 76%, #062c4c 100%);
   }
 
-  /* El "+" de la derecha: dos barras. Abierto, gira y queda como "×". */
-  .servicio-mas {
+  /* Lo que aparece al elegir: sube un poco y se aclara. */
+  @keyframes abrirPanel {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+  @keyframes entrarPieza {
+    from {
+      opacity: 0;
+      translate: 0 56px;
+    }
+  }
+  @keyframes flotar {
+    to {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* ── El racimo: tres pantallas en perspectiva ─────────────────────────
+     Un recorte del muro de la portada. La primera pantalla ocupa la columna
+     izquierda y las otras dos, la derecha. Entran de a una y quedan flotando. */
+  .racimo {
     position: absolute;
-    top: clamp(1.35rem, 2.6vw, 2.4rem);
-    right: clamp(1.375rem, 4.4vw, 4rem);
-    width: 1.5rem;
-    height: 1.5rem;
+    top: -1.5rem;
+    right: -4.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 1rem;
+    width: 34rem;
+    transform: perspective(1400px) rotateX(15deg) rotateY(-21deg) rotateZ(7deg) scale(0.74);
+    transform-origin: 100% 0%;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 98%);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent 98%);
+  }
+  .racimo-pieza {
+    animation: entrarPieza 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--n) * 0.1s);
+  }
+  .racimo-pieza:first-child {
+    grid-row: span 2;
+    margin-top: 4.5rem;
+  }
+  .racimo-pieza > .pantalla {
+    animation: flotar 5.5s ease-in-out infinite alternate;
+    animation-delay: calc(var(--n) * -1.9s);
+    box-shadow: 0 40px 70px -30px rgba(2, 14, 34, 0.75);
+  }
+  @media (min-width: 64rem) {
+    .racimo {
+      top: -1.5rem;
+      right: -2.5rem;
+      gap: 1.25rem;
+      width: 41rem;
+      transform: perspective(1400px) rotateX(15deg) rotateY(-21deg) rotateZ(7deg);
+    }
+  }
+
+  /* ── Los servicios: el explorador ─────────────────────────────────── */
+  .explorador-cuerpo {
+    display: grid;
+    gap: 1.25rem;
+  }
+  /* En el teléfono: una fila de pastillas que se desliza con el dedo. */
+  .explorador-lista {
+    display: flex;
+    gap: 0.5rem;
+    margin-inline: calc(-1 * clamp(1.375rem, 4.4vw, 4rem));
+    padding: 0.25rem clamp(1.375rem, 4.4vw, 4rem);
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  .explorador-lista::-webkit-scrollbar {
+    display: none;
+  }
+  .explorador-opcion {
+    /* Ancla el botón de opción (invisible) adentro: si no, queda suelto y
+       le agrega ancho a la página en el teléfono. */
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    min-height: 2.875rem;
+    padding-inline: 1.125rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-texto) 20%, transparent);
+    cursor: pointer;
+    scroll-snap-align: center;
+    transition:
+      background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .explorador-num {
+    display: none;
+  }
+  .explorador-nombre {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-texto);
+    white-space: nowrap;
+  }
+  .explorador-opcion:has(input:checked) {
+    background: #ffffff;
+    border-color: transparent;
+  }
+  .explorador-opcion:has(input:checked) .explorador-nombre {
+    color: #05080f;
+  }
+  .explorador-opcion:has(input:focus-visible),
+  .abanico-panel:has(input:focus-visible) {
+    outline: 2px solid var(--color-marca-2);
+    outline-offset: 4px;
+  }
+
+  /* En pantalla ancha: los seis nombres en letra enorme. El elegido queda
+     pleno y los demás, apagados. */
+  @media (min-width: 64rem) {
+    .explorador-cuerpo {
+      grid-template-columns: 0.74fr 1.26fr;
+      align-items: center;
+      gap: 3rem;
+    }
+    .explorador-lista {
+      flex-direction: column;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+    .explorador-opcion {
+      align-items: baseline;
+      gap: 1.125rem;
+      min-height: 0;
+      padding: 0.55rem 0;
+      border: 0;
+      border-radius: 0;
+      opacity: 0.3;
+    }
+    .explorador-opcion:hover {
+      opacity: 0.72;
+      transform: translateX(0.5rem);
+    }
+    .explorador-opcion:has(input:checked) {
+      background: transparent;
+      opacity: 1;
+      transform: translateX(0.5rem);
+    }
+    .explorador-num {
+      display: block;
+      width: 1.75rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-marca-2);
+    }
+    .explorador-nombre,
+    .explorador-opcion:has(input:checked) .explorador-nombre {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 3.5vw, 3.375rem);
+      line-height: 1.04;
+      letter-spacing: -0.05em;
+      color: var(--color-texto);
+      white-space: normal;
+    }
+  }
+
+  /* La escena de un servicio. Hay seis, una encima de la otra; se ve la
+     del servicio elegido. */
+  .escena {
+    position: relative;
+    display: none;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    border-radius: 2rem;
+    animation: abrirPanel 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .explorador:has(input[value='s0']:checked) .escena[data-i='s0'],
+  .explorador:has(input[value='s1']:checked) .escena[data-i='s1'],
+  .explorador:has(input[value='s2']:checked) .escena[data-i='s2'],
+  .explorador:has(input[value='s3']:checked) .escena[data-i='s3'],
+  .explorador:has(input[value='s4']:checked) .escena[data-i='s4'],
+  .explorador:has(input[value='s5']:checked) .escena[data-i='s5'] {
+    display: flex;
+  }
+  /* El texto de la escena. El aire de arriba es el lugar de las pantallas. */
+  .escena-ficha {
+    position: relative;
+    z-index: 1;
+    padding: 15.5rem 1.5rem 1.75rem;
+    color: var(--color-texto);
+    background: linear-gradient(to top, #083a63 50%, rgba(8, 58, 99, 0) 82%);
+  }
+  @media (min-width: 40rem) {
+    .escena-ficha {
+      padding: 17rem 2.25rem 2.25rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .escena {
+      min-height: 44rem;
+    }
+    .escena-ficha {
+      padding: 18rem 3rem 3rem;
+    }
+  }
+
+  /* Los botones dentro de una escena: blanco pleno y borde blanco. */
+  .escena .boton-primario,
+  .abanico-abierto .boton-primario {
+    background: #ffffff;
+    color: #07385f;
+  }
+  .escena .boton-primario:hover,
+  .abanico-abierto .boton-primario:hover {
+    background: #cbe9fb;
+  }
+
+  /* ── Las plataformas: el abanico ──────────────────────────────────────
+     Tres paneles. El elegido se abre en azul; los otros quedan como franjas
+     con el nombre. En el teléfono van uno debajo del otro. */
+  .abanico {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    container-type: inline-size;
+  }
+  .abanico-panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2rem;
+    background: var(--color-superficie);
+    transition: flex-grow 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .abanico-cerrado {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.375rem 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .abanico-cerrado:hover {
+    background: color-mix(in srgb, var(--color-texto) 5%, transparent);
+  }
+  .abanico-nombre {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.75rem;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: var(--color-texto);
+    white-space: nowrap;
+  }
+  .abanico-rubro {
+    margin-left: auto;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-texto-3);
+    white-space: nowrap;
+  }
+  /* El "+": dos barras. */
+  .abanico-mas {
+    position: relative;
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
     transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .servicio-mas::before,
-  .servicio-mas::after {
+  .abanico-mas::before,
+  .abanico-mas::after {
     content: '';
     position: absolute;
     top: 50%;
@@ -1302,142 +1503,111 @@
     width: 100%;
     height: 2px;
     margin-top: -1px;
-    background: var(--color-texto);
+    background: var(--color-marca-2);
   }
-  .servicio-mas::after {
+  .abanico-mas::after {
     transform: rotate(90deg);
   }
-  .servicio[open] .servicio-mas {
-    transform: rotate(135deg);
+  .abanico-cerrado:hover .abanico-mas {
+    transform: rotate(90deg);
   }
+
+  .abanico-abierto {
+    display: none;
+    flex-direction: column;
+    justify-content: flex-end;
+    animation: abrirPanel 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  }
+  .abanico-panel:has(input:checked) .abanico-cerrado {
+    display: none;
+  }
+  .abanico-panel:has(input:checked) .abanico-abierto {
+    display: flex;
+  }
+
   @media (min-width: 64rem) {
-    .servicio-mas {
-      position: relative;
-      top: auto;
-      right: auto;
-      align-self: center;
-      justify-self: end;
-      width: 2rem;
-      height: 2rem;
+    .abanico {
+      flex-direction: row;
+      height: 43rem;
+    }
+    .abanico-panel {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .abanico-panel:has(input:checked) {
+      flex-grow: 8;
+    }
+    /* La franja: el "+" arriba y el nombre de costado, de abajo hacia arriba. */
+    .abanico-cerrado {
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      padding: 2rem 0;
+    }
+    .abanico-nombre {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: clamp(2.25rem, 3.2vw, 3.125rem);
+    }
+    .abanico-rubro {
+      display: none;
+    }
+    .abanico-mas {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+    /* El contenido tiene el ancho del panel ya abierto: mientras el panel
+       crece, no se reacomoda. */
+    .abanico-abierto {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: calc((100cqw - 1.5rem) * 0.8);
+    }
+    .abanico-abierto .escena-ficha {
+      max-width: 36rem;
+      padding: 3.25rem;
+      background: none;
+    }
+    .abanico-abierto .racimo {
+      top: 1.5rem;
+      right: -5rem;
+      width: 38rem;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 20%),
+        linear-gradient(to bottom, #000 72%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to right, transparent 0%, #000 20%), linear-gradient(to bottom, #000 72%, transparent);
+      mask-composite: intersect;
     }
   }
 
-  /* El despliegue: el alto crece y el contenido sube. Donde el navegador no
-     sabe animar el alto, se abre de una y el contenido igual entra. */
-  .servicio::details-content {
-    height: 0;
-    overflow: clip;
-    transition:
-      height 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-      content-visibility 0.6s allow-discrete;
+  /* ── A medida: tres fichas oscuras sobre el azul ─────────────────── */
+  .azul-seccion {
+    background: linear-gradient(170deg, #1089c6 0%, #0b65a0 38%, #083f6b 100%);
   }
-  .servicio[open]::details-content {
-    height: auto;
-  }
-  .servicio[open] .servicio-panel,
-  .escenario {
-    animation: abrirPanel 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  @keyframes abrirPanel {
-    from {
-      opacity: 0;
-      transform: translateY(18px);
-    }
-  }
-
-  /* ── Dos pantallas, una encima de la otra ─────────────────────────── */
-  .duo {
-    position: relative;
-    min-height: 25rem;
-  }
-  .duo-pieza {
-    position: absolute;
-    width: min(17rem, 62%);
-    animation: entrarPieza 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .duo-pieza:first-child {
-    top: 0;
-    left: 4%;
-    z-index: 1;
-    transform: rotate(-4deg);
-  }
-  .duo-pieza:last-child {
-    right: 2%;
-    bottom: 0;
-    transform: rotate(5deg);
-    animation-delay: 0.12s;
-  }
-  @keyframes entrarPieza {
-    from {
-      opacity: 0;
-      translate: 0 44px;
-    }
-  }
-
-  /* ── Las plataformas: selector y escenario ────────────────────────── */
-  .selector-opcion {
+  .ficha-medida {
+    --color-texto: #f4f5f7;
+    --color-texto-2: #aeb8cb;
+    --color-marca-2: #4fb4ee;
     display: flex;
     flex-direction: column;
-    gap: 0.625rem;
-    padding: 1.5rem 1.75rem;
-    border-radius: 1.5rem;
-    background: var(--color-superficie);
-    border: 1px solid color-mix(in srgb, var(--color-texto) 8%, transparent);
-    cursor: pointer;
-    transition:
-      background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .selector-opcion:hover {
-    transform: translateY(-3px);
-  }
-  .selector-rubro {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--color-marca-2);
-  }
-  .selector-nombre {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(1.75rem, 3vw, 2.75rem);
-    line-height: 1;
-    letter-spacing: -0.045em;
-    color: var(--color-texto);
-  }
-  .selector-opcion:has(input:checked) {
-    background: #0b65a0;
-    border-color: transparent;
-  }
-  .selector-opcion:has(input:checked) .selector-rubro {
-    color: #cbe9fb;
-  }
-  .selector-opcion:has(input:focus-visible) {
-    outline: 2px solid var(--color-marca-2);
-    outline-offset: 3px;
-  }
-
-  .escenario {
-    display: none;
-    gap: 2.5rem 4rem;
-    margin-top: 0.75rem;
-    padding: clamp(1.5rem, 3.6vw, 3.5rem);
+    overflow: hidden;
     border-radius: 2rem;
-    background: var(--color-superficie);
-    border: 1px solid color-mix(in srgb, var(--color-texto) 8%, transparent);
+    background: #05080f;
+    color: var(--color-texto);
+    box-shadow: 0 40px 70px -34px rgba(2, 14, 34, 0.8);
   }
-  .plataformas:has(input[value='valtus360']:checked) .escenario[data-plataforma='valtus360'],
-  .plataformas:has(input[value='crm']:checked) .escenario[data-plataforma='crm'],
-  .plataformas:has(input[value='pos']:checked) .escenario[data-plataforma='pos'] {
-    display: grid;
+  .ficha-medida-dibujo > * {
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  @media (min-width: 64rem) {
-    .escenario {
-      grid-template-columns: 1.15fr 1fr;
-      align-items: center;
-    }
+  .ficha-medida:hover .ficha-medida-dibujo > * {
+    transform: scale(1.06);
   }
 
-  /* ── Cómo trabajamos: el mazo ─────────────────────────────────────── */
+  /* ── Cómo trabajamos: el mazo ─────────────────────────────────────────
+     Cada carta frena un poco más abajo que la anterior: de las que ya
+     pasaron queda a la vista la franja con el número y el nombre. Van del
+     azul noche al azul de la marca. */
   .mazo {
     display: flex;
     flex-direction: column;
@@ -1445,9 +1615,10 @@
     /* Aire abajo: el mazo completo se queda un rato antes de irse. */
     padding-bottom: 4.5rem;
   }
-  /* Cada carta frena un poco mas abajo que la anterior: de las que ya
-     pasaron queda a la vista la franja con el numero y el nombre. */
   .mazo-carta {
+    --color-texto: #ffffff;
+    --color-texto-2: #d3e2f0;
+    --color-marca-2: #ffffff;
     position: sticky;
     top: calc(6.25rem + var(--i) * 4.5rem);
     display: grid;
@@ -1457,14 +1628,28 @@
     min-height: 12.5rem;
     padding: 1.375rem clamp(1.375rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.25rem);
     border-radius: 1.75rem;
-    background: #ffffff;
+    color: var(--color-texto);
+    background: #0b1a30;
     box-shadow:
-      0 0 0 1px rgba(11, 16, 32, 0.06),
-      0 -18px 40px -28px rgba(11, 16, 32, 0.35);
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 -22px 44px -26px rgba(0, 0, 0, 0.75);
+  }
+  .mazo-carta:nth-child(2) {
+    background: #0b2a4a;
+  }
+  .mazo-carta:nth-child(3) {
+    background: #0b3d68;
+  }
+  .mazo-carta:nth-child(4) {
+    background: #0b5187;
+  }
+  .mazo-carta:nth-child(5) {
+    background: #0e6fb0;
   }
   .mazo-carta .numero-paso {
     font-size: 3.125rem;
     line-height: 0.9;
+    opacity: 0.55;
   }
   .mazo-carta h3 {
     padding-top: 0.2rem;
@@ -1477,7 +1662,7 @@
       font-size: 2.5rem;
     }
   }
-  /* En pantallas muy bajas (telefono acostado) el mazo no entra: van en fila. */
+  /* En pantallas muy bajas (teléfono acostado) el mazo no entra: van en fila. */
   @media (max-height: 640px) {
     .mazo-carta {
       position: static;
@@ -1492,13 +1677,23 @@
   .boton:hover svg {
     transform: translateX(4px);
   }
+}
 
-  /* Los dibujos de "A medida" se levantan al pasar el cursor. */
-  .azul ul > li > div:first-child {
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .azul ul > li:hover > div:first-child {
-    transform: translateY(-8px) rotate(-1deg);
+/* La fila de "A medida" entra inclinada hacia atrás y se endereza a medida
+   que se baja. Mismas condiciones que los títulos de abajo. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+  @supports (animation-timeline: view()) {
+    .panorama {
+      transform-origin: 50% 100%;
+      animation: enderezar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+    @keyframes enderezar {
+      from {
+        transform: perspective(1500px) rotateX(24deg) scale(0.88);
+      }
+    }
   }
 }
 
