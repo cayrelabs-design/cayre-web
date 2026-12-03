@@ -1460,9 +1460,9 @@
   }
 
   /* En pantalla ancha: los seis nombres en letra grande, como un menú. Cada
-     uno es un renglón con su línea y un botón redondo con flecha a la
-     derecha: se ve que se toca. El elegido queda en blanco, con el botón
-     lleno; los demás, tenues pero legibles (antes quedaban tan apagados que
+     uno es un renglón con su línea y una flecha al final: se ve que se
+     toca. El elegido queda en blanco, con la flecha en celeste; los demás,
+     tenues pero legibles (antes quedaban tan apagados que
      parecían desactivados). */
   @media (min-width: 64rem) {
     .explorador-cuerpo {
@@ -1518,36 +1518,36 @@
     .explorador-nombre {
       color: color-mix(in srgb, var(--color-texto) 52%, transparent);
     }
+    /* La flecha: sin botón ni círculo. Es un signo más de la misma letra,
+       del tamaño del nombre que acompaña. Sin elegir queda tenue. */
     .explorador-flecha {
-      display: grid;
-      place-items: center;
+      display: block;
       align-self: center;
-      width: 2.75rem;
-      height: 2.75rem;
-      border-radius: 999px;
-      border: 1px solid color-mix(in srgb, var(--color-texto) 24%, transparent);
-      color: color-mix(in srgb, var(--color-texto) 62%, transparent);
-      transition:
-        background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-        color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      font-size: clamp(1.75rem, 2.6vw, 2.625rem);
+      line-height: 0;
+      color: var(--color-texto);
+      transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .explorador-flecha svg {
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: block;
+      width: 0.8em;
+      height: 0.56em;
+      overflow: visible;
+      opacity: 0.38;
+      transition:
+        opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
     /* Al pasar el cursor: el nombre se enciende y la flecha avanza. */
     .explorador-opcion:hover .explorador-nombre {
       color: color-mix(in srgb, var(--color-texto) 88%, transparent);
       transform: translateX(0.375rem);
     }
-    .explorador-opcion:hover .explorador-flecha {
-      border-color: color-mix(in srgb, var(--color-texto) 70%, transparent);
-      color: var(--color-texto);
-    }
     .explorador-opcion:hover .explorador-flecha svg {
-      transform: translateX(3px);
+      opacity: 1;
+      transform: translateX(0.375rem);
     }
-    /* El elegido. */
+    /* El elegido: nombre en blanco, número y flecha en el celeste. */
     .explorador-opcion:has(input:checked) .explorador-nombre {
       color: var(--color-texto);
       transform: translateX(0.375rem);
@@ -1556,62 +1556,50 @@
       opacity: 1;
     }
     .explorador-opcion:has(input:checked) .explorador-flecha {
-      background: #ffffff;
-      border-color: transparent;
-      color: #05080f;
+      color: var(--color-marca-2);
+    }
+    .explorador-opcion:has(input:checked) .explorador-flecha svg {
+      opacity: 1;
     }
   }
 
-  /* El pulso: de las flechas sin elegir sale un aro que se abre y se apaga,
-     una después de la otra, de arriba hacia abajo. Es la invitación a tocar.
-     No late la elegida ni la que tiene el cursor encima, y no hay pulso si
-     el visitante pidió menos movimiento. Solo cambian el tamaño y la
-     opacidad del aro: no mueve nada de lugar. */
+  /* El pulso: las flechas sin elegir se encienden y avanzan un poco, una
+     después de la otra, de arriba hacia abajo. Es la invitación a tocar. No
+     late la elegida ni la que tiene el cursor encima, y no hay pulso si el
+     visitante pidió menos movimiento. */
   @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-    .explorador-flecha {
-      position: relative;
+    .explorador-flecha svg {
+      animation: pulsoFlecha 3.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
     }
-    .explorador-flecha::after {
-      content: '';
-      position: absolute;
-      inset: -1px;
-      border-radius: inherit;
-      border: 1px solid var(--color-marca-2);
-      opacity: 0;
-      pointer-events: none;
-      animation: pulsoFlecha 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-    }
-    .explorador-opcion:nth-child(2) .explorador-flecha::after {
+    .explorador-opcion:nth-child(2) .explorador-flecha svg {
       animation-delay: 0.16s;
     }
-    .explorador-opcion:nth-child(3) .explorador-flecha::after {
+    .explorador-opcion:nth-child(3) .explorador-flecha svg {
       animation-delay: 0.32s;
     }
-    .explorador-opcion:nth-child(4) .explorador-flecha::after {
+    .explorador-opcion:nth-child(4) .explorador-flecha svg {
       animation-delay: 0.48s;
     }
-    .explorador-opcion:nth-child(5) .explorador-flecha::after {
+    .explorador-opcion:nth-child(5) .explorador-flecha svg {
       animation-delay: 0.64s;
     }
-    .explorador-opcion:nth-child(6) .explorador-flecha::after {
+    .explorador-opcion:nth-child(6) .explorador-flecha svg {
       animation-delay: 0.8s;
     }
-    .explorador-opcion:has(input:checked) .explorador-flecha::after,
-    .explorador-opcion:hover .explorador-flecha::after {
+    .explorador-opcion:has(input:checked) .explorador-flecha svg,
+    .explorador-opcion:hover .explorador-flecha svg {
       animation: none;
     }
     @keyframes pulsoFlecha {
-      0% {
-        opacity: 0;
-        transform: scale(1);
-      }
-      12% {
-        opacity: 0.6;
-      }
-      48%,
+      0%,
+      46%,
       100% {
-        opacity: 0;
-        transform: scale(1.5);
+        opacity: 0.38;
+        transform: translateX(0);
+      }
+      20% {
+        opacity: 0.95;
+        transform: translateX(0.3rem);
       }
     }
   }

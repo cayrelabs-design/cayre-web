@@ -7,7 +7,7 @@ import { Vitrina, VITRINA_DE_SERVICIO } from './Vitrina';
  * Los servicios: un explorador.
  *
  * A la izquierda, los seis nombres en letra grande, como un menú: cada uno
- * con su línea y un botón redondo con flecha, y arriba una pista que dice
+ * con su línea y una flecha al final, y arriba una pista que dice
  * qué hacer (en una prueba, sin eso no se entendía que se tocaban). A la
  * derecha, una escena
  * de azul pleno con la pantalla de ese servicio (una captura grande, como la
@@ -51,8 +51,12 @@ export function Capacidades() {
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span className="explorador-nombre">{c.nombre}</span>
+                {/* La flecha está dibujada como una letra más: trazo grueso y
+                    puntas rectas, del alto de las minúsculas del nombre. */}
                 <span className="explorador-flecha" aria-hidden>
-                  <Icono nombre="flecha" className="size-4" />
+                  <svg viewBox="0 0 40 28" fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="butt" strokeLinejoin="miter">
+                    <path d="M0 14h35M23 2.5 35.5 14 23 25.5" />
+                  </svg>
                 </span>
               </label>
             ))}
