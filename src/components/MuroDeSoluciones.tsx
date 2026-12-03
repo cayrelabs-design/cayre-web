@@ -74,7 +74,7 @@ function Chat() {
 function Tablero() {
   const barras = [38, 52, 44, 70, 61, 86, 74];
   return (
-    <Pantalla rotulo="Tablero en vivo">
+    <Pantalla rotulo="Dashboard">
       <p className="mt-3 text-[11.5px] text-white/55">Ventas de hoy</p>
       <p className="text-[26px] leading-tight font-bold tracking-tight text-white">$ 8.412.300</p>
       <div className="mt-3 flex h-20 items-end gap-1.5">
@@ -276,6 +276,38 @@ export function MuroDeSoluciones({ className = '' }: { className?: string }) {
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+// Las mismas pantallas, sueltas, para acompañar a un servicio o a una
+// plataforma cuando se abre.
+const PANTALLAS = {
+  tienda: Tienda,
+  chat: Chat,
+  tablero: Tablero,
+  deposito: Deposito,
+  campana: Campana,
+  automatizacion: Automatizacion,
+  seguimiento: Seguimiento,
+  caja: Caja,
+  mayorista: Mayorista,
+};
+
+export type ClaveDePantalla = keyof typeof PANTALLAS;
+
+/** Dos pantallas apenas giradas, una encima de la otra. De adorno. */
+export function DuoDePantallas({ claves, className = '' }: { claves: ClaveDePantalla[]; className?: string }) {
+  return (
+    <div className={`duo ${className}`} aria-hidden>
+      {claves.map((clave) => {
+        const Pieza = PANTALLAS[clave];
+        return (
+          <div key={clave} className="duo-pieza">
+            <Pieza />
+          </div>
+        );
+      })}
     </div>
   );
 }

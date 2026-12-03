@@ -163,7 +163,7 @@ export const capacidades: {
     },
     {
       slug: 'visibilidad-en-tiempo-real',
-      nombre: 'Tableros en vivo',
+      nombre: 'Dashboards',
       resumen:
         'Flotas, depósitos y sucursales a la vista mientras operan: seguimiento en vivo, sensores, visión por computadora y drones.',
       titular: 'La operación a la vista mientras ocurre, no en el informe del mes siguiente.',

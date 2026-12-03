@@ -1238,3 +1238,284 @@
     transform: translateY(-4px);
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Interacción (de la portada para abajo)
+
+   Tres ideas: los servicios se abren al tocarlos, las plataformas se eligen
+   y cambian en el lugar, y los pasos de "Cómo trabajamos" se apilan al
+   bajar. Todo es CSS: no entra ninguna librería ni JavaScript nuevo.
+   ═══════════════════════════════════════════════════════════════════════ */
+@layer components {
+  /* ── Un servicio: renglón que se abre ─────────────────────────────── */
+  .servicio {
+    border-top: 1px solid color-mix(in srgb, var(--color-texto) 12%, transparent);
+    transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    /* Deja animar el alto hasta "lo que mida el contenido". */
+    interpolate-size: allow-keywords;
+  }
+  /* Abierto: el renglón entero pasa al azul y da vuelta sus colores. */
+  .servicio[open] {
+    --color-fondo: #0b65a0;
+    --color-fondo-2: #0a5a8f;
+    --color-texto: #ffffff;
+    --color-texto-2: #dcecf8;
+    --color-texto-3: #b9d8ed;
+    --color-marca-2: #cbe9fb;
+    --color-white: #ffffff;
+    background: var(--color-fondo);
+    border-top-color: transparent;
+  }
+  .servicio-cabeza {
+    position: relative;
+    display: block;
+    list-style: none;
+    cursor: pointer;
+    padding-block: clamp(1.25rem, 2.3vw, 2.125rem);
+    transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .servicio-cabeza::-webkit-details-marker {
+    display: none;
+  }
+  .servicio:not([open]) .servicio-cabeza:hover {
+    background: var(--color-fondo-2);
+  }
+  .servicio:not([open]) .servicio-cabeza:hover .renglon-servicio-nombre {
+    transform: translateX(0.14em);
+  }
+
+  /* El "+" de la derecha: dos barras. Abierto, gira y queda como "×". */
+  .servicio-mas {
+    position: absolute;
+    top: clamp(1.35rem, 2.6vw, 2.4rem);
+    right: clamp(1.375rem, 4.4vw, 4rem);
+    width: 1.5rem;
+    height: 1.5rem;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .servicio-mas::before,
+  .servicio-mas::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    margin-top: -1px;
+    background: var(--color-texto);
+  }
+  .servicio-mas::after {
+    transform: rotate(90deg);
+  }
+  .servicio[open] .servicio-mas {
+    transform: rotate(135deg);
+  }
+  @media (min-width: 64rem) {
+    .servicio-mas {
+      position: relative;
+      top: auto;
+      right: auto;
+      align-self: center;
+      justify-self: end;
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+
+  /* El despliegue: el alto crece y el contenido sube. Donde el navegador no
+     sabe animar el alto, se abre de una y el contenido igual entra. */
+  .servicio::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      content-visibility 0.6s allow-discrete;
+  }
+  .servicio[open]::details-content {
+    height: auto;
+  }
+  .servicio[open] .servicio-panel,
+  .escenario {
+    animation: abrirPanel 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes abrirPanel {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  /* ── Dos pantallas, una encima de la otra ─────────────────────────── */
+  .duo {
+    position: relative;
+    min-height: 25rem;
+  }
+  .duo-pieza {
+    position: absolute;
+    width: min(17rem, 62%);
+    animation: entrarPieza 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .duo-pieza:first-child {
+    top: 0;
+    left: 4%;
+    z-index: 1;
+    transform: rotate(-4deg);
+  }
+  .duo-pieza:last-child {
+    right: 2%;
+    bottom: 0;
+    transform: rotate(5deg);
+    animation-delay: 0.12s;
+  }
+  @keyframes entrarPieza {
+    from {
+      opacity: 0;
+      translate: 0 44px;
+    }
+  }
+
+  /* ── Las plataformas: selector y escenario ────────────────────────── */
+  .selector-opcion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: 1.5rem;
+    background: var(--color-superficie);
+    border: 1px solid color-mix(in srgb, var(--color-texto) 8%, transparent);
+    cursor: pointer;
+    transition:
+      background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .selector-opcion:hover {
+    transform: translateY(-3px);
+  }
+  .selector-rubro {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-marca-2);
+  }
+  .selector-nombre {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: var(--color-texto);
+  }
+  .selector-opcion:has(input:checked) {
+    background: #0b65a0;
+    border-color: transparent;
+  }
+  .selector-opcion:has(input:checked) .selector-rubro {
+    color: #cbe9fb;
+  }
+  .selector-opcion:has(input:focus-visible) {
+    outline: 2px solid var(--color-marca-2);
+    outline-offset: 3px;
+  }
+
+  .escenario {
+    display: none;
+    gap: 2.5rem 4rem;
+    margin-top: 0.75rem;
+    padding: clamp(1.5rem, 3.6vw, 3.5rem);
+    border-radius: 2rem;
+    background: var(--color-superficie);
+    border: 1px solid color-mix(in srgb, var(--color-texto) 8%, transparent);
+  }
+  .plataformas:has(input[value='valtus360']:checked) .escenario[data-plataforma='valtus360'],
+  .plataformas:has(input[value='crm']:checked) .escenario[data-plataforma='crm'],
+  .plataformas:has(input[value='pos']:checked) .escenario[data-plataforma='pos'] {
+    display: grid;
+  }
+  @media (min-width: 64rem) {
+    .escenario {
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
+    }
+  }
+
+  /* ── Cómo trabajamos: el mazo ─────────────────────────────────────── */
+  .mazo {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    /* Aire abajo: el mazo completo se queda un rato antes de irse. */
+    padding-bottom: 4.5rem;
+  }
+  /* Cada carta frena un poco mas abajo que la anterior: de las que ya
+     pasaron queda a la vista la franja con el numero y el nombre. */
+  .mazo-carta {
+    position: sticky;
+    top: calc(6.25rem + var(--i) * 4.5rem);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 1rem 1.5rem;
+    min-height: 12.5rem;
+    padding: 1.375rem clamp(1.375rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: 1.75rem;
+    background: #ffffff;
+    box-shadow:
+      0 0 0 1px rgba(11, 16, 32, 0.06),
+      0 -18px 40px -28px rgba(11, 16, 32, 0.35);
+  }
+  .mazo-carta .numero-paso {
+    font-size: 3.125rem;
+    line-height: 0.9;
+  }
+  .mazo-carta h3 {
+    padding-top: 0.2rem;
+  }
+  @media (max-width: 47.99rem) {
+    .mazo-carta {
+      top: calc(5.75rem + var(--i) * 3.9rem);
+    }
+    .mazo-carta .numero-paso {
+      font-size: 2.5rem;
+    }
+  }
+  /* En pantallas muy bajas (telefono acostado) el mazo no entra: van en fila. */
+  @media (max-height: 640px) {
+    .mazo-carta {
+      position: static;
+    }
+  }
+
+  /* ── Detalles ─────────────────────────────────────────────────────── */
+  /* La flecha de los botones avanza al pasar el cursor. */
+  .boton svg {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .boton:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* Los dibujos de "A medida" se levantan al pasar el cursor. */
+  .azul ul > li > div:first-child {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .azul ul > li:hover > div:first-child {
+    transform: translateY(-8px) rotate(-1deg);
+  }
+}
+
+/* Los títulos grandes entran de costado, atados al scroll. Solo donde el
+   navegador lo sabe hacer y si el visitante no pidió menos movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .desliza {
+      animation: deslizar linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 36%;
+    }
+    @keyframes deslizar {
+      from {
+        opacity: 0.2;
+        transform: translateX(-7%);
+      }
+    }
+  }
+}

@@ -119,7 +119,7 @@ export function Proyectos() {
         <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-20" data-revelar>
           <div>
             <p className="rotulo">{proyectos.etiqueta}</p>
-            <h2 className="titular-1 mt-5">{proyectos.titulo}</h2>
+            <h2 className="titular-1 desliza mt-5">{proyectos.titulo}</h2>
           </div>
           <p className="max-w-[30rem] text-lectura leading-relaxed text-texto-2 lg:pb-3">{proyectos.texto}</p>
         </div>

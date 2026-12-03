@@ -13,7 +13,7 @@ export function Cierre() {
       <div className="contenedor">
         <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-24">
           <div data-revelar>
-            <h2 className="titular-0">{cierre.titulo}</h2>
+            <h2 className="titular-0 desliza">{cierre.titulo}</h2>
             <p className="mt-8 max-w-[28rem] text-lectura leading-relaxed text-texto-2">{cierre.texto}</p>
           </div>
           <div data-revelar>
