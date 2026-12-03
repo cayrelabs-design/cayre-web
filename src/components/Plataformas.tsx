@@ -2,13 +2,14 @@ import Link from 'next/link';
 import { SISTEMAS } from '@/content/productos';
 import { plataformas } from '@/content/sitio';
 import { Icono } from './Icono';
-import { type ClaveDePantalla, RacimoDePantallas } from './MuroDeSoluciones';
+import type { ClaveDePantalla } from './MuroDeSoluciones';
+import { type ClaveDeVitrina, Vitrina } from './Vitrina';
 
 /**
  * Las plataformas propias: tres paneles que se abren como un abanico.
  *
  * Los tres productos están uno al lado del otro. El elegido ocupa casi todo
- * el ancho, en azul pleno, con sus pantallas en perspectiva, qué hace y los
+ * el ancho, en azul pleno, con su pantalla grande al lado, qué hace y los
  * botones; los otros dos quedan como franjas angostas con el nombre. Al tocar
  * una franja, se abre esa y se cierra la anterior.
  *
@@ -19,10 +20,11 @@ import { type ClaveDePantalla, RacimoDePantallas } from './MuroDeSoluciones';
  * página.
  */
 
-const PANTALLAS: Record<string, ClaveDePantalla[]> = {
-  valtus360: ['tablero', 'deposito', 'mayorista'],
-  crm: ['chat', 'campana', 'tablero'],
-  pos: ['caja', 'tienda', 'deposito'],
+// La pantalla grande de cada plataforma y la chica que flota encima.
+const VITRINAS: Record<string, [ClaveDeVitrina, ClaveDePantalla]> = {
+  valtus360: ['gestion', 'tablero'],
+  crm: ['crm', 'campana'],
+  pos: ['pos', 'deposito'],
 };
 
 export function Plataformas() {
@@ -41,6 +43,7 @@ export function Plataformas() {
           {plataformas.lista.map((p, i) => {
             const sistema = SISTEMAS.find((s) => s.slug === p.slug);
             if (!sistema) return null;
+            const [grande, chica] = VITRINAS[p.slug] ?? ['gestion', 'tablero'];
             return (
               <div key={p.slug} className="abanico-panel">
                 <input
@@ -61,14 +64,14 @@ export function Plataformas() {
 
                 {/* Abierto: la escena completa. */}
                 <div className="abanico-abierto">
-                  <RacimoDePantallas claves={PANTALLAS[p.slug] ?? ['tablero', 'tienda', 'chat']} />
+                  <Vitrina clave={grande} flotante={chica} />
                   <div className="escena-ficha">
                     <p className="text-chico font-semibold text-marca-2">{p.rubro}</p>
-                    <h3 className="mt-2 text-[clamp(2.75rem,5.4vw,5.25rem)] leading-[0.95] font-semibold tracking-[-0.05em]">
+                    <h3 className="mt-2 text-[clamp(2.75rem,4.6vw,4.5rem)] leading-[0.95] font-semibold tracking-[-0.05em]">
                       {p.nombre}
                     </h3>
                     <p className="mt-4 max-w-[26rem] text-lectura leading-snug text-texto">{sistema.titular}</p>
-                    <ul className="mt-6 grid max-w-[30rem] gap-y-2">
+                    <ul className="mt-6 grid max-w-[25.5rem] gap-y-2">
                       {sistema.funciones.slice(0, 4).map((f) => (
                         <li key={f} className="flex gap-2.5 text-[0.9375rem] leading-snug text-texto-2">
                           <span aria-hidden className="mt-[0.2em] text-marca-2">

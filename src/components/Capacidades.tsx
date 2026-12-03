@@ -1,15 +1,16 @@
 import Link from 'next/link';
 import { capacidades, servicios } from '@/content/sitio';
 import { Icono } from './Icono';
-import { type ClaveDePantalla, RacimoDePantallas } from './MuroDeSoluciones';
+import type { ClaveDePantalla } from './MuroDeSoluciones';
+import { type ClaveDeVitrina, Vitrina } from './Vitrina';
 
 /**
  * Los servicios: un explorador.
  *
  * A la izquierda, los seis nombres en letra enorme. A la derecha, una escena
- * de azul pleno con las pantallas de ese servicio en perspectiva (el mismo
- * material del muro de la portada), su titular, lo que incluye y el botón.
- * Al tocar un nombre, la escena cambia y las pantallas entran de a una.
+ * de azul pleno con la pantalla de ese servicio (una captura grande, como la
+ * de un sistema real, y una chica encima), su titular, lo que incluye y el
+ * botón. Al tocar un nombre, la escena cambia y las pantallas entran.
  *
  * Por dentro los nombres son una opción de seis (<input type="radio">) y el
  * cambio lo hace el CSS: anda sin JavaScript y se recorre con las flechas del
@@ -17,14 +18,14 @@ import { type ClaveDePantalla, RacimoDePantallas } from './MuroDeSoluciones';
  * desliza con el dedo.
  */
 
-// Qué pantallas arman la escena de cada servicio.
-const PANTALLAS: Record<string, ClaveDePantalla[]> = {
-  'e-commerce': ['tienda', 'mayorista', 'caja'],
-  'sistemas-de-gestion': ['deposito', 'caja', 'tablero'],
-  'crm-ia': ['chat', 'tablero', 'campana'],
-  'marketing-digital': ['campana', 'tienda', 'chat'],
-  'visibilidad-en-tiempo-real': ['tablero', 'seguimiento', 'deposito'],
-  'estudio-de-la-operacion': ['automatizacion', 'tablero', 'seguimiento'],
+// La pantalla grande de cada servicio y la chica que flota encima.
+const VITRINAS: Record<string, [ClaveDeVitrina, ClaveDePantalla]> = {
+  'e-commerce': ['tienda', 'mayorista'],
+  'sistemas-de-gestion': ['gestion', 'caja'],
+  'crm-ia': ['crm', 'automatizacion'],
+  'marketing-digital': ['marketing', 'tienda'],
+  'visibilidad-en-tiempo-real': ['dashboards', 'seguimiento'],
+  'estudio-de-la-operacion': ['consultoria', 'tablero'],
 };
 
 export function Capacidades() {
@@ -53,9 +54,11 @@ export function Capacidades() {
         </div>
 
         <div data-revelar>
-          {lista.map((c, i) => (
+          {lista.map((c, i) => {
+            const [grande, chica] = VITRINAS[c.slug] ?? ['dashboards', 'tienda'];
+            return (
             <article key={c.slug} className="escena" data-i={`s${i}`}>
-              <RacimoDePantallas claves={PANTALLAS[c.slug] ?? ['tablero', 'tienda', 'chat']} />
+              <Vitrina clave={grande} flotante={chica} />
               <div className="escena-ficha">
                 <p className="text-chico font-semibold text-marca-2">{servicios.gancho[c.slug]}</p>
                 <h3 className="mt-3 max-w-[20ch] text-[clamp(1.625rem,2.7vw,2.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">
@@ -82,7 +85,8 @@ export function Capacidades() {
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

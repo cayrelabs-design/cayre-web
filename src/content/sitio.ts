@@ -191,9 +191,9 @@ export type Proyecto = {
 
 export const proyectos: { etiqueta: string; titulo: string; texto: string; lista: Proyecto[] } = {
   etiqueta: 'Soluciones a medida',
-  titulo: '¿Lo tuyo es distinto? Mejor.',
+  titulo: 'Si no existe, lo construimos.',
   texto:
-    'Toda empresa tiene un problema que ningún sistema enlatado resuelve. Lo estudiamos, lo diseñamos y lo construimos.',
+    'Hay operaciones que ningún sistema enlatado resuelve. Las estudiamos, diseñamos la solución y la construimos de cero.',
   lista: [
     {
       clave: 'logistica',

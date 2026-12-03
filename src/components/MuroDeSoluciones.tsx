@@ -36,7 +36,7 @@ function Ventana({ titulo, clara, children }: { titulo: string; clara?: boolean;
 }
 
 /** Una foto de producto. Decorativa: el texto de al lado ya dice qué es. */
-function Foto({ archivo, lado, className = '' }: { archivo: string; lado: number; className?: string }) {
+export function Foto({ archivo, lado, className = '' }: { archivo: string; lado: number; className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- miniaturas ya optimizadas, repetidas muchas veces en el muro
     <img
@@ -585,7 +585,7 @@ export function MuroDeSoluciones({ className = '' }: { className?: string }) {
 
 // Las mismas pantallas, sueltas, para acompañar a un servicio o a una
 // plataforma cuando se abre.
-const PANTALLAS = {
+export const PANTALLAS = {
   tienda: Tienda,
   chat: Chat,
   tablero: Tablero,
@@ -598,19 +598,3 @@ const PANTALLAS = {
 };
 
 export type ClaveDePantalla = keyof typeof PANTALLAS;
-
-/** Un racimo de pantallas en perspectiva, como un recorte del muro. De adorno. */
-export function RacimoDePantallas({ claves, className = '' }: { claves: ClaveDePantalla[]; className?: string }) {
-  return (
-    <div className={`racimo ${className}`} aria-hidden>
-      {claves.map((clave, i) => {
-        const Pieza = PANTALLAS[clave];
-        return (
-          <div key={clave} className="racimo-pieza" style={{ '--n': i } as CSSProperties}>
-            <Pieza />
-          </div>
-        );
-      })}
-    </div>
-  );
-}
