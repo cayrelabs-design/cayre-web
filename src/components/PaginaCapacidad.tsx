@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { BotonFijo } from '@/components/BotonFijo';
+import { LogoWhatsApp } from '@/components/Flotantes';
 import { Cierre } from '@/components/Cierre';
 import { Encabezado } from '@/components/Encabezado';
 import { Icono } from '@/components/Icono';
@@ -71,7 +72,7 @@ export function PaginaCapacidad({ c }: { c: Capacidad }) {
                 </a>
                 {whatsapp && (
                   <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="boton boton-secundario">
-                    <Icono nombre="whatsapp" className="size-[1.125rem]" />
+                    <LogoWhatsApp className="size-[1.125rem]" />
                     Escribinos por WhatsApp
                   </a>
                 )}
@@ -221,7 +222,7 @@ export function PaginaCapacidad({ c }: { c: Capacidad }) {
                 </a>
                 {whatsapp && (
                   <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="boton boton-secundario">
-                    <Icono nombre="whatsapp" className="size-[1.125rem]" />
+                    <LogoWhatsApp className="size-[1.125rem]" />
                     Tengo otra pregunta
                   </a>
                 )}
@@ -261,7 +262,7 @@ export function PaginaCapacidad({ c }: { c: Capacidad }) {
 
         <Cierre asunto={c.nombre} />
       </main>
-      <BotonFijo texto={boton} whatsapp={whatsapp} />
+      <BotonFijo texto={boton} />
       <Pie />
     </>
   );

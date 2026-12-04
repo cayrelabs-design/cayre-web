@@ -145,24 +145,24 @@ export const capacidades: {
       slug: 'e-commerce',
       nombre: 'E-commerce',
       resumen:
-        'Tu tienda online propia funcionando en 7 días. Venta al público y mayorista, MercadoPago, MODO, cuotas, envíos, SEO y estadísticas. Sin comisión por venta.',
+        'Tu tienda online propia funcionando en 7 días, con stock y facturación por ARCA incluidos. Venta al público y mayorista, MercadoPago, MODO, envíos y SEO. Sin comisión por venta.',
       tituloSeo: 'Tienda online a medida en 7 días',
       boton: 'Quiero mi tienda',
       titular: 'Vendé online al público y a tus mayoristas, desde un solo sistema.',
       texto:
-        'Tu tienda propia, hecha a medida de cómo vendés. Nos pasás tus productos y en 7 días está funcionando: cobra con MercadoPago y MODO, factura sola y cada pedido entra a tu gestión con el stock ya descontado. Trae todo para vender más: cuotas, cupones, carritos abandonados y email marketing. Y lo que vendés es tuyo: no cobramos comisión por venta.',
+        'Tu tienda propia, hecha a medida de cómo vendés. Nos pasás tus productos y en 7 días está funcionando. Trae adentro lo que en otras tiendas se contrata aparte: controla tu stock y factura por ARCA en cada venta. Cobra con MercadoPago y MODO, y suma cuotas, cupones, carritos abandonados y email marketing. Y lo que vendés es tuyo: no cobramos comisión por venta.',
       // Los cuatro primeros son los que se ven en la portada.
       entregables: [
         'Tu tienda propia funcionando en 7 días',
+        'Stock y facturación por ARCA incluidos: no contratás otro sistema',
         'Venta al público y portal mayorista con cuenta corriente',
-        'MercadoPago, MODO, cuotas y promociones bancarias, con factura automática por ARCA',
         'Sin comisión por venta: lo que vendés es tuyo',
+        'MercadoPago, MODO, cuotas y promociones bancarias',
         'Mudanza desde tu tienda actual, sin dejar de vender',
         'Envíos con Correo Argentino, EnvíoPack, Jipink y otros',
         'Cupones, carritos abandonados, newsletter y email marketing',
         'Posicionamiento en Google trabajado todos los meses',
         'Panel propio con tus visitas y de dónde llega cada cliente',
-        'Stock y precios conectados a tu sistema de gestión',
         'Alojamiento y soporte incluidos en el mantenimiento mensual',
       ],
       whatsapp: 'Hola Valtus, quiero mi tienda online.',
@@ -187,6 +187,11 @@ export const capacidades: {
           respuesta: 'El listado de tus productos y sus fotos. Nada más. Del resto nos ocupamos nosotros.',
         },
         {
+          pregunta: '¿Necesito otro sistema para el stock y la facturación?',
+          respuesta:
+            'No. La tienda controla tu stock y emite la factura por ARCA en cada venta. En otras plataformas eso se contrata aparte; acá viene incluido.',
+        },
+        {
           pregunta: 'Ya tengo una tienda en otra plataforma. ¿Puedo pasarme?',
           respuesta:
             'Sí, y es todavía más fácil: partimos de tu tienda actual, con tus productos y tus fotos, así que no tenés que armar nada. Mientras construimos la nueva, la que tenés sigue vendiendo.',
@@ -209,7 +214,7 @@ export const capacidades: {
         {
           pregunta: '¿Cómo cobro y cómo envío?',
           respuesta:
-            'Cobrás con MercadoPago y MODO, con cuotas y promociones bancarias, y la factura sale sola por ARCA. Los envíos se conectan con Correo Argentino, EnvíoPack, Jipink y otros operadores.',
+            'Cobrás con MercadoPago y MODO, con cuotas y promociones bancarias. Los envíos se conectan con Correo Argentino, EnvíoPack, Jipink y otros operadores.',
         },
         {
           pregunta: '¿Puedo venderles a mis mayoristas desde la misma tienda?',

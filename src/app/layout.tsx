@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Archivo, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
+import { Flotantes } from '@/components/Flotantes';
 
 // next/font descarga y aloja las tipografías en nuestro propio dominio: no hay
 // pedido a Google en la visita y no hay salto de maquetado mientras carga.
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           Saltar al contenido
         </a>
         {children}
+        <Flotantes />
       </body>
     </html>
   );

@@ -1273,15 +1273,49 @@
   }
   .boton-fijo {
     display: flex;
-    gap: 0.5rem;
   }
   .boton-fijo-principal {
     flex: 1;
   }
-  .boton-fijo .boton-fijo-whatsapp {
-    flex: none;
-    width: 3.25rem;
-    background: #1faa59;
+
+  /* ── Los flotantes: abajo a la derecha, en todo el sitio ──────────────
+     WhatsApp con su verde y su logo, que es como se lo reconoce. Cuando en
+     el teléfono aparece el botón fijo de una página de servicio, suben para
+     no pisarlo. */
+  .flotantes {
+    position: fixed;
+    right: clamp(1rem, 2.2vw, 1.75rem);
+    bottom: calc(clamp(1rem, 2.2vw, 1.75rem) + env(safe-area-inset-bottom));
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+    transition: bottom 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .flotante-whatsapp {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 999px;
+    background: #25d366;
+    color: #ffffff;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.14),
+      0 16px 36px -12px rgba(2, 14, 34, 0.8);
+    transition:
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.3s;
+  }
+  .flotante-whatsapp:hover {
+    transform: translateY(-0.1875rem);
+    background: #1fbe5a;
+  }
+  @media (max-width: 63.99rem) {
+    body:has(.boton-fijo-visible) .flotantes {
+      bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
   }
   .boton-fijo a {
     display: flex;
