@@ -1,4 +1,12 @@
 import type { CSSProperties, ReactNode } from 'react';
+import {
+  GestionCuentas,
+  GestionFactura,
+  GestionRegistro,
+  GestionStock,
+  GestionTesoreria,
+  GestionVentas,
+} from './PantallasGestion';
 
 /**
  * El muro de soluciones: la imagen de la portada.
@@ -758,6 +766,12 @@ export const PANTALLAS = {
   mayoristaDeLaTienda: MayoristaDeLaTienda,
   promociones: Promociones,
   visitas: Visitas,
+  gestionStock: GestionStock,
+  gestionVentas: GestionVentas,
+  gestionCuentas: GestionCuentas,
+  gestionTesoreria: GestionTesoreria,
+  gestionFactura: GestionFactura,
+  gestionRegistro: GestionRegistro,
 };
 
 export type ClaveDePantalla = keyof typeof PANTALLAS;

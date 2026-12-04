@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { type ClaveDePantalla, Foto, PANTALLAS } from './MuroDeSoluciones';
+import { VentanaTableroGestion } from './PantallasGestion';
 
 /**
  * La vitrina: la imagen de cada servicio y de cada plataforma.
@@ -725,6 +726,7 @@ function VentanaPos() {
 const VENTANAS = {
   tienda: VentanaTienda,
   gestion: VentanaGestion,
+  gestionTablero: VentanaTableroGestion,
   crm: VentanaCrm,
   marketing: VentanaMarketing,
   dashboards: VentanaDashboards,
@@ -780,7 +782,7 @@ type Pareja = [ClaveDeVitrina, ClaveDePantalla];
 
 export const VITRINA_DE_SERVICIO: Record<string, Pareja> = {
   'e-commerce': ['tienda', 'mayoristaDeLaTienda'],
-  'sistemas-de-gestion': ['gestion', 'caja'],
+  'sistemas-de-gestion': ['gestionTablero', 'gestionVentas'],
   'crm-ia': ['crm', 'automatizacion'],
   'marketing-digital': ['marketing', 'tienda'],
   'visibilidad-en-tiempo-real': ['dashboards', 'seguimiento'],

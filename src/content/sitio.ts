@@ -153,6 +153,77 @@ export const capacidades: {
         'Migración desde tu sistema actual, con el historial',
       ],
       plataforma: 'valtus360',
+      tituloSeo: 'Sistema de gestión para pymes: stock, ventas y facturación',
+      boton: 'Quiero mi sistema',
+      whatsapp: 'Hola Valtus, quiero un sistema de gestión para mi empresa.',
+      cinta: [
+        'Stock',
+        'Ventas',
+        'Compras',
+        'Caja',
+        'Tesorería',
+        'Facturación por ARCA',
+        'Cuentas corrientes',
+        'Varios depósitos',
+        'Permisos por rol',
+        'Migración con historial',
+      ],
+      // Condiciones del sistema, no resultados: una base, las áreas que cubre.
+      cifras: [
+        { numero: '1', unidad: 'base', rotulo: 'Toda la empresa trabaja sobre la misma información.' },
+        { numero: '6', unidad: 'áreas', rotulo: 'Stock, ventas, compras, caja, tesorería y facturación, conectadas.' },
+        { numero: '0', unidad: 'planillas', rotulo: 'Lo que hoy vive en Excel y en cuadernos pasa al sistema.' },
+      ],
+      recorrido: {
+        titulo: 'Un sistema. Todas las áreas de tu empresa.',
+        lista: [
+          {
+            nombre: 'Stock que coincide con la realidad',
+            texto:
+              'Sabés qué tenés, dónde está y cuánto vale, sin salir a contar. Cada producto con su ubicación, en un depósito o en varios.',
+            puntos: ['Ubicaciones y varios depósitos', 'Transferencias entre sucursales', 'Lo que está bajo mínimo, a la vista'],
+            pantalla: 'gestionStock',
+          },
+          {
+            nombre: 'Ventas y caja que cierran en el día',
+            texto:
+              'Punto de venta con caja, turnos y arqueo. Y como todos los canales venden sobre el mismo stock, lo que se vendió en el local no se vuelve a vender online.',
+            puntos: [
+              'Punto de venta con caja y turnos',
+              'Arqueo al cierre de cada turno',
+              'Local, tienda online y mayoristas sobre el mismo stock',
+            ],
+            pantalla: 'gestionVentas',
+          },
+          {
+            nombre: 'Cuentas corrientes al día',
+            texto:
+              'Cada cliente con su cuenta: qué compró, qué pagó y cuánto debe hoy. Cobrar deja de depender de la memoria de alguien.',
+            puntos: ['Cuenta corriente por cliente', 'Cobranzas registradas', 'El saldo de cada cliente, a la vista'],
+            pantalla: 'gestionCuentas',
+          },
+          {
+            nombre: 'Sabés dónde está la plata',
+            texto:
+              'Bancos, cajas y cheques en un solo lugar. Abrís el sistema y ves cuánto hay disponible y dónde, sin llamar a nadie.',
+            puntos: ['Bancos y cajas', 'Cheques', 'El disponible del día, cuenta por cuenta'],
+            pantalla: 'gestionTesoreria',
+          },
+          {
+            nombre: 'Facturación por ARCA, sin doble carga',
+            texto: 'La factura sale del mismo pedido. Nadie vuelve a tipear la venta en otro sistema.',
+            puntos: ['Factura electrónica por ARCA', 'Sale del pedido, sin volver a cargar', 'Ventas y compras en la misma base'],
+            pantalla: 'gestionFactura',
+          },
+          {
+            nombre: 'Cada movimiento, con nombre y hora',
+            texto:
+              'Cada persona ve y hace solo lo que le corresponde. Y todo lo que se mueve queda registrado: quién, qué y cuándo.',
+            puntos: ['Permisos por rol', 'Registro de cada movimiento', 'Para una sucursal o para toda la red'],
+            pantalla: 'gestionRegistro',
+          },
+        ],
+      },
     },
     {
       slug: 'e-commerce',
