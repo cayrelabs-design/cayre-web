@@ -80,6 +80,10 @@ function VentanaTienda() {
   ];
   return (
     <Grande titulo="oslohome.com.ar" clara>
+      {/* Lo que el comprador mira primero: envío y cómo se paga. */}
+      <p className="bg-[#0b1020] py-1.5 text-center text-[9px] font-medium tracking-[0.04em] text-white/85">
+        Envío gratis a todo el país · Pagá con MercadoPago o MODO
+      </p>
       <div className="flex items-center gap-5 border-b border-[#e2e6ee] bg-white px-4 py-2.5">
         <span className="text-[14px] font-extrabold tracking-[0.2em] text-[#0b1020]">OSLO</span>
         <span className="flex gap-3.5 text-[10px] font-medium text-[#5b6478]">
@@ -100,25 +104,19 @@ function VentanaTienda() {
       <div className="p-4">
         <div className="relative overflow-hidden rounded-xl">
           {/* eslint-disable-next-line @next/next/no-img-element -- foto de muestra ya optimizada */}
-          <img src="/muestras/ambiente.webp" alt="" width={900} height={400} loading="lazy" decoding="async" className="h-[7.75rem] w-full object-cover" />
+          <img src="/muestras/ambiente.webp" alt="" width={900} height={400} loading="lazy" decoding="async" className="h-[6.5rem] w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0b1020]/75 via-[#0b1020]/25 to-transparent" />
           <div className="absolute inset-y-0 left-0 flex flex-col justify-center px-5">
             <span className="text-[9px] font-semibold tracking-[0.14em] text-white/80 uppercase">Colección invierno</span>
-            <span className="mt-1 text-[21px] leading-[1.05] font-bold tracking-tight text-white">
+            <span className="mt-1 text-[19px] leading-[1.05] font-bold tracking-tight text-white">
               Tu living,
               <br />
               renovado.
             </span>
-            <span className="mt-2.5 self-start rounded-full bg-white px-3 py-1.5 text-[10px] font-semibold text-[#0b1020]">Ver colección</span>
+            <span className="mt-2 self-start rounded-full bg-white px-3 py-1 text-[10px] font-semibold text-[#0b1020]">Ver colección</span>
           </div>
-          <span className="absolute right-3 bottom-3 rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-semibold text-[#0b1020]">
-            Envío gratis a todo el país
-          </span>
         </div>
-        <div className="mt-3.5 flex items-baseline justify-between">
-          <b className="text-[12.5px] text-[#0b1020]">Más vendidos</b>
-          <span className="text-[10px] font-medium text-[#1089c6]">Ver todos →</span>
-        </div>
+        <b className="mt-3.5 block text-[12.5px] text-[#0b1020]">Más vendidos</b>
         <div className="mt-2 grid grid-cols-4 gap-3">
           {productos.map(([foto, nombre, precio]) => (
             <div key={foto}>
@@ -781,7 +779,7 @@ export function VitrinaAncha({ clave, flotante }: { clave: ClaveDeVitrina; flota
 type Pareja = [ClaveDeVitrina, ClaveDePantalla];
 
 export const VITRINA_DE_SERVICIO: Record<string, Pareja> = {
-  'e-commerce': ['tienda', 'mayorista'],
+  'e-commerce': ['tienda', 'mayoristaDeLaTienda'],
   'sistemas-de-gestion': ['gestion', 'caja'],
   'crm-ia': ['crm', 'automatizacion'],
   'marketing-digital': ['marketing', 'tienda'],

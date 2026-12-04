@@ -44,7 +44,7 @@ export const servicios: { etiqueta: string; titulo: string; orden: string[]; gan
     'estudio-de-la-operacion',
   ],
   gancho: {
-    'e-commerce': 'Tiendas que venden solas, conectadas a tu stock y a tus precios.',
+    'e-commerce': 'Tu tienda propia, hecha a medida. La primera versión, en 7 días.',
     'sistemas-de-gestion': 'Stock, ventas, caja y facturación en un solo lugar.',
     'crm-ia': 'Agentes de inteligencia artificial que atienden y venden a toda hora.',
     'marketing-digital': 'Campañas que se miden en ventas, no en clics.',
@@ -114,16 +114,16 @@ export const capacidades: {
       slug: 'e-commerce',
       nombre: 'E-commerce',
       resumen:
-        'Tiendas minoristas y mayoristas hechas para tu circuito, conectadas al stock, a los precios y a la logística reales.',
-      titular: 'Una tienda que vende lo que de verdad hay, al precio que de verdad vale.',
+        'Tu tienda online propia, hecha a medida: venta al público y mayorista en un solo sistema, con MercadoPago, MODO y factura automática. Primera versión en 7 días, sin comisión por venta.',
+      titular: 'Vendé online al público y a tus mayoristas, desde un solo sistema.',
       texto:
-        'No instalamos una plantilla: construimos la tienda sobre el mismo sistema que maneja tu stock y tus precios. Lo que se muestra es lo que hay, y cada pedido entra directo a la operación.',
+        'Hacemos tu tienda propia, a medida de cómo vendés, y en 7 días de desarrollo te entregamos la primera versión. Tus clientes pagan con MercadoPago o MODO, la factura sale sola y cada pedido entra a tu gestión con el stock ya descontado. No cobramos comisión por venta: pagás el desarrollo y un mantenimiento mensual.',
       entregables: [
-        'Tiendas minoristas y mayoristas construidas, no instaladas',
+        'Tienda propia a medida, con la primera versión en 7 días',
         'Portal mayorista con cuenta corriente y seguimiento del pedido',
-        'Catálogo, stock y precios conectados al sistema de gestión',
-        'Medios de pago y envíos integrados al circuito',
-        'Integración con las plataformas que ya usás',
+        'Cobro con MercadoPago y MODO, y factura automática por ARCA',
+        'Sin comisión por venta: pagás el desarrollo y un mantenimiento mensual',
+        'Stock y precios conectados a tu sistema de gestión',
       ],
       plataforma: 'valtus360',
     },

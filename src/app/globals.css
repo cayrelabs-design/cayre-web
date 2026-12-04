@@ -1384,6 +1384,12 @@
     display: grid;
     gap: 1.25rem;
   }
+  /* Las dos mitades no pueden ser más anchas que la pantalla. Sin esto, la
+     fila de pastillas del teléfono (que se desliza) le prestaba su largo
+     entero a la página y el sitio se veía alejado, con la letra chiquita. */
+  .explorador-cuerpo > * {
+    min-width: 0;
+  }
   /* En el teléfono: una fila de pastillas que se desliza con el dedo. */
   .explorador-lista {
     display: flex;

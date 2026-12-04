@@ -504,21 +504,28 @@ function Caja() {
   );
 }
 
+type DatosDePortal = {
+  url: string;
+  cliente: string;
+  disponible: string;
+  /** foto, producto, precio mayorista, cantidad */
+  renglones: [string, string, string, string][];
+  unidades: string;
+  total: string;
+  /** Qué pasa al confirmar. Solo donde suma decirlo. */
+  nota?: string;
+};
+
 /** Un portal mayorista: el cliente arma su pedido solo, contra su cuenta corriente. */
-function Mayorista() {
-  const renglones: [string, string, string, string][] = [
-    ['remera', 'Remera básica · curva completa', '$ 6.300 c/u', '60'],
-    ['jean', 'Jean recto azul', '$ 16.300 c/u', '24'],
-    ['buzo', 'Buzo canguro', '$ 12.900 c/u', '36'],
-  ];
+function PortalMayorista({ url, cliente, disponible, renglones, unidades, total, nota }: DatosDePortal) {
   return (
-    <Ventana titulo="portal.tuempresa.com.ar/pedido">
+    <Ventana titulo={url}>
       <div className="px-3.5 pt-3 pb-3.5">
         <div className="flex items-center justify-between">
-          <p className="text-[12.5px] font-semibold text-white">Distribuidora Norte</p>
+          <p className="text-[12.5px] font-semibold text-white">{cliente}</p>
           <span className="text-right text-[9px] leading-tight text-white/50">
             Cuenta corriente
-            <b className="block text-[10.5px] text-[#3dd68c]">$ 1.240.000 disponible</b>
+            <b className="block text-[10.5px] text-[#3dd68c]">{disponible} disponible</b>
           </span>
         </div>
         <ul className="mt-2.5 flex flex-col gap-1.5">
@@ -536,14 +543,57 @@ function Mayorista() {
           ))}
         </ul>
         <div className="mt-2.5 flex items-center justify-between text-[10.5px] text-white/55">
-          <span>120 unidades</span>
-          <b className="text-[14px] tracking-tight text-white">$ 1.233.600</b>
+          <span>{unidades}</span>
+          <b className="text-[14px] tracking-tight text-white">{total}</b>
         </div>
         <p className="mt-2 rounded-full bg-white py-2 text-center text-[11.5px] font-semibold text-[#0b1020]">
           Confirmar pedido
         </p>
+        {nota ? <p className="mt-2 text-center text-[9px] leading-tight text-white/50">{nota}</p> : null}
       </div>
     </Ventana>
+  );
+}
+
+/** El del muro de la portada: una distribuidora de indumentaria. */
+function Mayorista() {
+  return (
+    <PortalMayorista
+      url="portal.tuempresa.com.ar/pedido"
+      cliente="Distribuidora Norte"
+      disponible="$ 1.240.000"
+      renglones={[
+        ['remera', 'Remera básica · curva completa', '$ 6.300 c/u', '60'],
+        ['jean', 'Jean recto azul', '$ 16.300 c/u', '24'],
+        ['buzo', 'Buzo canguro', '$ 12.900 c/u', '36'],
+      ]}
+      unidades="120 unidades"
+      total="$ 1.233.600"
+    />
+  );
+}
+
+/**
+ * El que acompaña a la tienda en E-commerce: la MISMA empresa de la pantalla
+ * grande (OSLO) vendiéndole a un comercio, con los mismos productos a precio
+ * mayorista. Es lo que dice el titular: público y mayoristas, un solo sistema.
+ * Las cuentas cierran: 2 × 342.900 + 4 × 149.900 + 6 × 48.200 = 1.574.600.
+ */
+function MayoristaDeLaTienda() {
+  return (
+    <PortalMayorista
+      url="oslohome.com.ar/mayoristas"
+      cliente="Casa Alba Deco"
+      disponible="$ 2.150.000"
+      renglones={[
+        ['sofa', 'Sofá Oslo 3 cuerpos', '$ 342.900 c/u', '2'],
+        ['butaca', 'Butaca Nube', '$ 149.900 c/u', '4'],
+        ['lampara', 'Lámpara Ananá', '$ 48.200 c/u', '6'],
+      ]}
+      unidades="12 unidades · precio mayorista"
+      total="$ 1.574.600"
+      nota="Al confirmar se reserva el stock y sale la factura."
+    />
   );
 }
 
@@ -595,6 +645,7 @@ export const PANTALLAS = {
   seguimiento: Seguimiento,
   caja: Caja,
   mayorista: Mayorista,
+  mayoristaDeLaTienda: MayoristaDeLaTienda,
 };
 
 export type ClaveDePantalla = keyof typeof PANTALLAS;
