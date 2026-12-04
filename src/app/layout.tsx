@@ -52,8 +52,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
+    // El sitio se desliza suave al saltar a una sección. data-scroll-behavior
+    // le avisa a Next que, al cambiar de página, suba arriba de golpe: sin
+    // él, el deslizamiento se cortaba y la página nueva arrancaba por la mitad.
     <html
       lang="es-AR"
+      data-scroll-behavior="smooth"
       className={`${archivo.variable} ${mono.variable} h-full antialiased`}
     >
       <head>
