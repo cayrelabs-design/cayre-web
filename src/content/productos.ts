@@ -15,8 +15,11 @@
  * que se puede mostrar funcionando si el cliente lo pide en la reunión.
  *
  * De Valtus360 NO se promete, porque todavía no está: Mercado Libre, WooCommerce,
- * facturación ARCA válida (está en pruebas), producción, órdenes de compra,
- * funcionamiento sin señal, transportistas, ni app en Google Play o App Store.
+ * producción, órdenes de compra, funcionamiento sin señal, transportistas, ni
+ * app en Google Play o App Store.
+ *
+ * La facturación por ARCA sí se ofrece: confirmado el 4/12/2026 para la tienda
+ * y para los sistemas de gestión.
  */
 
 /**
