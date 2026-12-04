@@ -557,20 +557,20 @@ export const capacidades: {
       slug: 'crm-ia',
       nombre: 'CRM + IA',
       resumen:
-        'Agentes de inteligencia artificial que atienden, venden y cobran por WhatsApp e Instagram, con los datos reales de tu empresa.',
+        'Agentes de inteligencia artificial que atienden, venden y cobran por WhatsApp, Instagram y Mercado Libre, con los datos reales de tu empresa.',
       titular: 'Agentes de IA que atienden, venden y cobran por vos.',
       texto:
-        'Atienden por WhatsApp e Instagram a toda hora, con tu stock y tus precios reales. Arman el pedido, mandan el link de pago y dejan la venta registrada. Los conectamos y los entrenamos nosotros.',
+        'Atienden por WhatsApp, Instagram y Mercado Libre a toda hora, con tu stock y tus precios reales. Arman el pedido, cobran con MercadoPago y dejan la venta registrada. Los conectamos y los entrenamos nosotros.',
       entregables: [
-        'Una sola bandeja para WhatsApp, Instagram, Messenger y el chat de tu web',
+        'Una sola bandeja para WhatsApp, Instagram, Messenger, Mercado Libre y el chat de tu web',
         'Agentes que atienden a toda hora con tu stock y tus precios',
-        'El pedido, el cobro y la factura, hechos adentro del chat',
+        'El pedido, el cobro con MercadoPago y la factura, hechos adentro del chat',
         'La lista de precios y la cuenta corriente de cada cliente, a la vista del agente',
         'Banco de pruebas y registro de todo lo que hace el agente',
         'Embudo comercial con dueño, fecha y próximo paso',
         'Campañas y plantillas, con el costo de Meta a la vista',
         'Cada venta vuelve a Meta y a Google, para afinar la publicidad',
-        'Sin cobro por usuario ni por contacto',
+        'Usuarios sin límite: el plan va por conversaciones, no por usuario',
       ],
       plataforma: 'crm',
       tituloSeo: 'CRM con inteligencia artificial para WhatsApp e Instagram',
@@ -580,40 +580,44 @@ export const capacidades: {
         'WhatsApp oficial',
         'Instagram',
         'Messenger',
+        'Mercado Libre',
         'El chat de tu web',
         'Atiende a toda hora',
         'Con tu stock y tus precios',
         'Arma el pedido',
-        'Cobra con link de pago',
+        'Cobra con MercadoPago',
         'Agenda turnos',
         'Entiende audios y fotos',
         'Pasa a una persona',
         'Embudo de ventas',
         'Campañas',
-        'Sin cobro por usuario',
+        'Usuarios sin límite',
         'Lo entrenamos nosotros',
       ],
-      // Condiciones de la oferta, no resultados. Propuestas el 4/12/2026 junto
-      // con el producto (ValtusERP/reports/ValtusCRM_producto_2026-12.md).
+      // Condiciones de la oferta, no resultados. Aprobadas por Leo el 4/12/2026
+      // (ValtusERP/reports/ValtusCRM_producto_2026-12.md, sección 10).
+      // Cómo se cobra: abono de plataforma en pesos, con planes por cantidad de
+      // conversaciones, y paquetes de conversaciones aparte. No se cobra por
+      // usuario. El precio no se publica.
       cifras: [
         { numero: '24', unidad: 'horas', rotulo: 'Tu agente atiende, cotiza y vende todos los días, también con el local cerrado.' },
-        { numero: '1', unidad: 'bandeja', rotulo: 'WhatsApp, Instagram, Messenger y el chat de tu web, con todo tu equipo adentro.' },
-        { numero: '0', unidad: 'sorpresas', rotulo: 'Abono fijo en pesos. No cobramos por usuario ni por contacto, y el servicio nunca se corta.' },
+        { numero: '1', unidad: 'bandeja', rotulo: 'WhatsApp, Instagram, Messenger, Mercado Libre y el chat de tu web, con todo tu equipo adentro.' },
+        { numero: '0', unidad: 'sorpresas', rotulo: 'Plan en pesos según tus conversaciones, con usuarios sin límite. Tu consumo y lo que cobra Meta, siempre a la vista.' },
       ],
       // El producto completo. Qué tiene la pantalla hecha y qué falta construir
-      // está en el informe. No se nombra a ningún competidor ni a Mercado Libre
-      // (en espera hasta leer sus reglas de mensajería).
+      // está en el informe. No se nombra a ningún competidor. Mercado Libre y
+      // MercadoPago sí (decisión de Leo, 4/12/2026): son un canal y un medio de pago.
       recorrido: {
         titulo: 'Un agente que deja la venta hecha.',
         lista: [
           {
             nombre: 'Todos tus canales en una sola bandeja',
             texto:
-              'WhatsApp, Instagram, Messenger y el chat de tu web llegan al mismo lugar. El agente atiende lo que puede resolver solo y tu equipo recibe lo que necesita una persona.',
+              'WhatsApp, Instagram, Messenger, Mercado Libre y el chat de tu web llegan al mismo lugar. El agente atiende lo que puede resolver solo y tu equipo recibe lo que necesita una persona.',
             puntos: [
               'WhatsApp por la conexión oficial: tu número no corre riesgo',
-              'Varios números y sucursales, cada una con lo suyo',
-              'Todo el equipo en la misma bandeja, sin celulares sueltos',
+              'Las preguntas de Mercado Libre, contestadas al momento',
+              'Varios números y sucursales, con todo el equipo adentro',
             ],
             pantalla: 'crmBandeja',
           },
@@ -631,10 +635,10 @@ export const capacidades: {
           {
             nombre: 'Cierra la venta adentro del chat',
             texto:
-              'Arma el pedido, manda el link de pago y, cuando el cliente paga, reserva el stock, registra el cobro y envía la factura. Vos te enterás cuando la venta ya está hecha.',
+              'Arma el pedido y manda el link de MercadoPago. Cuando el pago entra de verdad, reserva el stock, registra el cobro y envía la factura. Vos te enterás cuando la venta ya está hecha.',
             puntos: [
               'Pedido y link de pago en la misma conversación',
-              'Cobro registrado y factura enviada, solos',
+              'El pago lo confirma MercadoPago, no una captura de pantalla',
               'Recupera carritos y avisa cuándo toca reponer',
             ],
             pantalla: 'crmVenta',
@@ -700,7 +704,7 @@ export const capacidades: {
         titulo: 'Lo conectamos y lo entrenamos nosotros.',
         lista: [
           // Nombres cortos: en el teléfono cada uno tiene que entrar en un renglón del mazo.
-          { nombre: 'Tus canales', texto: 'Damos de alta WhatsApp por la conexión oficial, Instagram y Facebook. El trámite lo hacemos nosotros.' },
+          { nombre: 'Tus canales', texto: 'Conectamos WhatsApp por la vía oficial, Instagram, Facebook, Mercado Libre y tu MercadoPago. Los trámites los hacemos nosotros.' },
           { nombre: 'Tu negocio', texto: 'Le enseñamos tu catálogo, tus precios, tus preguntas frecuentes y la forma de hablar de tu marca.' },
           { nombre: 'Lo probás', texto: 'Le hacés las preguntas que te hacen tus clientes. No se enciende hasta que lo aprobás.' },
           { nombre: 'Se enciende', texto: 'Empieza a atender. Tu equipo recibe las conversaciones que necesitan una persona, con el resumen hecho.' },
@@ -711,7 +715,7 @@ export const capacidades: {
         {
           pregunta: '¿En qué se diferencia de un chatbot?',
           respuesta:
-            'Un chatbot responde preguntas frecuentes de una lista. Este agente ve tu stock y tus precios, arma el pedido, cobra y deja la venta registrada. Cuando dice "lo tengo", lo tiene.',
+            'Un chatbot responde preguntas frecuentes de una lista. Este agente ve tu stock y tus precios, arma el pedido, cobra con MercadoPago y deja la venta registrada. Cuando dice "lo tengo", lo tiene.',
         },
         {
           pregunta: '¿Reemplaza a mis vendedores?',
@@ -731,12 +735,22 @@ export const capacidades: {
         {
           pregunta: '¿Por qué canales atiende?',
           respuesta:
-            'WhatsApp, Instagram, Messenger y el chat de tu web, todos en la misma bandeja. WhatsApp se conecta por la vía oficial, no por código QR: tu número no corre riesgo de bloqueo.',
+            'WhatsApp, Instagram, Messenger, Mercado Libre y el chat de tu web, todos en la misma bandeja. WhatsApp se conecta por la vía oficial, no por código QR: tu número no corre riesgo de bloqueo.',
         },
         {
           pregunta: '¿Cuántos usuarios puedo tener?',
           respuesta:
-            'Los que necesites. No cobramos por usuario ni por contacto, y la inteligencia artificial está incluida en el abono.',
+            'Los que necesites. No cobramos por usuario: todo tu equipo entra sin pagar de más.',
+        },
+        {
+          pregunta: '¿Cómo se paga?',
+          respuesta:
+            'Un abono mensual en pesos, con factura. El plan se elige por la cantidad de conversaciones que atiende tu agente, no por la cantidad de usuarios. Si un mes necesitás más, sumás un paquete de conversaciones.',
+        },
+        {
+          pregunta: '¿Cómo sabe el agente que el cliente pagó?',
+          respuesta:
+            'Se conecta a tu MercadoPago y espera la confirmación del pago. No se guía por una captura de pantalla: recién cuando la plata entró reserva el stock, registra el cobro y manda la factura.',
         },
         {
           pregunta: '¿WhatsApp se paga aparte?',

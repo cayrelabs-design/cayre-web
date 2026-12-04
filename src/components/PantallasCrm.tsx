@@ -29,7 +29,8 @@ import {
  * corriente y su crédito es el de $ 3.000.000. Ningún dato es de un cliente.
  *
  * No se nombra a ninguna empresa que compita con un servicio nuestro. WhatsApp,
- * Instagram, Meta, Google y MercadoPago sí: son canales y medios de pago.
+ * Instagram, Mercado Libre, Meta, Google y MercadoPago sí: son canales y
+ * medios de pago.
  */
 
 /** Lo que escribe el cliente. */
@@ -72,6 +73,7 @@ export function CrmBandeja() {
     ['#c98a5b', 'CM', 'Carla M.', '¿Tienen el jean recto en 42?', 'mensaje', VERDE, 'Atiende la IA', '14:32'],
     [AZUL, 'CA', 'Casa Alba Deco', 'Mandame el pedido de siempre', 'mensaje', VERDE, 'Pedido armado', '14:28'],
     ['#8b5fbf', 'SD', '@sofi.deco', '¿Precio de la gorra blanca?', 'foto', '#e06fb0', 'Atiende la IA', '14:20'],
+    ['#b98a12', 'JP', 'JUANPEREZ88', '¿Hacen factura A?', 'ventas', AMBAR, 'Atiende la IA', '14:11'],
     ['#0b7a52', 'MG', 'Martín G.', 'Quiero hablar con alguien', 'mensaje', CELESTE, 'Pasó a Lucía', '14:05'],
   ];
   return (
@@ -82,7 +84,7 @@ export function CrmBandeja() {
           <Pastilla color={CELESTE}>48 hoy</Pastilla>
         </div>
         <div className="mt-2 flex gap-1 text-[8.5px] font-semibold">
-          {['Todas', 'WhatsApp', 'Instagram', 'Mías'].map((filtro, i) => (
+          {['Todas', 'WhatsApp', 'Instagram', 'Mercado Libre'].map((filtro, i) => (
             <span key={filtro} className={`rounded-full px-2 py-1 ${i === 0 ? 'bg-white/10 text-white' : 'text-white/50'}`}>
               {filtro}
             </span>
@@ -196,7 +198,7 @@ export function CrmVenta() {
             </p>
           </div>
           <p className="mt-2 flex items-center justify-center gap-1.5 bg-white/[0.06] py-1.5 text-[9px] font-semibold text-[#4fb4ee]">
-            Pagado con MercadoPago · 14:36
+            Pago confirmado por MercadoPago · 14:36
           </p>
         </Tarjeta>
         <ul className="mt-2.5 flex flex-col gap-1.5">
