@@ -24,10 +24,10 @@ export async function generateMetadata(props: PageProps<'/capacidades/[slug]'>):
   const c = capacidadPorSlug(slug);
   if (!c) return {};
   return {
-    title: c.nombre,
+    title: c.tituloSeo ?? c.nombre,
     description: c.resumen,
     alternates: { canonical: `/capacidades/${c.slug}` },
-    openGraph: { title: `${c.nombre} · Valtus`, description: c.resumen },
+    openGraph: { title: `${c.tituloSeo ?? c.nombre} · Valtus`, description: c.resumen },
   };
 }
 

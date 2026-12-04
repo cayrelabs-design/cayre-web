@@ -3,10 +3,15 @@
 import { createHash } from 'node:crypto';
 import { headers } from 'next/headers';
 import { type CampoConsulta, type EstadoConsulta, esquemaConsulta } from '@/lib/consulta';
+import { capacidades, plataformas } from '@/content/sitio';
 import { baseConfigurada, consultasRecientes, guardarConsulta } from '@/lib/consultas-db';
 
 const MAXIMO_POR_CONEXION = 3; // consultas cada 10 minutos desde una misma conexión
 const TIEMPO_MINIMO_MS = 3000; // una persona tarda más que esto en completar el formulario
+
+// De qué página o botón vino la consulta. Solo se aceptan los nombres de
+// nuestros servicios y plataformas: cualquier otra cosa se descarta.
+const ASUNTOS = new Set([...capacidades.lista.map((c) => c.nombre), ...plataformas.lista.map((p) => p.nombre)]);
 
 function texto(datos: FormData, campo: string) {
   const valor = datos.get(campo);
@@ -32,6 +37,7 @@ export async function enviarConsulta(
   const inicio = Number(texto(datos, 'inicio'));
   if (inicio > 0 && Date.now() - inicio < TIEMPO_MINIMO_MS) return { estado: 'ok' };
 
+  const asunto = texto(datos, 'asunto');
   const resultado = esquemaConsulta.safeParse(valores);
   if (!resultado.success) {
     const errores: Partial<Record<CampoConsulta, string>> = {};
@@ -56,7 +62,8 @@ export async function enviarConsulta(
     empresa: resultado.data.empresa || null,
     telefono: resultado.data.telefono || null,
     email: resultado.data.email || null,
-    mensaje: resultado.data.mensaje,
+    // El asunto va adelante del mensaje: así no hace falta tocar la base.
+    mensaje: (ASUNTOS.has(asunto) ? `[${asunto}] ${resultado.data.mensaje}` : resultado.data.mensaje).slice(0, 2000),
     ipHash,
   };
 

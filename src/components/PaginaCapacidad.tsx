@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BotonFijo } from '@/components/BotonFijo';
 import { Cierre } from '@/components/Cierre';
 import { Encabezado } from '@/components/Encabezado';
 import { Icono } from '@/components/Icono';
@@ -26,6 +27,7 @@ export function PaginaCapacidad({ c }: { c: Capacidad }) {
     .filter((slug) => slug !== c.slug)
     .map((slug) => capacidades.lista.find((x) => x.slug === slug))
     .filter((x) => x !== undefined);
+  const boton = c.boton ?? 'Hablemos de tu operación';
 
   return (
     <>
@@ -50,8 +52,8 @@ export function PaginaCapacidad({ c }: { c: Capacidad }) {
             <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
               <p className="max-w-[37.5rem] text-lectura leading-relaxed text-texto-2">{c.texto}</p>
               <div className="flex flex-col gap-3 sm:flex-row lg:justify-end lg:self-end">
-                <a href="#contacto" className="boton boton-primario">
-                  Hablemos de tu operación
+                <a href="#contacto" className="boton boton-primario" data-boton-principal>
+                  {boton}
                   <Icono nombre="flecha" className="size-4" />
                 </a>
               </div>
@@ -107,6 +109,53 @@ export function PaginaCapacidad({ c }: { c: Capacidad }) {
           </div>
         </section>
 
+        {/* ── Funcionando hoy: trabajos reales, con el enlace para abrirlos ── */}
+        {c.enProduccion && (
+          <section className="bg-fondo pt-20 lg:pt-28">
+            <div className="contenedor">
+              <div className="cabeza-seccion" data-revelar>
+                <p className="rotulo">Funcionando hoy</p>
+                <h2 className="titular-2 max-w-[18ch]">{c.enProduccion.titulo}</h2>
+              </div>
+              {c.enProduccion.lista.map((t) => (
+                <article key={t.url} className="trabajo-real mt-12 lg:mt-16" data-revelar>
+                  <a href={t.url} target="_blank" rel="noopener" className="trabajo-real-captura pantalla" aria-label={`Abrir la tienda de ${t.cliente}`}>
+                    <span className="pantalla-barra">
+                      <i />
+                      <i />
+                      <i />
+                      <span className="pantalla-url">{t.direccion}</span>
+                    </span>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- captura ya optimizada */}
+                    <img src={t.foto} alt={`La tienda online de ${t.cliente}`} width={1280} height={800} loading="lazy" decoding="async" />
+                  </a>
+                  <div>
+                    <p className="rotulo !text-texto-3">{t.rubro}</p>
+                    <h3 className="mt-3 font-display text-[2rem] leading-none font-medium tracking-[-0.04em] text-texto lg:text-[2.5rem]">
+                      {t.cliente}
+                    </h3>
+                    <ul className="mt-6 border-b border-texto/15">
+                      {t.rasgos.map((rasgo) => (
+                        <li key={rasgo} className="border-t border-texto/15 py-3.5 text-base leading-snug text-texto-2">
+                          {rasgo}
+                        </li>
+                      ))}
+                    </ul>
+                    <a
+                      href={t.url}
+                      target="_blank"
+                      rel="noopener"
+                      className="mt-7 inline-block border-b-[1.5px] border-texto pb-0.5 text-chico font-semibold text-texto transition-colors duration-300 hover:border-marca-2 hover:text-marca-2"
+                    >
+                      Abrir {t.direccion} ↗
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* ── Cómo trabajamos ── */}
         <section className="bg-fondo py-20 lg:py-28">
           <div className="contenedor">
@@ -150,8 +199,9 @@ export function PaginaCapacidad({ c }: { c: Capacidad }) {
           </div>
         </section>
 
-        <Cierre />
+        <Cierre asunto={c.nombre} />
       </main>
+      <BotonFijo texto={boton} />
       <Pie />
     </>
   );

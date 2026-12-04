@@ -66,6 +66,31 @@ export type Capacidad = {
   entregables: string[];
   /** La plataforma propia sobre la que se apoya, si la hay (slug de productos.ts). */
   plataforma?: 'valtus360' | 'crm' | 'pos';
+  /** El título para Google y para la pestaña: con las palabras que la gente busca. */
+  tituloSeo?: string;
+  /** El texto del botón de contacto de su página. */
+  boton?: string;
+  /** Trabajos nuestros que están funcionando y se pueden abrir. */
+  enProduccion?: { titulo: string; lista: TrabajoReal[] };
+};
+
+/**
+ * Un trabajo real, publicado y con el permiso del cliente.
+ *
+ * Regla: acá solo va lo que el visitante puede comprobar abriendo el enlace.
+ * `rasgos` describe lo que se ve en ese sitio, no lo que nos gustaría decir.
+ * Y solo entran tiendas PROPIAS hechas por nosotros: una tienda armada sobre
+ * una plataforma alquilada contradice lo que promete esta página.
+ */
+export type TrabajoReal = {
+  cliente: string;
+  rubro: string;
+  /** Como se lee en la barra del navegador. */
+  direccion: string;
+  url: string;
+  /** Captura real del sitio, en /public/casos. */
+  foto: string;
+  rasgos: string[];
 };
 
 export const capacidades: {
@@ -114,18 +139,38 @@ export const capacidades: {
       slug: 'e-commerce',
       nombre: 'E-commerce',
       resumen:
-        'Tu tienda online propia, hecha a medida: venta al público y mayorista en un solo sistema, con MercadoPago, MODO y factura automática. Primera versión en 7 días, sin comisión por venta.',
+        'Tienda online propia y a medida, con la primera versión en 7 días: venta al público y mayorista, MercadoPago, MODO, factura automática, estadísticas y SEO. Sin comisión por venta.',
+      tituloSeo: 'Tienda online a medida en 7 días',
+      boton: 'Quiero mi tienda',
       titular: 'Vendé online al público y a tus mayoristas, desde un solo sistema.',
       texto:
-        'Hacemos tu tienda propia, a medida de cómo vendés, y en 7 días de desarrollo te entregamos la primera versión. Tus clientes pagan con MercadoPago o MODO, la factura sale sola y cada pedido entra a tu gestión con el stock ya descontado. No cobramos comisión por venta: pagás el desarrollo y un mantenimiento mensual.',
+        'Hacemos tu tienda propia, a medida de cómo vendés, y en 7 días de desarrollo te entregamos la primera versión. Tus clientes pagan con MercadoPago o MODO, la factura sale sola y cada pedido entra a tu gestión con el stock ya descontado. Incluye las estadísticas de visitas y el trabajo de posicionamiento en Google. No cobramos comisión por venta: pagás el desarrollo y un mantenimiento mensual.',
       entregables: [
         'Tienda propia a medida, con la primera versión en 7 días',
         'Portal mayorista con cuenta corriente y seguimiento del pedido',
         'Cobro con MercadoPago y MODO, y factura automática por ARCA',
         'Sin comisión por venta: pagás el desarrollo y un mantenimiento mensual',
+        'Estadísticas de visitas y tráfico, y posicionamiento en Google (SEO)',
         'Stock y precios conectados a tu sistema de gestión',
       ],
       plataforma: 'valtus360',
+      enProduccion: {
+        titulo: 'Una tienda nuestra, vendiendo hoy.',
+        lista: [
+          {
+            cliente: 'Porcenot',
+            rubro: 'Revestimientos y pisos',
+            direccion: 'porcenot.com.ar',
+            url: 'https://www.porcenot.com.ar',
+            foto: '/casos/porcenot-tienda.webp',
+            rasgos: [
+              'Calculadora: el cliente pone las medidas de su pared y sabe cuántas placas necesita y cuánto sale',
+              'Venta al público y acceso para mayoristas en la misma tienda',
+              'Asistente de compra: con cuatro o cinco preguntas muestra qué sirve para cada ambiente',
+            ],
+          },
+        ],
+      },
     },
     {
       slug: 'crm-ia',

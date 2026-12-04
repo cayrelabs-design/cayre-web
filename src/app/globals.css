@@ -1166,6 +1166,69 @@
     background: #f1f3f7;
     border-color: transparent;
   }
+  /* ── Un trabajo real: la captura del sitio y, al lado, qué tiene ──────
+     La captura va en el mismo marco de ventana que las pantallas de muestra,
+     pero es una foto del sitio de verdad y se puede abrir. */
+  .trabajo-real {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  .trabajo-real-captura {
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .trabajo-real-captura img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (min-width: 64rem) {
+    .trabajo-real {
+      grid-template-columns: 1.45fr 1fr;
+      gap: 4rem;
+    }
+    .trabajo-real-captura:hover {
+      transform: translateY(-0.375rem);
+    }
+  }
+
+  /* ── El botón que acompaña en el teléfono ─────────────────────────────
+     Fijo abajo en las páginas de servicio. Azul de marca: se tiene que ver
+     igual sobre las secciones oscuras y sobre las claras. */
+  .boton-fijo {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    padding: 0.75rem clamp(1.375rem, 4.4vw, 4rem) calc(0.75rem + env(safe-area-inset-bottom));
+    pointer-events: none;
+    transform: translateY(120%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .boton-fijo-visible {
+    transform: none;
+  }
+  .boton-fijo a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    border-radius: 2px;
+    background: var(--color-marca);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    box-shadow: 0 14px 34px -10px rgba(2, 14, 34, 0.75);
+    pointer-events: auto;
+  }
+  @media (min-width: 64rem) {
+    .boton-fijo {
+      display: none;
+    }
+  }
+
   /* La barra de la ventana: tres puntos y la dirección o el nombre. */
   .pantalla-barra {
     display: flex;

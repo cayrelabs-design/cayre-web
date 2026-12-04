@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useActionState, useEffect, useRef } from 'react';
+import { useActionState, useEffect, useRef, useState } from 'react';
 import { enviarConsulta } from '@/app/acciones';
 import { contacto } from '@/content/landing';
 import { type CampoConsulta, estadoInicial } from '@/lib/consulta';
@@ -10,9 +10,22 @@ import { Icono } from './Icono';
 // Los campos son una línea, no una caja (clase campo-linea, en globals.css).
 const estiloCampo = 'campo-linea';
 
-export function FormularioConsulta() {
+export function FormularioConsulta({ asunto: asuntoDeLaPagina = '' }: { asunto?: string }) {
   const [estado, accion, enviando] = useActionState(enviarConsulta, estadoInicial);
   const inicio = useRef<HTMLInputElement>(null);
+  // Por qué servicio escriben. En una página de servicio ya se sabe; en la
+  // portada lo dice el botón que tocaron ("Quiero esto" lleva data-asunto).
+  const [asunto, setAsunto] = useState(asuntoDeLaPagina);
+
+  useEffect(() => {
+    const alTocar = (e: MouseEvent) => {
+      const boton = (e.target as Element | null)?.closest?.('[data-asunto]');
+      const elegido = boton?.getAttribute('data-asunto');
+      if (elegido) setAsunto(elegido);
+    };
+    document.addEventListener('click', alTocar);
+    return () => document.removeEventListener('click', alTocar);
+  }, []);
 
   // Marca cuándo se abrió el formulario: un envío instantáneo es de un robot.
   useEffect(() => {
@@ -115,6 +128,7 @@ export function FormularioConsulta() {
         </label>
       </div>
       <input ref={inicio} type="hidden" name="inicio" defaultValue="" />
+      <input type="hidden" name="asunto" value={asunto} readOnly />
 
       {estado.estado === 'error' && estado.mensaje && (
         <p role="alert" className="border border-error/50 px-4 py-3 text-chico font-semibold text-error">

@@ -85,7 +85,7 @@ export function Capacidades() {
                   ))}
                 </ul>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Link href="/#contacto" className="boton boton-primario">
+                  <Link href="/#contacto" className="boton boton-primario" data-asunto={c.nombre}>
                     Quiero esto
                     <Icono nombre="flecha" className="size-4" />
                   </Link>

@@ -7,8 +7,11 @@ import { FormularioConsulta } from './FormularioConsulta';
  *
  * Lo usan la portada y las páginas de cada servicio y cada sistema. Lleva el
  * ancla #contacto, que es a donde apuntan todos los botones del sitio.
+ *
+ * `asunto` es el servicio o la plataforma de la página donde está: viaja con
+ * la consulta para que quien responde sepa por qué escribieron.
  */
-export function Cierre() {
+export function Cierre({ asunto }: { asunto?: string }) {
   return (
     <section id="contacto" className="bg-fondo py-8 lg:py-12">
       <div className="contenedor">
@@ -58,7 +61,7 @@ export function Cierre() {
             </div>
           </div>
           <div data-revelar>
-            <FormularioConsulta />
+            <FormularioConsulta asunto={asunto} />
           </div>
         </div>
       </div>

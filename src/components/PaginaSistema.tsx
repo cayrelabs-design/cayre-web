@@ -168,7 +168,7 @@ export function PaginaSistema({ p }: { p: Producto }) {
           </div>
         </section>
 
-        <Cierre />
+        <Cierre asunto={p.nombre} />
       </main>
       <Pie />
     </>
