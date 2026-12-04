@@ -80,6 +80,12 @@ export type Capacidad = {
   pasos?: { titulo: string; lista: { nombre: string; texto: string }[] };
   /** Lo que se pregunta antes de contratar, con la respuesta que cierra la duda. */
   preguntas?: { pregunta: string; respuesta: string }[];
+  /**
+   * La invitación a probar el servicio hablando con nuestro agente. Va primera
+   * entre las preguntas y SOLO si el chat está encendido (src/lib/agente/activo.ts):
+   * la página no invita a usar algo que no está.
+   */
+  prueba?: { pregunta: string; respuesta: string };
   /** La oferta en frases cortas: pasan en la cinta, debajo de la presentación. */
   cinta?: string[];
   /** Los tres números de la oferta, en grande. Son condiciones, no resultados. */
@@ -576,6 +582,13 @@ export const capacidades: {
       tituloSeo: 'CRM con inteligencia artificial para WhatsApp e Instagram',
       boton: 'Quiero mi agente',
       whatsapp: 'Hola Valtus, quiero un agente de inteligencia artificial para atender y vender.',
+      // La prueba del servicio es hablar con nuestro propio agente (decisión de
+      // Leo, 4/12/2026), no una prueba gratis.
+      prueba: {
+        pregunta: '¿Puedo probarlo antes de contratar?',
+        respuesta:
+          'Sí, ahora mismo. El chat de esta web lo atiende nuestro propio agente de inteligencia artificial: tocá «Probá nuestro agente», preguntale lo que quieras y mirá cómo responde. El tuyo va a saber de tu negocio lo que este sabe del nuestro.',
+      },
       cinta: [
         'WhatsApp oficial',
         'Instagram',

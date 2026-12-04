@@ -1340,6 +1340,11 @@
     transform: translateY(-0.1875rem);
     background: #1fbe5a;
   }
+  /* Con el chat del agente abierto, el botón de WhatsApp se guarda: la
+     ventana ya trae su propio "Seguir por WhatsApp". */
+  .flotantes:has([role='dialog']) .flotante-whatsapp {
+    visibility: hidden;
+  }
   @media (max-width: 63.99rem) {
     body:has(.boton-fijo-visible) .flotantes {
       bottom: calc(5rem + env(safe-area-inset-bottom));

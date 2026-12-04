@@ -27,6 +27,7 @@ habitual. Leer la guía que corresponda en `node_modules/next/dist/docs/`.
 | Pruebas de acceso | `supabase/tests/` |
 | Logos de otras empresas | originales en `originales/logos/`, se procesan con `scripts/preparar-logos.mjs` |
 | Cómo publicar | `docs/PUESTA-EN-MARCHA.md` |
+| El chat con nuestro agente de IA (cómo se enciende, qué lo protege) | `docs/AGENTE.md` |
 
 ## Reglas de la web pública
 

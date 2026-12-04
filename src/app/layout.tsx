@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Archivo, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import { Flotantes } from '@/components/Flotantes';
+import { agenteActivo } from '@/lib/agente/activo';
 
 // next/font descarga y aloja las tipografías en nuestro propio dominio: no hay
 // pedido a Google en la visita y no hay salto de maquetado mientras carga.
@@ -80,7 +81,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           Saltar al contenido
         </a>
         {children}
-        <Flotantes />
+        {/* El chat con el agente solo aparece si su clave está cargada. */}
+        <Flotantes chat={agenteActivo()} />
       </body>
     </html>
   );

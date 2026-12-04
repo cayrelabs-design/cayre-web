@@ -1,34 +1,41 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import { ChatDelAgente } from '@/components/ChatDelAgente';
 import { contacto } from '@/content/landing';
 
 /**
  * Los botones que flotan abajo a la derecha, en todo el sitio.
  *
- * Hoy es uno: WhatsApp. El lugar del segundo ("Probá nuestro CRM", el chat
- * con el agente de IA) queda reservado arriba de este.
+ * Son dos: WhatsApp y, arriba, "Probá nuestro agente" (el chat con nuestro
+ * propio agente de IA). El segundo solo aparece si el chat está encendido:
+ * lo decide el servidor (`agenteActivo`, en src/lib/agente/activo.ts) y llega
+ * acá por la propiedad `chat`.
  *
  * No aparecen en el back office (/interno) ni en las tres páginas legales:
  * esas tienen que quedar tal cual las revisan las plataformas de terceros.
  */
 const SIN_FLOTANTES = ['/interno', '/privacidad', '/terminos', '/eliminacion-de-datos'];
 
-export function Flotantes() {
+export function Flotantes({ chat = false }: { chat?: boolean }) {
   const ruta = usePathname();
-  if (!contacto.whatsappLink || SIN_FLOTANTES.some((r) => ruta.startsWith(r))) return null;
+  if (SIN_FLOTANTES.some((r) => ruta.startsWith(r))) return null;
+  if (!contacto.whatsappLink && !chat) return null;
 
   return (
     <div className="flotantes">
-      <a
-        href={contacto.whatsappLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flotante-whatsapp"
-        aria-label="Escribinos por WhatsApp"
-      >
-        <LogoWhatsApp className="size-7" />
-      </a>
+      {chat && <ChatDelAgente whatsapp={contacto.whatsappLink} />}
+      {contacto.whatsappLink && (
+        <a
+          href={contacto.whatsappLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flotante-whatsapp"
+          aria-label="Escribinos por WhatsApp"
+        >
+          <LogoWhatsApp className="size-7" />
+        </a>
+      )}
     </div>
   );
 }

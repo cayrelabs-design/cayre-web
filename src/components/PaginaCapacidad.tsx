@@ -11,6 +11,7 @@ import { Revelador } from '@/components/Revelador';
 import { VitrinaAncha, VITRINA_DE_SERVICIO } from '@/components/Vitrina';
 import { contacto, whatsappCon } from '@/content/landing';
 import { capacidades, metodo, plataformas, servicios, type Capacidad } from '@/content/sitio';
+import { agenteActivo } from '@/lib/agente/activo';
 
 /**
  * La página de una capacidad (E-commerce, CRM + IA, Marketing digital…).
@@ -44,11 +45,14 @@ export function PaginaCapacidad({ c }: { c: Capacidad }) {
   const boton = c.boton ?? 'Hablemos de tu operación';
   const whatsapp = c.whatsapp ? whatsappCon(c.whatsapp) : contacto.whatsappLink;
   const pasos = c.pasos ?? { titulo: metodo.titulo, lista: metodo.pasos };
+  // La invitación a probar el agente va primera, y solo si el chat está encendido.
+  const preguntas = c.prueba && agenteActivo() ? [c.prueba, ...(c.preguntas ?? [])] : c.preguntas;
+
   // Las preguntas, también en el formato que Google lee para mostrarlas en el buscador.
-  const preguntasParaGoogle = c.preguntas && {
+  const preguntasParaGoogle = preguntas && {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: c.preguntas.map((p) => ({
+    mainEntity: preguntas.map((p) => ({
       '@type': 'Question',
       name: p.pregunta,
       acceptedAnswer: { '@type': 'Answer', text: p.respuesta },
@@ -304,7 +308,7 @@ export function PaginaCapacidad({ c }: { c: Capacidad }) {
         </section>
 
         {/* ── Preguntas frecuentes ── */}
-        {c.preguntas && (
+        {preguntas && (
           <section className="clara pt-20 lg:pt-28">
             <div className="contenedor">
               <div className="cabeza-seccion" data-revelar>
@@ -312,7 +316,7 @@ export function PaginaCapacidad({ c }: { c: Capacidad }) {
                 <h2 className="titular-2 desliza max-w-[18ch]">Lo que nos preguntan antes de empezar.</h2>
               </div>
               <div className="mt-12 border-b border-texto/15 lg:mt-16 lg:ml-[20.75rem]" data-revelar>
-                {c.preguntas.map((p) => (
+                {preguntas.map((p) => (
                   <details key={p.pregunta} className="pregunta">
                     <summary>
                       <span>{p.pregunta}</span>
