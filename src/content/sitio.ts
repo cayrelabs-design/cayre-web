@@ -17,6 +17,8 @@
 //  · E-commerce, CRM + IA y marketing digital van con nombre propio: son tres
 //    de las seis capacidades y tienen que leerse de un vistazo.
 
+import type { ClaveDePantalla } from '@/components/MuroDeSoluciones';
+
 export const portada = {
   etiqueta: 'Consultoría · Software · E-commerce · Marketing',
   // Tres renglones: cada uno entra por separado. El último va en color.
@@ -78,6 +80,15 @@ export type Capacidad = {
   pasos?: { titulo: string; lista: { nombre: string; texto: string }[] };
   /** Lo que se pregunta antes de contratar, con la respuesta que cierra la duda. */
   preguntas?: { pregunta: string; respuesta: string }[];
+  /** La oferta en frases cortas: pasan en la cinta, debajo de la presentación. */
+  cinta?: string[];
+  /** Los tres números de la oferta, en grande. Son condiciones, no resultados. */
+  cifras?: { numero: string; unidad: string; rotulo: string }[];
+  /** Lo que incluye, de a una cosa por vez: cada tramo muestra su pantalla. */
+  recorrido?: {
+    titulo: string;
+    lista: { nombre: string; texto: string; puntos: string[]; pantalla: ClaveDePantalla }[];
+  };
 };
 
 /**
@@ -96,6 +107,8 @@ export type TrabajoReal = {
   url: string;
   /** Captura real del sitio, en /public/casos. */
   foto: string;
+  /** La página entera (1200 × 3000): se recorre sola adentro de la ventana. */
+  fotoLarga?: string;
   rasgos: string[];
 };
 
@@ -166,14 +179,89 @@ export const capacidades: {
         'Alojamiento y soporte incluidos en el mantenimiento mensual',
       ],
       whatsapp: 'Hola Valtus, quiero mi tienda online.',
+      cinta: [
+        'Tu tienda en 7 días',
+        'Sin comisión por venta',
+        'Stock incluido',
+        'Factura por ARCA',
+        'MercadoPago y MODO',
+        'Portal mayorista',
+        'Cuotas y promociones',
+        'Envíos a todo el país',
+        'Posicionamiento en Google',
+      ],
+      cifras: [
+        { numero: '7', unidad: 'días', rotulo: 'Desde que nos pasás tus productos hasta que tu tienda funciona.' },
+        { numero: '0', unidad: '%', rotulo: 'De comisión por venta. Lo que vendés es tuyo.' },
+        { numero: '1', unidad: 'sistema', rotulo: 'Tienda, stock y facturación por ARCA. No contratás nada aparte.' },
+      ],
+      recorrido: {
+        titulo: 'Todo lo que trae. Sin contratar nada aparte.',
+        lista: [
+          {
+            nombre: 'Tu tienda, en 7 días',
+            texto:
+              'Hecha a medida de cómo vendés, no sobre una plantilla. Nos pasás el listado y las fotos de tus productos, y en una semana está lista para navegar, comprar y cobrar.',
+            puntos: [
+              'Diseño a medida de tu marca',
+              'Mudanza desde tu tienda actual, sin dejar de vender',
+              'Alojamiento y soporte incluidos',
+            ],
+            pantalla: 'tienda',
+          },
+          {
+            nombre: 'Stock y factura, adentro',
+            texto:
+              'Lo que en otras tiendas se contrata aparte, acá viene incluido. Cada venta descuenta el stock y emite la factura por ARCA, sola.',
+            puntos: ['Stock al día en cada venta', 'Factura electrónica por ARCA', 'Un solo sistema: no pagás otro'],
+            pantalla: 'automatizacion',
+          },
+          {
+            nombre: 'Público y mayoristas',
+            texto:
+              'Una sola tienda para tus dos negocios. El público compra como en cualquier tienda. Tus mayoristas entran con su cuenta, ven sus precios y compran contra su cuenta corriente.',
+            puntos: [
+              'Una lista de precios para cada cliente',
+              'Cuenta corriente y seguimiento del pedido',
+              'El mismo catálogo y el mismo stock',
+            ],
+            pantalla: 'mayoristaDeLaTienda',
+          },
+          {
+            nombre: 'Cobrás y enviás sin vueltas',
+            texto:
+              'Tu cliente paga como quiere y recibe donde quiere. Vos seguís cada pedido, de la compra a la entrega.',
+            puntos: ['MercadoPago y MODO', 'Cuotas y promociones bancarias', 'Correo Argentino, EnvíoPack, Jipink y otros'],
+            pantalla: 'seguimiento',
+          },
+          {
+            nombre: 'Herramientas para vender más',
+            texto: 'Tu tienda no se queda esperando a que el cliente vuelva: lo va a buscar.',
+            puntos: ['Cupones de descuento', 'Recuperación de carritos abandonados', 'Newsletter y email marketing'],
+            pantalla: 'promociones',
+          },
+          {
+            nombre: 'Te encuentran en Google',
+            texto:
+              'Una tienda que nadie encuentra no vende. Todos los meses trabajamos tu posición en Google, y en tu panel ves cuánta gente entra y de dónde llega.',
+            puntos: [
+              'Posicionamiento trabajado todos los meses',
+              'Panel propio con tus visitas',
+              'De dónde llega cada cliente',
+            ],
+            pantalla: 'visitas',
+          },
+        ],
+      },
       pasos: {
         titulo: 'Nos pasás tus productos. En 7 días, tu tienda funciona.',
         lista: [
-          { nombre: 'Nos pasás el material', texto: 'El listado de tus productos y sus fotos. Con eso alcanza: ahí empiezan a correr los 7 días.' },
+          // Nombres cortos: en el teléfono cada uno tiene que entrar en un renglón del mazo.
+          { nombre: 'Tus productos', texto: 'Nos pasás el listado y las fotos. Con eso alcanza: ahí empiezan a correr los 7 días.' },
           { nombre: 'La construimos', texto: 'A medida de cómo vendés: catálogo, medios de pago, envíos y tu portal mayorista.' },
           { nombre: 'Día 7: funciona', texto: 'Recibís tu tienda lista para navegar, comprar y cobrar.' },
-          { nombre: 'La ajustamos con vos', texto: 'La revisás y hacemos los cambios que quieras.' },
-          { nombre: 'Sale a vender y crece', texto: 'Queda publicada, con alojamiento y soporte. Y todos los meses trabajamos tu posición en Google.' },
+          { nombre: 'La ajustamos', texto: 'La revisás con nosotros y hacemos los cambios que quieras.' },
+          { nombre: 'Sale a vender', texto: 'Queda publicada, con alojamiento y soporte. Y todos los meses trabajamos tu posición en Google.' },
         ],
       },
       preguntas: [
@@ -237,6 +325,7 @@ export const capacidades: {
             direccion: 'porcenot.com.ar',
             url: 'https://www.porcenot.com.ar',
             foto: '/casos/porcenot-tienda.webp',
+            fotoLarga: '/casos/porcenot-tienda-larga.webp',
             rasgos: [
               'Calculadora: el cliente pone las medidas de su pared y sabe cuántas placas necesita y cuánto sale',
               'Venta al público y acceso para mayoristas en la misma tienda',
@@ -250,6 +339,7 @@ export const capacidades: {
             direccion: 'distribuidoraiberico.com.ar',
             url: 'https://www.distribuidoraiberico.com.ar',
             foto: '/casos/iberico-tienda.webp',
+            fotoLarga: '/casos/iberico-tienda-larga.webp',
             rasgos: [
               'Tienda solo para mayoristas: los precios se ven al ingresar con la cuenta',
               'Cuenta corriente, y pago en efectivo, transferencia o cheque',

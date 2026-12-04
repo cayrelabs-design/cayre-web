@@ -414,6 +414,116 @@ function Automatizacion() {
   );
 }
 
+/** Lo que la tienda hace para vender más: el carrito que volvió y las herramientas prendidas. */
+function Promociones() {
+  const herramientas: [string, string, string, string][] = [
+    ['#1089c6', '%', 'Cupón BIENVENIDA10', '10 % en la primera compra · 38 usos'],
+    ['#7c3aed', '6', 'Cuotas sin interés', 'Promoción bancaria · hasta el domingo'],
+    ['#0b7a52', '@', 'Novedades de invierno', 'Enviado a 2.140 contactos'],
+  ];
+  return (
+    <Ventana titulo="Tienda · Vender más" clara>
+      <div className="px-3.5 pt-3 pb-3.5">
+        <div className="rounded-xl bg-[#0b1020] p-3 text-white">
+          <p className="flex items-center justify-between text-[9.5px] text-white/60">
+            Carrito abandonado
+            <span className="rounded-full bg-[#3dd68c]/15 px-1.5 py-0.5 font-semibold text-[#3dd68c]">Recuperado</span>
+          </p>
+          <div className="mt-2 flex items-center gap-2.5">
+            <Foto archivo="sofa" lado={64} className="size-9 flex-none rounded-md" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-[11.5px] leading-tight font-semibold">Sofá Oslo 3 cuerpos</span>
+              <span className="block text-[9.5px] text-white/55">Le llegó el recordatorio y volvió</span>
+            </span>
+            <b className="text-[12px] whitespace-nowrap">$ 489.900</b>
+          </div>
+        </div>
+        <ul className="mt-2 flex flex-col gap-1.5">
+          {herramientas.map(([color, signo, titulo, detalle]) => (
+            <li
+              key={titulo}
+              className="flex items-center gap-2.5 rounded-lg bg-white px-2 py-1.5 shadow-[0_1px_0_rgba(11,16,32,0.08)]"
+            >
+              <span className="grid size-[1.375rem] flex-none place-items-center rounded-md text-[10px] font-bold text-white" style={{ background: color }}>
+                {signo}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[11.5px] leading-tight font-semibold text-[#0b1020]">{titulo}</span>
+                <span className="block text-[9.5px] text-[#5b6478]">{detalle}</span>
+              </span>
+              <span className="flex h-3.5 w-6 flex-none items-center justify-end rounded-full bg-[#0b7a52] px-0.5">
+                <span className="size-2.5 rounded-full bg-white" />
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2.5 flex items-center gap-1.5 text-[10px] text-[#5b6478]">
+          <span className="size-1.5 rounded-full bg-[#0b7a52]" />
+          14 carritos recuperados este mes
+        </p>
+      </div>
+    </Ventana>
+  );
+}
+
+/** El panel de visitas de la tienda: cuánta gente entra, de dónde llega y cómo sale en Google. */
+function Visitas() {
+  const origenes: [string, string, string, number][] = [
+    ['#4285f4', 'Google', '3.873', 100],
+    ['#e1306c', 'Instagram', '2.358', 61],
+    ['#4fb4ee', 'Directo', '1.431', 37],
+    ['#25d366', 'WhatsApp', '758', 20],
+  ];
+  return (
+    <Ventana titulo="Panel · Visitas del mes">
+      <div className="px-3.5 pt-3 pb-3.5">
+        <div className="grid grid-cols-[1fr_1.2fr_0.72fr] gap-1.5">
+          {[
+            ['Visitas', '8.420'],
+            ['Desde Google', '3.873'],
+            ['Pedidos', '118'],
+          ].map(([rotulo, valor], i) => (
+            <span key={rotulo} className="rounded-lg bg-white/[0.06] px-2 py-1.5">
+              <span className="block text-[9px] text-white/50">{rotulo}</span>
+              <b className={`block text-[11px] whitespace-nowrap ${i === 1 ? 'text-[#3dd68c]' : 'text-white'}`}>{valor}</b>
+            </span>
+          ))}
+        </div>
+        <svg viewBox="0 0 260 72" className="mt-3 w-full" fill="none">
+          <path d="M0 12 H260 M0 36 H260 M0 60 H260" stroke="rgba(255,255,255,0.08)" strokeDasharray="3 4" />
+          <path d="M0 56 C30 54 46 46 72 44 S116 30 144 32 S196 14 260 8 V66 H0Z" fill="url(#relleno-visitas)" />
+          <path d="M0 56 C30 54 46 46 72 44 S116 30 144 32 S196 14 260 8" stroke="#4fb4ee" strokeWidth="2.25" strokeLinecap="round" />
+          <defs>
+            <linearGradient id="relleno-visitas" x1="0" y1="0" x2="0" y2="1">
+              <stop stopColor="#4fb4ee" stopOpacity="0.3" />
+              <stop offset="1" stopColor="#4fb4ee" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <p className="mt-2.5 text-[9px] font-semibold tracking-[0.08em] text-white/45 uppercase">De dónde llegan</p>
+        <ul className="mt-1.5 flex flex-col gap-1.5 text-[10.5px] text-white/75">
+          {origenes.map(([color, nombre, visitas, ancho]) => (
+            <li key={nombre} className="grid grid-cols-[4.25rem_1fr_2.25rem] items-center gap-2">
+              <span className="flex items-center gap-1.5">
+                <span className="size-2 rounded-full" style={{ background: color }} />
+                {nombre}
+              </span>
+              <span className="block h-1 overflow-hidden rounded-full bg-white/10">
+                <span className="block h-full rounded-full" style={{ width: `${ancho}%`, background: color }} />
+              </span>
+              <b className="text-right text-white">{visitas}</b>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 flex items-center justify-between rounded-lg bg-white/[0.06] px-2 py-1.5 text-[10px] text-white/70">
+          <span>“sofá 3 cuerpos” en Google</span>
+          <b className="text-[#3dd68c]">Puesto 3 ↑ 2</b>
+        </p>
+      </div>
+    </Ventana>
+  );
+}
+
 /** El seguimiento: el mapa con el reparto en camino y el dato que ve el cliente. */
 function Seguimiento() {
   return (
@@ -646,6 +756,8 @@ export const PANTALLAS = {
   caja: Caja,
   mayorista: Mayorista,
   mayoristaDeLaTienda: MayoristaDeLaTienda,
+  promociones: Promociones,
+  visitas: Visitas,
 };
 
 export type ClaveDePantalla = keyof typeof PANTALLAS;
