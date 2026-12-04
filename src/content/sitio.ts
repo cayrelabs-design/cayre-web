@@ -157,6 +157,7 @@ export const capacidades: {
         'Venta al público y portal mayorista con cuenta corriente',
         'MercadoPago, MODO, cuotas y promociones bancarias, con factura automática por ARCA',
         'Sin comisión por venta: lo que vendés es tuyo',
+        'Mudanza desde tu tienda actual, sin dejar de vender',
         'Envíos con Correo Argentino, EnvíoPack, Jipink y otros',
         'Cupones, carritos abandonados, newsletter y email marketing',
         'Posicionamiento en Google trabajado todos los meses',
@@ -184,6 +185,11 @@ export const capacidades: {
         {
           pregunta: '¿Qué necesito para empezar?',
           respuesta: 'El listado de tus productos y sus fotos. Nada más. Del resto nos ocupamos nosotros.',
+        },
+        {
+          pregunta: 'Ya tengo una tienda en otra plataforma. ¿Puedo pasarme?',
+          respuesta:
+            'Sí, y es todavía más fácil: partimos de tu tienda actual, con tus productos y tus fotos, así que no tenés que armar nada. Mientras construimos la nueva, la que tenés sigue vendiendo.',
         },
         {
           pregunta: '¿Me cobran comisión por cada venta?',
