@@ -576,7 +576,7 @@ export const capacidades: {
         'Embudo comercial con dueño, fecha y próximo paso',
         'Campañas y plantillas, con el costo de Meta a la vista',
         'Cada venta vuelve a Meta y a Google, para afinar la publicidad',
-        'Usuarios sin límite: el plan va por conversaciones, no por usuario',
+        'Usuarios sin límite: todo tu equipo adentro',
       ],
       plataforma: 'crm',
       tituloSeo: 'CRM con inteligencia artificial para WhatsApp e Instagram',
@@ -609,13 +609,13 @@ export const capacidades: {
       ],
       // Condiciones de la oferta, no resultados. Aprobadas por Leo el 4/12/2026
       // (ValtusERP/reports/ValtusCRM_producto_2026-12.md, sección 10).
-      // Cómo se cobra: abono de plataforma en pesos, con planes por cantidad de
-      // conversaciones, y paquetes de conversaciones aparte. No se cobra por
-      // usuario. El precio no se publica.
+      // Cómo se cobra NO se publica (Leo, 4/12/2026): ni el precio ni el esquema
+      // de planes y paquetes de conversaciones. Sí se puede decir que es en
+      // pesos y que no se cobra por usuario.
       cifras: [
         { numero: '24', unidad: 'horas', rotulo: 'Tu agente atiende, cotiza y vende todos los días, también con el local cerrado.' },
         { numero: '1', unidad: 'bandeja', rotulo: 'WhatsApp, Instagram, Messenger, Mercado Libre y el chat de tu web, con todo tu equipo adentro.' },
-        { numero: '0', unidad: 'sorpresas', rotulo: 'Plan en pesos según tus conversaciones, con usuarios sin límite. Tu consumo y lo que cobra Meta, siempre a la vista.' },
+        { numero: '0', unidad: 'sorpresas', rotulo: 'En pesos y con usuarios sin límite. Tu consumo y lo que cobra Meta, siempre a la vista.' },
       ],
       // El producto completo. Qué tiene la pantalla hecha y qué falta construir
       // está en el informe. No se nombra a ningún competidor. Mercado Libre y
@@ -754,11 +754,6 @@ export const capacidades: {
           pregunta: '¿Cuántos usuarios puedo tener?',
           respuesta:
             'Los que necesites. No cobramos por usuario: todo tu equipo entra sin pagar de más.',
-        },
-        {
-          pregunta: '¿Cómo se paga?',
-          respuesta:
-            'Un abono mensual en pesos, con factura. El plan se elige por la cantidad de conversaciones que atiende tu agente, no por la cantidad de usuarios. Si un mes necesitás más, sumás un paquete de conversaciones.',
         },
         {
           pregunta: '¿Cómo sabe el agente que el cliente pagó?',
