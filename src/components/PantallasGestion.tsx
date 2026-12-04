@@ -21,13 +21,13 @@ import type { ReactNode } from 'react';
  * de un cliente.
  */
 
-const AZUL = '#1089c6';
-const CELESTE = '#4fb4ee';
-const HIELO = '#a9defa';
-const VERDE = '#3dd68c';
-const AMBAR = '#f5a524';
-const CORAL = '#ff8a70';
-const DEGRADADO = `linear-gradient(90deg, ${AZUL}, ${CELESTE})`;
+export const AZUL = '#1089c6';
+export const CELESTE = '#4fb4ee';
+export const HIELO = '#a9defa';
+export const VERDE = '#3dd68c';
+export const AMBAR = '#f5a524';
+export const CORAL = '#ff8a70';
+export const DEGRADADO = `linear-gradient(90deg, ${AZUL}, ${CELESTE})`;
 // El fondo de toda pantalla: azul noche con un resplandor arriba a la derecha.
 const FONDO = `radial-gradient(120% 70% at 85% -10%, rgba(16,137,198,0.34), transparent 62%), radial-gradient(90% 60% at 0% 110%, rgba(79,180,238,0.12), transparent 60%), #060c18`;
 
@@ -52,11 +52,16 @@ const TRAZOS = {
   chispa: 'M7 2.5 8.3 6.2 12 7.5 8.3 8.8 7 12.5 5.7 8.8 2 7.5 5.7 6.2zM12.5 10.5v3M11 12h3',
   tilde: 'M3.5 8.5 6.5 11.5 12.5 4.5',
   enviar: 'M8 13V3.5M4 7.5l4-4 4 4',
+  mensaje: 'M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z',
+  foto: 'M3 4.5h10v8H3zM5.5 4.5 6.5 3h3l1 1.5M8 10.3a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6z',
+  megafono: 'M2.5 6.5v3h2l5 3v-9l-5 3zM11.8 6.3a2.4 2.4 0 0 1 0 3.4',
+  llama: 'M8 14c2.5 0 4-1.7 4-4 0-2-1.2-3-2-4.5-.3 1-1 1.6-1.6 1.8C8.6 5.5 8 3.5 6.5 2.5 6.6 4.5 4 6.5 4 10c0 2.3 1.5 4 4 4z',
+  onda: 'M2.5 8v0M4.5 6v4M6.5 4v8M8.5 6.5v3M10.5 5v6M12.5 7v2',
 } as const;
 
-type ClaveDeTrazo = keyof typeof TRAZOS;
+export type ClaveDeTrazo = keyof typeof TRAZOS;
 
-function Trazo({ icono, className = 'size-3.5' }: { icono: ClaveDeTrazo; className?: string }) {
+export function Trazo({ icono, className = 'size-3.5' }: { icono: ClaveDeTrazo; className?: string }) {
   return (
     <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round">
       <path d={TRAZOS[icono]} />
@@ -65,7 +70,7 @@ function Trazo({ icono, className = 'size-3.5' }: { icono: ClaveDeTrazo; classNa
 }
 
 /** El marco de la ventana: la barra de arriba y el fondo azul noche. */
-function Marco({ titulo, grande, children }: { titulo: string; grande?: boolean; children: ReactNode }) {
+export function Marco({ titulo, grande, children }: { titulo: string; grande?: boolean; children: ReactNode }) {
   return (
     <div className={grande ? 'pantalla pantalla-grande' : 'pantalla'} style={{ background: FONDO }}>
       <div className="pantalla-barra">
@@ -80,12 +85,12 @@ function Marco({ titulo, grande, children }: { titulo: string; grande?: boolean;
 }
 
 /** Una tarjeta: el bloque redondeado sobre el que va todo. */
-function Tarjeta({ className = '', children }: { className?: string; children: ReactNode }) {
+export function Tarjeta({ className = '', children }: { className?: string; children: ReactNode }) {
   return <div className={`rounded-[10px] border border-white/[0.08] bg-white/[0.04] ${className}`}>{children}</div>;
 }
 
 /** Un ícono en su ficha de color. */
-function Ficha({ color, icono, className = 'size-6' }: { color: string; icono: ClaveDeTrazo; className?: string }) {
+export function Ficha({ color, icono, className = 'size-6' }: { color: string; icono: ClaveDeTrazo; className?: string }) {
   return (
     <span
       className={`grid flex-none place-items-center rounded-md ${className}`}
@@ -97,7 +102,7 @@ function Ficha({ color, icono, className = 'size-6' }: { color: string; icono: C
 }
 
 /** Una etiqueta de estado. */
-function Pastilla({ color, children }: { color: string; children: ReactNode }) {
+export function Pastilla({ color, children }: { color: string; children: ReactNode }) {
   return (
     <span
       className="rounded-full px-1.5 py-0.5 text-[8.5px] leading-none font-semibold whitespace-nowrap"
@@ -109,7 +114,7 @@ function Pastilla({ color, children }: { color: string; children: ReactNode }) {
 }
 
 /** Una barra partida en tramos de color, cada uno del ancho de su peso. */
-function Tramos({ partes, className = 'h-1.5' }: { partes: [string, number][]; className?: string }) {
+export function Tramos({ partes, className = 'h-1.5' }: { partes: [string, number][]; className?: string }) {
   return (
     <span className={`flex gap-[3px] ${className}`}>
       {partes.map(([color, peso]) => (
@@ -120,7 +125,7 @@ function Tramos({ partes, className = 'h-1.5' }: { partes: [string, number][]; c
 }
 
 /** El botón principal de cada pantalla: el degradado de marca. */
-function Boton({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function Boton({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <span
       className={`block rounded-full text-center font-semibold text-white shadow-[0_8px_18px_-8px_rgba(16,137,198,0.9)] ${className}`}

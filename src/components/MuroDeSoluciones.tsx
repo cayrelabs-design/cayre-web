@@ -10,6 +10,7 @@ import {
   GestionTesoreria,
   GestionVentas,
 } from './PantallasGestion';
+import { CrmAgente, CrmBandeja, CrmCampana, CrmEmbudo, CrmFicha, CrmOrigen, CrmPruebas, CrmVenta } from './PantallasCrm';
 
 /**
  * El muro de soluciones: la imagen de la portada.
@@ -778,6 +779,14 @@ export const PANTALLAS = {
   gestionCanales: GestionCanales,
   gestionCompras: GestionCompras,
   gestionAsistente: GestionAsistente,
+  crmBandeja: CrmBandeja,
+  crmAgente: CrmAgente,
+  crmVenta: CrmVenta,
+  crmFicha: CrmFicha,
+  crmPruebas: CrmPruebas,
+  crmEmbudo: CrmEmbudo,
+  crmCampana: CrmCampana,
+  crmOrigen: CrmOrigen,
 };
 
 export type ClaveDePantalla = keyof typeof PANTALLAS;

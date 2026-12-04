@@ -557,19 +557,212 @@ export const capacidades: {
       slug: 'crm-ia',
       nombre: 'CRM + IA',
       resumen:
-        'Agentes de inteligencia artificial que atienden, califican y venden por tus canales, con la información del sistema en la mano.',
-      titular: 'Agentes de IA que atienden con los datos reales de tu empresa.',
+        'Agentes de inteligencia artificial que atienden, venden y cobran por WhatsApp e Instagram, con los datos reales de tu empresa.',
+      titular: 'Agentes de IA que atienden, venden y cobran por vos.',
       texto:
-        'Un agente que responde consultas de una lista sirve poco. Los nuestros trabajan adentro del sistema: ven el stock, el precio y la cuenta del cliente, y cuando hace falta una persona le pasan la conversación con todo el contexto.',
+        'Atienden por WhatsApp e Instagram a toda hora, con tu stock y tus precios reales. Arman el pedido, mandan el link de pago y dejan la venta registrada. Los conectamos y los entrenamos nosotros.',
       entregables: [
-        'Una sola bandeja para WhatsApp, Instagram y el chat de la tienda',
-        'Agentes que califican al cliente y dejan la venta lista para cerrar',
-        'Stock, precio y cuenta corriente a la vista del agente',
+        'Una sola bandeja para WhatsApp, Instagram, Messenger y el chat de tu web',
+        'Agentes que atienden a toda hora con tu stock y tus precios',
+        'El pedido, el cobro y la factura, hechos adentro del chat',
+        'La lista de precios y la cuenta corriente de cada cliente, a la vista del agente',
+        'Banco de pruebas y registro de todo lo que hace el agente',
         'Embudo comercial con dueño, fecha y próximo paso',
-        'Ficha única de cliente con el historial de todos los canales',
-        'Cada venta vuelve a las plataformas de pauta, para afinarla',
+        'Campañas y plantillas, con el costo de Meta a la vista',
+        'Cada venta vuelve a Meta y a Google, para afinar la publicidad',
+        'Sin cobro por usuario ni por contacto',
       ],
       plataforma: 'crm',
+      tituloSeo: 'CRM con inteligencia artificial para WhatsApp e Instagram',
+      boton: 'Quiero mi agente',
+      whatsapp: 'Hola Valtus, quiero un agente de inteligencia artificial para atender y vender.',
+      cinta: [
+        'WhatsApp oficial',
+        'Instagram',
+        'Messenger',
+        'El chat de tu web',
+        'Atiende a toda hora',
+        'Con tu stock y tus precios',
+        'Arma el pedido',
+        'Cobra con link de pago',
+        'Agenda turnos',
+        'Entiende audios y fotos',
+        'Pasa a una persona',
+        'Embudo de ventas',
+        'Campañas',
+        'Sin cobro por usuario',
+        'Lo entrenamos nosotros',
+      ],
+      // Condiciones de la oferta, no resultados. Propuestas el 4/12/2026 junto
+      // con el producto (ValtusERP/reports/ValtusCRM_producto_2026-12.md).
+      cifras: [
+        { numero: '24', unidad: 'horas', rotulo: 'Tu agente atiende, cotiza y vende todos los días, también con el local cerrado.' },
+        { numero: '1', unidad: 'bandeja', rotulo: 'WhatsApp, Instagram, Messenger y el chat de tu web, con todo tu equipo adentro.' },
+        { numero: '0', unidad: 'sorpresas', rotulo: 'Abono fijo en pesos. No cobramos por usuario ni por contacto, y el servicio nunca se corta.' },
+      ],
+      // El producto completo. Qué tiene la pantalla hecha y qué falta construir
+      // está en el informe. No se nombra a ningún competidor ni a Mercado Libre
+      // (en espera hasta leer sus reglas de mensajería).
+      recorrido: {
+        titulo: 'Un agente que deja la venta hecha.',
+        lista: [
+          {
+            nombre: 'Todos tus canales en una sola bandeja',
+            texto:
+              'WhatsApp, Instagram, Messenger y el chat de tu web llegan al mismo lugar. El agente atiende lo que puede resolver solo y tu equipo recibe lo que necesita una persona.',
+            puntos: [
+              'WhatsApp por la conexión oficial: tu número no corre riesgo',
+              'Varios números y sucursales, cada una con lo suyo',
+              'Todo el equipo en la misma bandeja, sin celulares sueltos',
+            ],
+            pantalla: 'crmBandeja',
+          },
+          {
+            nombre: 'Atiende a toda hora, con tus datos',
+            texto:
+              'No responde de una lista de preguntas frecuentes. Ve tu catálogo, tu stock y tus precios, y contesta lo que el cliente quiere saber: si hay, cuánto sale y cuándo llega.',
+            puntos: [
+              'Stock y precios reales, al momento',
+              'Entiende audios y fotos',
+              'Recomienda productos y agenda turnos',
+            ],
+            pantalla: 'crmAgente',
+          },
+          {
+            nombre: 'Cierra la venta adentro del chat',
+            texto:
+              'Arma el pedido, manda el link de pago y, cuando el cliente paga, reserva el stock, registra el cobro y envía la factura. Vos te enterás cuando la venta ya está hecha.',
+            puntos: [
+              'Pedido y link de pago en la misma conversación',
+              'Cobro registrado y factura enviada, solos',
+              'Recupera carritos y avisa cuándo toca reponer',
+            ],
+            pantalla: 'crmVenta',
+          },
+          {
+            nombre: 'Sabe quién es cada cliente',
+            texto:
+              'A tu mayorista le cotiza con su lista de precios, mira cuánto debe y cuánto crédito le queda. Y te dice a quién conviene escribirle hoy, y por qué.',
+            puntos: [
+              'Lista de precios y cuenta corriente de cada cliente',
+              'Temperatura del cliente, con las razones a la vista',
+              'Una sola ficha con el historial de todos los canales',
+            ],
+            pantalla: 'crmFicha',
+          },
+          {
+            nombre: 'Lo probás antes de encenderlo',
+            texto:
+              'Antes de atender a un solo cliente, el agente pasa por un banco de pruebas con las preguntas de tu negocio. Y después ves todo lo que hizo, escrito en claro.',
+            puntos: [
+              'Banco de pruebas: no se enciende sin aprobar',
+              'Registro de cada cosa que hizo y por qué',
+              'Si no sabe, pasa a una persona con el resumen',
+            ],
+            pantalla: 'crmPruebas',
+          },
+          {
+            nombre: 'Ningún cliente se enfría',
+            texto:
+              'Cada conversación tiene su etapa, su dueño y su próximo paso. El presupuesto que quedó sin respuesta recibe su recordatorio solo.',
+            puntos: [
+              'Embudo con dueño, fecha y próximo paso',
+              'Seguimientos automáticos',
+              'Tablero del supervisor: tiempos de respuesta y resultados',
+            ],
+            pantalla: 'crmEmbudo',
+          },
+          {
+            nombre: 'Campañas sin facturas sorpresa',
+            texto:
+              'La inteligencia artificial redacta el mensaje, lo mandamos a aprobar y antes de enviarlo ves a cuántos llega y cuánto va a cobrar Meta.',
+            puntos: [
+              'Plantillas redactadas con inteligencia artificial',
+              'El costo de cada envío, antes de enviar',
+              'Medidor de lo que cobra Meta, con alertas',
+            ],
+            pantalla: 'crmCampana',
+          },
+          {
+            nombre: 'Sabés qué anuncio vende',
+            texto:
+              'Cada conversación sabe de qué anuncio llegó y cada venta cobrada vuelve a Meta y a Google. Dejás de pagar por clics y empezás a pagar por ventas.',
+            puntos: [
+              'De qué anuncio llegó cada cliente',
+              'La venta cobrada vuelve a Meta y a Google',
+              'Qué te preguntan y por qué no compran, analizado',
+            ],
+            pantalla: 'crmOrigen',
+          },
+        ],
+      },
+      pasos: {
+        titulo: 'Lo conectamos y lo entrenamos nosotros.',
+        lista: [
+          // Nombres cortos: en el teléfono cada uno tiene que entrar en un renglón del mazo.
+          { nombre: 'Tus canales', texto: 'Damos de alta WhatsApp por la conexión oficial, Instagram y Facebook. El trámite lo hacemos nosotros.' },
+          { nombre: 'Tu negocio', texto: 'Le enseñamos tu catálogo, tus precios, tus preguntas frecuentes y la forma de hablar de tu marca.' },
+          { nombre: 'Lo probás', texto: 'Le hacés las preguntas que te hacen tus clientes. No se enciende hasta que lo aprobás.' },
+          { nombre: 'Se enciende', texto: 'Empieza a atender. Tu equipo recibe las conversaciones que necesitan una persona, con el resumen hecho.' },
+          { nombre: 'Lo afinamos', texto: 'Revisamos con vos lo que respondió y lo mejoramos. Soporte por WhatsApp, atendido por personas.' },
+        ],
+      },
+      preguntas: [
+        {
+          pregunta: '¿En qué se diferencia de un chatbot?',
+          respuesta:
+            'Un chatbot responde preguntas frecuentes de una lista. Este agente ve tu stock y tus precios, arma el pedido, cobra y deja la venta registrada. Cuando dice "lo tengo", lo tiene.',
+        },
+        {
+          pregunta: '¿Reemplaza a mis vendedores?',
+          respuesta:
+            'No. Les saca de encima la consulta repetida y la venta simple, y les pasa lo que necesita una persona con el cliente ya calificado y el resumen hecho. Tu equipo vende más, no menos.',
+        },
+        {
+          pregunta: '¿Puede contestar algo incorrecto?',
+          respuesta:
+            'Trabaja con un alcance definido y con tus datos, no inventa. Antes de encenderlo pasa por un banco de pruebas que aprobás vos, cuando no sabe le pasa la conversación a una persona, y todo lo que hace queda registrado.',
+        },
+        {
+          pregunta: '¿Necesito tener un sistema de gestión de ustedes?',
+          respuesta:
+            'No. Funciona con tu catálogo o con tu tienda online. Si además tenés nuestro sistema de gestión, el agente ve el stock de cada depósito, la lista de precios y la cuenta corriente de cada cliente, y deja hechos el pedido y la factura.',
+        },
+        {
+          pregunta: '¿Por qué canales atiende?',
+          respuesta:
+            'WhatsApp, Instagram, Messenger y el chat de tu web, todos en la misma bandeja. WhatsApp se conecta por la vía oficial, no por código QR: tu número no corre riesgo de bloqueo.',
+        },
+        {
+          pregunta: '¿Cuántos usuarios puedo tener?',
+          respuesta:
+            'Los que necesites. No cobramos por usuario ni por contacto, y la inteligencia artificial está incluida en el abono.',
+        },
+        {
+          pregunta: '¿WhatsApp se paga aparte?',
+          respuesta:
+            'Los mensajes de WhatsApp los cobra Meta y se los pagás directo, sin recargo nuestro. En tu tablero ves el consumo del mes y recibís un aviso antes de que suba.',
+        },
+        {
+          pregunta: '¿Sirve si vendo servicios y no productos?',
+          respuesta:
+            'Sí. El agente agenda, cambia y cancela turnos, recuerda la cita al cliente y contesta las preguntas de siempre sobre tus servicios.',
+        },
+        {
+          pregunta: '¿Quién lo configura?',
+          respuesta:
+            'Nosotros. Damos de alta tus canales, le enseñamos tu negocio al agente, armamos las plantillas y lo probamos con vos antes de encenderlo.',
+        },
+        {
+          pregunta: '¿Qué tiene que ver con mi publicidad?',
+          respuesta:
+            'Cada venta que empezó en un anuncio vuelve a Meta y a Google. Esas plataformas aprenden a quién mostrarle tu publicidad, y vos ves qué anuncio vende de verdad.',
+        },
+        {
+          pregunta: '¿Y si un día me quiero ir?',
+          respuesta: 'Te vas. No hay permanencia, y tus contactos y tus conversaciones se exportan cuando quieras.',
+        },
+      ],
     },
     {
       slug: 'marketing-digital',

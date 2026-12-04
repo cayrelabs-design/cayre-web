@@ -783,7 +783,7 @@ type Pareja = [ClaveDeVitrina, ClaveDePantalla];
 export const VITRINA_DE_SERVICIO: Record<string, Pareja> = {
   'e-commerce': ['tienda', 'mayoristaDeLaTienda'],
   'sistemas-de-gestion': ['gestionTablero', 'gestionVentas'],
-  'crm-ia': ['crm', 'automatizacion'],
+  'crm-ia': ['crm', 'crmVenta'],
   'marketing-digital': ['marketing', 'tienda'],
   'visibilidad-en-tiempo-real': ['dashboards', 'seguimiento'],
   'estudio-de-la-operacion': ['consultoria', 'tablero'],

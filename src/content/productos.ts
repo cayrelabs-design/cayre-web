@@ -175,6 +175,10 @@ export const PRODUCTOS: Producto[] = [
       'Ficha única de cliente con todo el historial de todos los canales',
       'Pasa la conversación a una persona con el contexto ya cargado',
       'Devuelve cada venta a Meta y Google Analytics: la pauta aprende a quién mostrarse',
+      'Arma el pedido, manda el link de pago y registra el cobro',
+      'Agenda turnos y entiende audios y fotos',
+      'Banco de pruebas y registro de todo lo que hace el agente',
+      'Campañas y plantillas, con el costo de Meta a la vista',
     ],
     recorrido: [
       {
@@ -199,6 +203,8 @@ export const PRODUCTOS: Producto[] = [
       'Se activa sobre tu sistema: no es otra herramienta más para mantener',
       'La IA habla con la voz de tu marca',
       'Tu equipo sigue atendiendo cuando hace falta una persona',
+      'Lo conectamos y lo entrenamos nosotros',
+      'Sin cobro por usuario ni por contacto',
     ],
     preguntas: [
       {
