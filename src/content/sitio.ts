@@ -47,7 +47,7 @@ export const servicios: { etiqueta: string; titulo: string; orden: string[]; gan
   ],
   gancho: {
     'e-commerce': 'Tu tienda propia, funcionando en 7 días. Sin comisión por venta.',
-    'sistemas-de-gestion': 'Stock, ventas, caja y facturación en un solo lugar.',
+    'sistemas-de-gestion': 'Toda tu empresa en un solo sistema. Sin límite de usuarios.',
     'crm-ia': 'Agentes de inteligencia artificial que atienden y venden a toda hora.',
     'marketing-digital': 'Campañas que se miden en ventas, no en clics.',
     'visibilidad-en-tiempo-real': 'Tu empresa entera en una pantalla, mientras pasa.',
@@ -140,17 +140,21 @@ export const capacidades: {
       slug: 'sistemas-de-gestion',
       nombre: 'Sistemas de gestión',
       resumen:
-        'Stock, ventas, compras, tesorería y facturación sobre una sola base, para una sucursal o para toda la red.',
+        'Ventas, stock, compras, facturación y tesorería en un solo sistema, armado y puesto en marcha por nosotros.',
       titular: 'Toda la empresa trabajando sobre la misma información.',
       texto:
-        'Construimos el sistema que ordena la operación diaria: lo que se vende en un canal no se vuelve a vender en otro, la caja cierra el mismo día y cada movimiento queda con su autor y su hora.',
+        'Un solo sistema para vender, comprar, facturar y cobrar, con todos tus canales sobre el mismo stock. Lo armamos nosotros, pasamos tu historial y te lo dejamos funcionando. Sin límite de usuarios.',
       entregables: [
-        'Stock con ubicaciones, varios depósitos y transferencias',
-        'Ventas y punto de venta con caja, turnos y arqueo',
-        'Clientes, cuentas corrientes y cobranzas',
-        'Tesorería: bancos, cajas y cheques',
-        'Permisos por rol, con registro de cada movimiento',
+        'Todos tus canales sobre el mismo stock: local, tienda online, mayoristas, Mercado Libre y Tiendanube',
+        'Stock con ubicaciones, varios depósitos y aviso de reposición',
+        'Compras, recepción y cuentas corrientes de proveedores',
+        'Punto de venta con caja, turnos y arqueo',
+        'Facturación por ARCA y todo listo para tu contador',
+        'Cuentas corrientes y cobranzas con recordatorio por WhatsApp',
+        'Tesorería: bancos, cajas, cheques y MercadoPago, con conciliación',
+        'Tablero en el celular y asistente con inteligencia artificial',
         'Migración desde tu sistema actual, con el historial',
+        'Sin límite de usuarios, de comprobantes ni de depósitos',
       ],
       plataforma: 'valtus360',
       tituloSeo: 'Sistema de gestión para pymes: stock, ventas y facturación',
@@ -163,67 +167,192 @@ export const capacidades: {
         'Caja',
         'Tesorería',
         'Facturación por ARCA',
+        'Mercado Libre',
+        'Tiendanube',
+        'MercadoPago',
         'Cuentas corrientes',
-        'Varios depósitos',
-        'Permisos por rol',
+        'Inteligencia artificial',
+        'Sin límite de usuarios',
         'Migración con historial',
+        'Lo armamos nosotros',
       ],
-      // Condiciones del sistema, no resultados: una base, las áreas que cubre.
+      // Condiciones de la oferta, no resultados. El "0 topes" es decisión de
+      // Leo (4/12/2026): sin límite de usuarios, comprobantes ni depósitos, y no
+      // se cobra por usuario. Cómo cambia el abono con el tamaño de la empresa
+      // no está definido: no escribir "no cobramos por depósito".
       cifras: [
-        { numero: '1', unidad: 'base', rotulo: 'Toda la empresa trabaja sobre la misma información.' },
-        { numero: '6', unidad: 'áreas', rotulo: 'Stock, ventas, compras, caja, tesorería y facturación, conectadas.' },
-        { numero: '0', unidad: 'planillas', rotulo: 'Lo que hoy vive en Excel y en cuadernos pasa al sistema.' },
+        { numero: '1', unidad: 'sistema', rotulo: 'Toda la empresa trabaja sobre la misma información.' },
+        {
+          numero: '8',
+          unidad: 'áreas',
+          rotulo: 'Canales, stock, compras, caja, facturación, cobranzas, tesorería y dirección, conectadas.',
+        },
+        { numero: '0', unidad: 'topes', rotulo: 'Sin límite de usuarios, de comprobantes ni de depósitos. No cobramos por usuario.' },
       ],
+      // El producto completo, como lo definió Leo el 4/12/2026 ("lo que no
+      // tengamos lo desarrollamos"). Qué está construido y qué no, función por
+      // función, está en ValtusERP/reports/Valtus360_producto_2026-12.md.
+      // Ocho tramos como máximo: es lo que contemplan las reglas del recorrido.
       recorrido: {
         titulo: 'Un sistema. Todas las áreas de tu empresa.',
         lista: [
           {
+            nombre: 'Vendés en todos lados, con un solo stock',
+            texto:
+              'Local, tienda online, mayoristas, Mercado Libre y Tiendanube venden sobre el mismo stock. Lo que se vendió en un canal no se vuelve a vender en otro.',
+            puntos: [
+              'Mercado Libre y Tiendanube: los pedidos entran solos',
+              'Precios y stock al día en todos los canales',
+              'Listas de precios por canal y por cliente',
+            ],
+            pantalla: 'gestionCanales',
+          },
+          {
             nombre: 'Stock que coincide con la realidad',
             texto:
-              'Sabés qué tenés, dónde está y cuánto vale, sin salir a contar. Cada producto con su ubicación, en un depósito o en varios.',
-            puntos: ['Ubicaciones y varios depósitos', 'Transferencias entre sucursales', 'Lo que está bajo mínimo, a la vista'],
+              'Sabés qué tenés, dónde está y cuánto vale, sin salir a contar. Y el sistema te avisa qué reponer antes de que falte.',
+            puntos: [
+              'Ubicaciones, varios depósitos y transferencias',
+              'Pedidos preparados con lector de código de barras',
+              'Mínimos y sugerencia de reposición',
+            ],
             pantalla: 'gestionStock',
+          },
+          {
+            nombre: 'Comprás sin cargar nada dos veces',
+            texto:
+              'La orden de compra, la recepción de la mercadería y la cuenta del proveedor, en el mismo lugar. Le sacás una foto a la factura y la inteligencia artificial la carga por vos.',
+            puntos: [
+              'Órdenes de compra y recepción con lector',
+              'Cuenta corriente de cada proveedor',
+              'Facturas de proveedores cargadas con inteligencia artificial',
+            ],
+            pantalla: 'gestionCompras',
           },
           {
             nombre: 'Ventas y caja que cierran en el día',
             texto:
-              'Punto de venta con caja, turnos y arqueo. Y como todos los canales venden sobre el mismo stock, lo que se vendió en el local no se vuelve a vender online.',
+              'Punto de venta con caja, turnos y arqueo en cada local. Y los presupuestos y pedidos de tus vendedores, listos para facturar.',
             puntos: [
               'Punto de venta con caja y turnos',
               'Arqueo al cierre de cada turno',
-              'Local, tienda online y mayoristas sobre el mismo stock',
+              'Presupuestos, pedidos, cambios y devoluciones',
             ],
             pantalla: 'gestionVentas',
           },
           {
-            nombre: 'Cuentas corrientes al día',
+            nombre: 'Facturación por ARCA, sin doble carga',
             texto:
-              'Cada cliente con su cuenta: qué compró, qué pagó y cuánto debe hoy. Cobrar deja de depender de la memoria de alguien.',
-            puntos: ['Cuenta corriente por cliente', 'Cobranzas registradas', 'El saldo de cada cliente, a la vista'],
+              'La factura sale del mismo pedido: nadie vuelve a tipear la venta. Y tu contador encuentra todo listo, sin perseguirte a fin de mes.',
+            puntos: [
+              'Facturas, notas de crédito, remitos y factura de crédito MiPyME',
+              'Percepciones y retenciones',
+              'Libros de IVA listos y un usuario para tu contador',
+            ],
+            pantalla: 'gestionFactura',
+          },
+          {
+            nombre: 'Cobrás a tiempo',
+            texto:
+              'Cada cliente con su cuenta: qué compró, qué pagó y cuánto debe hoy. El sistema le recuerda la deuda por WhatsApp, con el saldo y cómo pagar.',
+            puntos: [
+              'Cuenta corriente por cliente',
+              'Recordatorio automático de cobranza por WhatsApp',
+              'La deuda de cada cliente y su atraso, a la vista',
+            ],
             pantalla: 'gestionCuentas',
           },
           {
             nombre: 'Sabés dónde está la plata',
             texto:
-              'Bancos, cajas y cheques en un solo lugar. Abrís el sistema y ves cuánto hay disponible y dónde, sin llamar a nadie.',
-            puntos: ['Bancos y cajas', 'Cheques', 'El disponible del día, cuenta por cuenta'],
+              'Bancos, cajas, cheques y MercadoPago en un solo lugar. Subís el extracto del banco y el sistema lo concilia.',
+            puntos: [
+              'Bancos, cajas, cheques y MercadoPago',
+              'Conciliación con el extracto del banco',
+              'Lo que entra y lo que sale en las próximas semanas',
+            ],
             pantalla: 'gestionTesoreria',
           },
           {
-            nombre: 'Facturación por ARCA, sin doble carga',
-            texto: 'La factura sale del mismo pedido. Nadie vuelve a tipear la venta en otro sistema.',
-            puntos: ['Factura electrónica por ARCA', 'Sale del pedido, sin volver a cargar', 'Ventas y compras en la misma base'],
-            pantalla: 'gestionFactura',
-          },
-          {
-            nombre: 'Cada movimiento, con nombre y hora',
+            nombre: 'Le preguntás y te contesta',
             texto:
-              'Cada persona ve y hace solo lo que le corresponde. Y todo lo que se mueve queda registrado: quién, qué y cuándo.',
-            puntos: ['Permisos por rol', 'Registro de cada movimiento', 'Para una sucursal o para toda la red'],
-            pantalla: 'gestionRegistro',
+              'Tu empresa en el celular: ventas, margen, caja y deuda, al día. Le preguntás lo que necesites al asistente, y él te avisa cuando algo se sale de lo normal.',
+            puntos: [
+              'Tablero del dueño en el celular',
+              'Asistente con inteligencia artificial y avisos del día',
+              'Permisos por rol, y cada movimiento con nombre y hora',
+            ],
+            pantalla: 'gestionAsistente',
           },
         ],
       },
+      pasos: {
+        titulo: 'Lo armamos nosotros. Vos lo recibís funcionando.',
+        lista: [
+          // Nombres cortos: en el teléfono cada uno tiene que entrar en un renglón del mazo.
+          { nombre: 'Tu operación', texto: 'Relevamos cómo trabajás hoy, área por área, y te mostramos el sistema con tus propios productos.' },
+          { nombre: 'Tus datos', texto: 'Pasamos clientes, productos, precios, saldos y el historial de tu sistema actual. No empezás de cero.' },
+          { nombre: 'Tu equipo', texto: 'Capacitamos a cada persona en su puesto: el que vende, el que prepara y el que cobra.' },
+          { nombre: 'Salida en vivo', texto: 'Tu empresa empieza a trabajar en el sistema, con nosotros al lado.' },
+          { nombre: 'A tu lado', texto: 'El primer mes estamos encima. Después seguís con soporte por WhatsApp, atendido por personas.' },
+        ],
+      },
+      preguntas: [
+        {
+          pregunta: '¿Reemplaza al sistema que uso hoy?',
+          respuesta:
+            'Sí. Ventas, stock, compras, facturación, caja y bancos pasan a un solo sistema, y dejás de saltar entre programas y planillas. Lo único que sigue afuera es la contabilidad formal y los sueldos, que los lleva tu estudio contable.',
+        },
+        {
+          pregunta: '¿Cuántos usuarios puedo tener?',
+          respuesta:
+            'Los que necesites. No cobramos por usuario, y tampoco hay tope de comprobantes ni de depósitos: tu empresa crece y el sistema la acompaña.',
+        },
+        {
+          pregunta: '¿Qué pasa con la información de mi sistema actual?',
+          respuesta:
+            'La pasamos nosotros: clientes, productos, precios, saldos de las cuentas corrientes y el historial. El primer día ya trabajás con tus datos.',
+        },
+        {
+          pregunta: '¿Quién lo configura y capacita a mi equipo?',
+          respuesta:
+            'Nosotros. La puesta en marcha incluye el relevamiento, la carga de tus datos, la capacitación de cada puesto y el acompañamiento del primer mes. No hay cursos ni horas que se cobren aparte.',
+        },
+        {
+          pregunta: '¿Se conecta con Mercado Libre y Tiendanube?',
+          respuesta:
+            'Sí. Los pedidos entran solos, el stock y los precios se actualizan en todos los canales y la factura sale automática. Y si querés tu tienda propia, también la hacemos nosotros.',
+        },
+        {
+          pregunta: '¿Y mi contador?',
+          respuesta:
+            'Tiene su propio usuario, sin cargo, y encuentra todo listo: libros de IVA de ventas y de compras, percepciones y retenciones. Sigue trabajando con su sistema y no te pide nada a fin de mes.',
+        },
+        {
+          pregunta: '¿Qué hace la inteligencia artificial?',
+          respuesta:
+            'Trabajo concreto: carga las facturas de tus proveedores desde una foto, le recuerda la deuda a tus clientes, te avisa cuando algo se sale de lo normal y contesta lo que le preguntes sobre tu empresa.',
+        },
+        {
+          pregunta: '¿Sirve para varios locales y depósitos?',
+          respuesta:
+            'Sí. Cada local con su caja, cada depósito con su stock y las transferencias entre ellos, todo en la misma base y sin tope de depósitos.',
+        },
+        {
+          pregunta: '¿Cuánto tarda la puesta en marcha?',
+          respuesta:
+            'Depende del tamaño de tu operación. Antes de empezar tenés las etapas y la fecha por escrito.',
+        },
+        {
+          pregunta: '¿Puedo verlo antes de decidir?',
+          respuesta:
+            'Sí. Te lo mostramos funcionando con productos tuyos: ves tu propia operación en el sistema, no una demostración genérica.',
+        },
+        {
+          pregunta: '¿Y si un día me quiero ir?',
+          respuesta: 'Te vas. No hay permanencia y tus datos se exportan cuando quieras.',
+        },
+      ],
     },
     {
       slug: 'e-commerce',

@@ -1,5 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
 import {
+  GestionAsistente,
+  GestionCanales,
+  GestionCompras,
   GestionCuentas,
   GestionFactura,
   GestionRegistro,
@@ -772,6 +775,9 @@ export const PANTALLAS = {
   gestionTesoreria: GestionTesoreria,
   gestionFactura: GestionFactura,
   gestionRegistro: GestionRegistro,
+  gestionCanales: GestionCanales,
+  gestionCompras: GestionCompras,
+  gestionAsistente: GestionAsistente,
 };
 
 export type ClaveDePantalla = keyof typeof PANTALLAS;

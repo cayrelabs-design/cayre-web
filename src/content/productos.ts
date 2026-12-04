@@ -10,16 +10,19 @@
  *   ValtusCorp  lo que tu negocio hace distinto y ningún catálogo contempla
  *   ValtusMKT   la agencia: que lo que construimos se llene de ventas
  *
- * ── Regla de honestidad (traspaso §5) ───────────────────────────────────────
- * `funciones` es lo que ANDA HOY. No es la lista de deseos ni el roadmap: es lo
- * que se puede mostrar funcionando si el cliente lo pide en la reunión.
+ * ── Qué se publica (decisión del dueño, 4/12/2026) ──────────────────────────
+ * Hasta el 4/12 `funciones` era solo lo que andaba ese día. Ese día Leo definió
+ * el producto completo de Valtus360 y pidió publicarlo entero: "lo que no
+ * tengamos lo desarrollamos", y la obra se arranca cuando haya un cliente
+ * interesado. Así que `funciones` describe el PRODUCTO, no el estado de la obra.
  *
- * De Valtus360 NO se promete, porque todavía no está: Mercado Libre, WooCommerce,
- * producción, órdenes de compra, funcionamiento sin señal, transportistas, ni
- * app en Google Play o App Store.
+ * Qué está construido y qué no, función por función, está en
+ * ValtusERP/reports/Valtus360_producto_2026-12.md. Antes de una demostración,
+ * mirar ahí qué se puede mostrar funcionando.
  *
- * La facturación por ARCA sí se ofrece: confirmado el 4/12/2026 para la tienda
- * y para los sistemas de gestión.
+ * Sigue afuera del producto, a propósito: contabilidad formal, sueldos y
+ * producción compleja. Y todavía no se promete: WooCommerce, funcionamiento
+ * sin señal, transportistas, ni app en Google Play o App Store.
  */
 
 /**
@@ -69,9 +72,8 @@ export type Producto = {
 };
 
 export const PRODUCTOS: Producto[] = [
-  // ⚠️ ÉSTE ES EL SISTEMA CONSTRUIDO Y FUNCIONANDO (antes se llamaba CayreWMS).
-  // Todo lo que dice `funciones` existe hoy. Ver la regla de honestidad arriba
-  // antes de agregar un renglón.
+  // El sistema construido (antes se llamaba CayreWMS), presentado como el
+  // producto completo. Ver arriba qué se publica y dónde está el estado real.
   {
     slug: 'valtus360',
     nombre: 'Valtus360',
@@ -93,10 +95,16 @@ export const PRODUCTOS: Producto[] = [
       'Punto de venta en cada local, con caja, turnos y arqueo',
       'Cambios y devoluciones escaneando el ticket',
       'Portal mayorista con cuenta corriente y atraso por tramo',
-      'Tesorería: bancos, cajas y cheques',
+      'Tesorería: bancos, cajas, cheques y MercadoPago, con conciliación',
       'Conteos de inventario a ciegas y con doble control',
       'Permisos por rol, con autor y hora en cada movimiento',
       'Importación del catálogo desde una planilla',
+      'Mercado Libre: pedidos, stock y precios al día',
+      'Compras: órdenes, recepción y cuentas de proveedores',
+      'Facturación por ARCA desde el pedido, y todo listo para tu contador',
+      'Cobranzas con recordatorio automático por WhatsApp',
+      'Inteligencia artificial: carga facturas, avisa lo raro y contesta preguntas',
+      'Tablero del dueño en el celular',
     ],
     recorrido: [
       {
@@ -121,6 +129,8 @@ export const PRODUCTOS: Producto[] = [
       'Cargás tu catálogo desde una planilla',
       'Guía de uso completa dentro del sistema, pantalla por pantalla',
       'Usuarios y roles: el operario no ve la plata, la cajera no ve el depósito',
+      'Sin límite de usuarios, de comprobantes ni de depósitos',
+      'Un usuario sin cargo para tu contador',
       'Tus datos se exportan cuando quieras',
     ],
     preguntas: [

@@ -8,9 +8,11 @@ import type { ReactNode } from 'react';
  * colores) llevado a los colores de Valtus: fondo azul noche, azul y celeste
  * de marca, y verde, ámbar y coral solo para estados.
  *
- * Hay una grande (el tablero entero, para la cabecera de la página) y seis
- * chicas, una por cada área que cuenta el recorrido: stock, ventas y caja,
- * cuentas corrientes, tesorería, facturación y registro de movimientos.
+ * Hay una grande (el tablero entero, para la cabecera de la página) y nueve
+ * chicas: canales, stock, compras, ventas y caja, facturación, cuentas
+ * corrientes, tesorería, asistente y registro de movimientos. A propósito no
+ * están armadas todas igual (una es una conversación, otra una lista de
+ * barras, otra un comprobante): si se repite la composición, cansa.
  *
  * Como el resto de las pantallas del sitio, están dibujadas en código y los
  * datos son de ejemplo, pero cierran entre sí: el mismo pedido #4821 de
@@ -47,6 +49,9 @@ const TRAZOS = {
   tienda: 'M2.5 6.5 3.5 3h9l1 3.5M3 6.5v6.5h10V6.5M2.5 6.5a1.8 1.8 0 0 0 3.6 0 1.9 1.9 0 0 0 3.8 0 1.8 1.8 0 0 0 3.6 0M6.5 13v-3h3v3',
   campana: 'M4 11V7.5a4 4 0 0 1 8 0V11l1 1.5H3zM6.8 14h2.4',
   buscar: 'M7 11.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM10.5 10.5 13.5 13.5',
+  chispa: 'M7 2.5 8.3 6.2 12 7.5 8.3 8.8 7 12.5 5.7 8.8 2 7.5 5.7 6.2zM12.5 10.5v3M11 12h3',
+  tilde: 'M3.5 8.5 6.5 11.5 12.5 4.5',
+  enviar: 'M8 13V3.5M4 7.5l4-4 4 4',
 } as const;
 
 type ClaveDeTrazo = keyof typeof TRAZOS;
@@ -737,6 +742,166 @@ export function GestionRegistro() {
             <Trazo icono="candado" className="size-3" />
           </span>
           Cada usuario ve y hace <b className="text-white">solo lo de su rol</b>
+        </p>
+      </div>
+    </Marco>
+  );
+}
+
+/** Canales: todos venden sobre el mismo stock. */
+export function GestionCanales() {
+  // 52 + 41 + 33 + 14 + 8 = 148. La venta de abajo es la #18.342 del punto de
+  // venta (2 remeras) y parte del stock de 240 que muestra la pantalla de stock.
+  const canales: [string, ClaveDeTrazo, string, number][] = [
+    [AMBAR, 'ventas', 'Mercado Libre', 52],
+    [CELESTE, 'tienda', 'Tienda online', 41],
+    [VERDE, 'caja', 'Local Centro', 33],
+    [AZUL, 'clientes', 'Mayoristas', 14],
+    [HIELO, 'ventas', 'Tiendanube', 8],
+  ];
+  return (
+    <Marco titulo="Ventas · Canales">
+      <div className="p-3">
+        <div className="flex items-end justify-between">
+          <div>
+            <p className="text-[9.5px] text-white/55">Pedidos de hoy</p>
+            <p className="text-[20px] leading-tight font-bold tracking-tight text-white">148</p>
+          </div>
+          <Pastilla color={VERDE}>Un solo stock</Pastilla>
+        </div>
+        <ul className="mt-2.5 flex flex-col gap-[7px]">
+          {canales.map(([color, icono, nombre, pedidos]) => (
+            <li key={nombre} className="flex items-center gap-2">
+              <Ficha color={color} icono={icono} className="size-5" />
+              <span className="w-[5.1rem] flex-none truncate text-[10px] font-semibold text-white">{nombre}</span>
+              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.08]">
+                <span className="block h-full rounded-full" style={{ width: `${(pedidos / 52) * 100}%`, background: color }} />
+              </span>
+              <b className="w-5 text-right text-[10px] text-white">{pedidos}</b>
+            </li>
+          ))}
+        </ul>
+        <Tarjeta className="mt-2.5 p-2">
+          <p className="flex items-center justify-between gap-2">
+            <b className="truncate text-[10px] font-semibold text-white">Remera básica blanca · M</b>
+            <span className="font-mono text-[9px] whitespace-nowrap text-white/50">hace 2 s</span>
+          </p>
+          <p className="mt-1 text-[8.5px] leading-snug text-white/55">Se vendieron 2 en el Local Centro. El stock ya cambió en todos los canales.</p>
+          <p className="mt-1.5 flex items-center gap-1.5">
+            <span className="text-[9.5px] text-white/40 line-through">240</span>
+            <b className="text-[13px] leading-none text-white">238</b>
+            <span className="ml-auto flex gap-1">
+              <Pastilla color={VERDE}>✓ Mercado Libre</Pastilla>
+              <Pastilla color={VERDE}>✓ Tienda</Pastilla>
+            </span>
+          </p>
+        </Tarjeta>
+      </div>
+    </Marco>
+  );
+}
+
+/** Compras: la factura del proveedor, leída por la IA y cruzada con la orden. */
+export function GestionCompras() {
+  const leido: [string, string][] = [
+    ['Proveedor', 'Textil Sur SA'],
+    ['Factura A', '0008-00004417'],
+    ['Total con IVA', '$ 2.904.000'],
+  ];
+  return (
+    <Marco titulo="Compras · Factura de proveedor">
+      <div className="p-3">
+        <div className="flex items-center gap-2">
+          <Ficha color={CELESTE} icono="factura" className="size-7" />
+          <span className="min-w-0 flex-1 leading-tight">
+            <b className="block truncate text-[10.5px] font-semibold text-white">factura-textil-sur.pdf</b>
+            <span className="block text-[8.5px] text-white/50">Foto subida desde el celular</span>
+          </span>
+          <Pastilla color={CELESTE}>✦ Leída por IA</Pastilla>
+        </div>
+        <ul className="mt-2.5 flex flex-col gap-1.5">
+          {leido.map(([rotulo, valor]) => (
+            <li key={rotulo} className="flex items-center gap-2 rounded-lg border border-dashed border-[#4fb4ee]/35 bg-[#4fb4ee]/[0.06] px-2 py-1.5">
+              <span className="w-[4.6rem] flex-none text-[8.5px] text-white/50">{rotulo}</span>
+              <b className="min-w-0 flex-1 truncate text-[10px] font-semibold text-white">{valor}</b>
+              <span className="text-[#3dd68c]">
+                <Trazo icono="tilde" className="size-3" />
+              </span>
+            </li>
+          ))}
+        </ul>
+        <Tarjeta className="mt-2.5 p-2.5">
+          <p className="flex items-center justify-between">
+            <b className="text-[10px] font-semibold text-white">Orden de compra #0312</b>
+            <Pastilla color={VERDE}>Coincide</Pastilla>
+          </p>
+          <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-white/10">
+            <span className="block h-full w-full rounded-full bg-[#3dd68c]" />
+          </span>
+          <p className="mt-1 flex justify-between text-[8.5px] text-white/50">
+            <span>Recibido con lector</span>
+            <span>
+              <b className="text-white">120</b> de 120 unidades
+            </span>
+          </p>
+        </Tarjeta>
+        <Boton className="mt-2.5 py-2 text-[11px]">Cargar a la cuenta del proveedor</Boton>
+      </div>
+    </Marco>
+  );
+}
+
+/** El asistente: una pregunta contestada con los datos de la empresa, y los avisos. */
+export function GestionAsistente() {
+  // La respuesta repite la cuenta de Casa Alba Deco; el aviso de stock, el buzo
+  // que la pantalla de stock muestra bajo mínimo.
+  const avisos: [string, ClaveDeTrazo, string, string][] = [
+    [AMBAR, 'stock', 'Buzo canguro gris · L: quedan 3', 'Conviene pedir 60 unidades'],
+    [CORAL, 'caja', 'Caja Norte: ayer faltaron $ 4.200', 'Turno tarde · Ver el arqueo'],
+  ];
+  return (
+    <Marco titulo="Valtus360 · Asistente">
+      <div className="p-3">
+        <div className="flex items-center gap-2">
+          <span className="grid size-7 flex-none place-items-center rounded-full text-white" style={{ background: DEGRADADO }}>
+            <Trazo icono="chispa" />
+          </span>
+          <span className="leading-tight">
+            <b className="block text-[11.5px] text-white">Asistente</b>
+            <span className="block text-[8.5px] text-white/50">Conoce tu empresa al día</span>
+          </span>
+        </div>
+        <p
+          className="mt-2.5 ml-auto w-fit max-w-[82%] rounded-[12px] rounded-br-[4px] px-2.5 py-1.5 text-[10px] font-medium text-white"
+          style={{ background: DEGRADADO }}
+        >
+          ¿Cuánto me debe Casa Alba?
+        </p>
+        <Tarjeta className="mt-1.5 max-w-[90%] rounded-bl-[4px] px-2.5 py-2">
+          <p className="text-[10px] leading-snug text-white/75">
+            Casa Alba Deco debe <b className="whitespace-nowrap text-white">$ 674.600</b>. Pagó <span className="whitespace-nowrap">$ 900.000</span> el 3 de
+            diciembre y está al día.
+          </p>
+        </Tarjeta>
+        <p className="mt-3 text-[8.5px] font-semibold tracking-[0.08em] text-white/45 uppercase">Avisos de hoy</p>
+        <ul className="mt-1.5 flex flex-col gap-1.5">
+          {avisos.map(([color, icono, titulo, detalle]) => (
+            <li key={titulo}>
+              <Tarjeta className="flex items-center gap-2 px-2 py-1.5">
+                <Ficha color={color} icono={icono} />
+                <span className="min-w-0 flex-1 leading-tight">
+                  <b className="block truncate text-[10px] font-semibold text-white">{titulo}</b>
+                  <span className="block text-[8.5px] text-white/45">{detalle}</span>
+                </span>
+              </Tarjeta>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2.5 flex items-center rounded-full border border-white/10 bg-black/25 py-1 pr-1 pl-3 text-[9.5px] text-white/40">
+          Preguntá lo que necesites
+          <span className="ml-auto grid size-5 place-items-center rounded-full text-white" style={{ background: DEGRADADO }}>
+            <Trazo icono="enviar" className="size-3" />
+          </span>
         </p>
       </div>
     </Marco>
