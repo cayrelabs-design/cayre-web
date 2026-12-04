@@ -20,6 +20,16 @@ import { SISTEMAS, type Producto } from '@/content/productos';
 export function PaginaSistema({ p }: { p: Producto }) {
   const otros = SISTEMAS.filter((s) => s.slug !== p.slug);
   const [grande, chica] = VITRINA_DE_PLATAFORMA[p.slug] ?? ['gestion', 'tablero'];
+  // Las preguntas, también en el formato que Google lee para mostrarlas en el buscador.
+  const preguntasParaGoogle = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: p.preguntas.map((q) => ({
+      '@type': 'Question',
+      name: q.p,
+      acceptedAnswer: { '@type': 'Answer', text: q.r },
+    })),
+  };
 
   return (
     <>
@@ -143,6 +153,10 @@ export function PaginaSistema({ p }: { p: Producto }) {
               ))}
             </div>
           </div>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(preguntasParaGoogle).replace(/</g, '\\u003c') }}
+          />
         </section>
 
         {/* ── Las otras plataformas ── */}

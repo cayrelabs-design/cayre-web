@@ -21,7 +21,7 @@
 // null no se muestra en ningún lado, y el único camino es el formulario.
 //
 // Formato internacional, sin "+" ni espacios ni guiones: 5491122334455.
-const whatsappNumero: string | null = '5491178144838';
+export const whatsappNumero: string | null = '5491178144838';
 // Cómo se lee en pantalla. Si queda null se muestra el número tal cual.
 const whatsappComoSeLee: string | null = '11 7814-4838';
 

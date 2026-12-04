@@ -105,6 +105,7 @@ export function FormularioConsulta({ asunto: asuntoDeLaPagina = '' }: { asunto?:
             className={estiloCampo}
           />
         </Campo>
+        <p className="-mt-3 text-chico text-texto-3 sm:col-span-2">Con uno de los dos alcanza.</p>
       </div>
 
       <Campo etiqueta="Qué querés resolver" nombre="mensaje" error={error('mensaje')}>

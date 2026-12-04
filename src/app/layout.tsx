@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     template: '%s · Valtus',
   },
   // Es lo que muestra Google debajo del título y lo que aparece al pegar el
-  // enlace en WhatsApp: dice lo mismo que la portada.
+  // enlace en WhatsApp. Hasta 160 caracteres: lo que pasa de ahí, Google lo corta.
   description:
-    'Consultora digital. Estudiamos cómo funciona tu negocio y construimos lo que necesita para vender más y trabajar mejor: e-commerce, sistemas de gestión, CRM con inteligencia artificial, marketing digital y dashboards.',
+    'Hacemos crecer tu empresa con tecnología: tienda online, sistema de gestión, CRM con inteligencia artificial, marketing digital y dashboards. En Argentina.',
   openGraph: {
     type: 'website',
     locale: 'es_AR',
