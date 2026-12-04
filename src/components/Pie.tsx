@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Logotipo } from '@/components/logo';
-import { contacto } from '@/content/landing';
+import { contacto, redes } from '@/content/landing';
 import { capacidades, plataformas, portada, servicios } from '@/content/sitio';
 
 /**
@@ -29,7 +29,19 @@ export function Pie() {
             <a href={`mailto:${contacto.email}`} className="mt-4 block text-texto hover:text-marca-2">
               {contacto.email}
             </a>
+            {contacto.whatsappLink && (
+              <a href={contacto.whatsappLink} target="_blank" rel="noopener noreferrer" className="mt-1 block text-texto hover:text-marca-2">
+                WhatsApp {contacto.whatsappVisible}
+              </a>
+            )}
             <p className="mt-1">{contacto.ubicacion}</p>
+            <p className="mt-4 flex gap-5">
+              {redes.map((red) => (
+                <a key={red.nombre} href={red.url} target="_blank" rel="noopener noreferrer" className="text-texto-2 hover:text-texto">
+                  {red.nombre}
+                </a>
+              ))}
+            </p>
           </div>
 
           <nav aria-label="Servicios" className="flex flex-col">

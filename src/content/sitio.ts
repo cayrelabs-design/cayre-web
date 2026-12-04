@@ -44,7 +44,7 @@ export const servicios: { etiqueta: string; titulo: string; orden: string[]; gan
     'estudio-de-la-operacion',
   ],
   gancho: {
-    'e-commerce': 'Tu tienda propia, hecha a medida. La primera versión, en 7 días.',
+    'e-commerce': 'Tu tienda propia, funcionando en 7 días. Sin comisión por venta.',
     'sistemas-de-gestion': 'Stock, ventas, caja y facturación en un solo lugar.',
     'crm-ia': 'Agentes de inteligencia artificial que atienden y venden a toda hora.',
     'marketing-digital': 'Campañas que se miden en ventas, no en clics.',
@@ -72,6 +72,12 @@ export type Capacidad = {
   boton?: string;
   /** Trabajos nuestros que están funcionando y se pueden abrir. */
   enProduccion?: { titulo: string; lista: TrabajoReal[] };
+  /** El mensaje que ya viene escrito al tocar WhatsApp desde su página. */
+  whatsapp?: string;
+  /** Cómo se hace ESTE servicio, paso a paso. Si falta, va el método general. */
+  pasos?: { titulo: string; lista: { nombre: string; texto: string }[] };
+  /** Lo que se pregunta antes de contratar, con la respuesta que cierra la duda. */
+  preguntas?: { pregunta: string; respuesta: string }[];
 };
 
 /**
@@ -139,23 +145,80 @@ export const capacidades: {
       slug: 'e-commerce',
       nombre: 'E-commerce',
       resumen:
-        'Tienda online propia y a medida, con la primera versión en 7 días: venta al público y mayorista, MercadoPago, MODO, factura automática, estadísticas y SEO. Sin comisión por venta.',
+        'Tu tienda online propia funcionando en 7 días. Venta al público y mayorista, MercadoPago, MODO, cuotas, envíos, SEO y estadísticas. Sin comisión por venta.',
       tituloSeo: 'Tienda online a medida en 7 días',
       boton: 'Quiero mi tienda',
       titular: 'Vendé online al público y a tus mayoristas, desde un solo sistema.',
       texto:
-        'Hacemos tu tienda propia, a medida de cómo vendés, y en 7 días de desarrollo te entregamos la primera versión. Tus clientes pagan con MercadoPago o MODO, la factura sale sola y cada pedido entra a tu gestión con el stock ya descontado. Incluye las estadísticas de visitas y el trabajo de posicionamiento en Google. No cobramos comisión por venta: pagás el desarrollo y un mantenimiento mensual.',
+        'Tu tienda propia, hecha a medida de cómo vendés. Nos pasás tus productos y en 7 días está funcionando: cobra con MercadoPago y MODO, factura sola y cada pedido entra a tu gestión con el stock ya descontado. Trae todo para vender más: cuotas, cupones, carritos abandonados y email marketing. Y lo que vendés es tuyo: no cobramos comisión por venta.',
+      // Los cuatro primeros son los que se ven en la portada.
       entregables: [
-        'Tienda propia a medida, con la primera versión en 7 días',
-        'Portal mayorista con cuenta corriente y seguimiento del pedido',
-        'Cobro con MercadoPago y MODO, y factura automática por ARCA',
-        'Sin comisión por venta: pagás el desarrollo y un mantenimiento mensual',
-        'Estadísticas de visitas y tráfico, y posicionamiento en Google (SEO)',
+        'Tu tienda propia funcionando en 7 días',
+        'Venta al público y portal mayorista con cuenta corriente',
+        'MercadoPago, MODO, cuotas y promociones bancarias, con factura automática por ARCA',
+        'Sin comisión por venta: lo que vendés es tuyo',
+        'Envíos con Correo Argentino, EnvíoPack, Jipink y otros',
+        'Cupones, carritos abandonados, newsletter y email marketing',
+        'Posicionamiento en Google trabajado todos los meses',
+        'Panel propio con tus visitas y de dónde llega cada cliente',
         'Stock y precios conectados a tu sistema de gestión',
+        'Alojamiento y soporte incluidos en el mantenimiento mensual',
+      ],
+      whatsapp: 'Hola Valtus, quiero mi tienda online.',
+      pasos: {
+        titulo: 'Nos pasás tus productos. En 7 días, tu tienda funciona.',
+        lista: [
+          { nombre: 'Nos pasás el material', texto: 'El listado de tus productos y sus fotos. Con eso alcanza: ahí empiezan a correr los 7 días.' },
+          { nombre: 'La construimos', texto: 'A medida de cómo vendés: catálogo, medios de pago, envíos y tu portal mayorista.' },
+          { nombre: 'Día 7: funciona', texto: 'Recibís tu tienda lista para navegar, comprar y cobrar.' },
+          { nombre: 'La ajustamos con vos', texto: 'La revisás y hacemos los cambios que quieras.' },
+          { nombre: 'Sale a vender y crece', texto: 'Queda publicada, con alojamiento y soporte. Y todos los meses trabajamos tu posición en Google.' },
+        ],
+      },
+      preguntas: [
+        {
+          pregunta: '¿En cuánto tiempo tengo mi tienda?',
+          respuesta:
+            'En 7 días. Corren desde que nos pasás el listado y las fotos de tus productos, y al terminar tenés la tienda funcionando: se puede navegar, comprar y cobrar. La revisás, hacemos los cambios que quieras y sale a vender.',
+        },
+        {
+          pregunta: '¿Qué necesito para empezar?',
+          respuesta: 'El listado de tus productos y sus fotos. Nada más. Del resto nos ocupamos nosotros.',
+        },
+        {
+          pregunta: '¿Me cobran comisión por cada venta?',
+          respuesta:
+            'No. Pagás el desarrollo y un mantenimiento mensual. Vendas lo que vendas, no nos quedamos con un porcentaje: lo que vendés es tuyo.',
+        },
+        {
+          pregunta: '¿Qué incluye el mantenimiento mensual?',
+          respuesta:
+            'El alojamiento de la tienda y el soporte: si necesitás algo, nos escribís y lo resolvemos. Además, todos los meses trabajamos tu posicionamiento en Google y tenés tu panel con las visitas y de dónde llega cada cliente.',
+        },
+        {
+          pregunta: '¿De quién son el dominio y los datos?',
+          respuesta:
+            'Tuyos. El dominio es tuyo, y tus clientes, tus pedidos y tus productos también. La tienda corre sobre nuestra plataforma: por eso la tenés en 7 días y la mantenemos nosotros, sin que te ocupes de nada técnico.',
+        },
+        {
+          pregunta: '¿Cómo cobro y cómo envío?',
+          respuesta:
+            'Cobrás con MercadoPago y MODO, con cuotas y promociones bancarias, y la factura sale sola por ARCA. Los envíos se conectan con Correo Argentino, EnvíoPack, Jipink y otros operadores.',
+        },
+        {
+          pregunta: '¿Puedo venderles a mis mayoristas desde la misma tienda?',
+          respuesta:
+            'Sí. Tus mayoristas entran con su cuenta, ven sus precios, compran contra su cuenta corriente y siguen su pedido. Todo sobre el mismo catálogo y el mismo stock que la venta al público.',
+        },
+        {
+          pregunta: '¿Qué trae para vender más?',
+          respuesta:
+            'Cupones de descuento, recuperación de carritos abandonados, newsletter y email marketing, cuotas y promociones bancarias. Y si necesitás algo que no está, lo desarrollamos.',
+        },
       ],
       plataforma: 'valtus360',
       enProduccion: {
-        titulo: 'Una tienda nuestra, vendiendo hoy.',
+        titulo: 'Tiendas nuestras, vendiendo hoy.',
         lista: [
           {
             cliente: 'Porcenot',
@@ -167,6 +230,20 @@ export const capacidades: {
               'Calculadora: el cliente pone las medidas de su pared y sabe cuántas placas necesita y cuánto sale',
               'Venta al público y acceso para mayoristas en la misma tienda',
               'Asistente de compra: con cuatro o cinco preguntas muestra qué sirve para cada ambiente',
+              'Más de 300 productos publicados',
+            ],
+          },
+          {
+            cliente: 'Ibérico',
+            rubro: 'Distribuidora mayorista de alimentos',
+            direccion: 'distribuidoraiberico.com.ar',
+            url: 'https://www.distribuidoraiberico.com.ar',
+            foto: '/casos/iberico-tienda.webp',
+            rasgos: [
+              'Tienda solo para mayoristas: los precios se ven al ingresar con la cuenta',
+              'Cuenta corriente, y pago en efectivo, transferencia o cheque',
+              'Pedido por código: el cliente pega su lista y va directo al carrito',
+              '341 artículos en diez rubros',
             ],
           },
         ],

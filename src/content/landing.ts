@@ -21,9 +21,9 @@
 // null no se muestra en ningún lado, y el único camino es el formulario.
 //
 // Formato internacional, sin "+" ni espacios ni guiones: 5491122334455.
-const whatsappNumero: string | null = null;
+const whatsappNumero: string | null = '5491178144838';
 // Cómo se lee en pantalla. Si queda null se muestra el número tal cual.
-const whatsappComoSeLee: string | null = null;
+const whatsappComoSeLee: string | null = '11 7814-4838';
 
 export const contacto = {
   email: 'hola@valtus.com.ar',
@@ -33,6 +33,16 @@ export const contacto = {
     : null,
   ubicacion: 'Buenos Aires, Argentina',
 };
+
+/** El enlace de WhatsApp con un mensaje ya escrito (cada servicio tiene el suyo). */
+export const whatsappCon = (mensaje: string) =>
+  whatsappNumero ? `https://wa.me/${whatsappNumero}?text=${encodeURIComponent(mensaje)}` : null;
+
+// Las redes de Valtus. Se enlazan desde el pie.
+export const redes = [
+  { nombre: 'Instagram', url: 'https://www.instagram.com/valtus.lab/' },
+  { nombre: 'LinkedIn', url: 'https://www.linkedin.com/company/valtus/' },
+];
 
 // Las empresas autorizadas, en el orden de la franja de logos.
 export const clientes = ['Porcenot', 'Bodysculpt', 'Ibérico Mayorista', 'Shato', 'Tussy', 'Grupo Marquez'];

@@ -6,6 +6,7 @@ import { Icono } from '@/components/Icono';
 import { Pie } from '@/components/Pie';
 import { Revelador } from '@/components/Revelador';
 import { VitrinaAncha, VITRINA_DE_SERVICIO } from '@/components/Vitrina';
+import { contacto, whatsappCon } from '@/content/landing';
 import { capacidades, metodo, plataformas, servicios, type Capacidad } from '@/content/sitio';
 
 /**
@@ -28,6 +29,18 @@ export function PaginaCapacidad({ c }: { c: Capacidad }) {
     .map((slug) => capacidades.lista.find((x) => x.slug === slug))
     .filter((x) => x !== undefined);
   const boton = c.boton ?? 'Hablemos de tu operación';
+  const whatsapp = c.whatsapp ? whatsappCon(c.whatsapp) : contacto.whatsappLink;
+  const pasos = c.pasos ?? { titulo: metodo.titulo, lista: metodo.pasos };
+  // Las preguntas, también en el formato que Google lee para mostrarlas en el buscador.
+  const preguntasParaGoogle = c.preguntas && {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: c.preguntas.map((p) => ({
+      '@type': 'Question',
+      name: p.pregunta,
+      acceptedAnswer: { '@type': 'Answer', text: p.respuesta },
+    })),
+  };
 
   return (
     <>
@@ -56,6 +69,12 @@ export function PaginaCapacidad({ c }: { c: Capacidad }) {
                   {boton}
                   <Icono nombre="flecha" className="size-4" />
                 </a>
+                {whatsapp && (
+                  <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="boton boton-secundario">
+                    <Icono nombre="whatsapp" className="size-[1.125rem]" />
+                    Escribinos por WhatsApp
+                  </a>
+                )}
               </div>
             </div>
 
@@ -161,10 +180,10 @@ export function PaginaCapacidad({ c }: { c: Capacidad }) {
           <div className="contenedor">
             <div className="cabeza-seccion" data-revelar>
               <p className="rotulo">Cómo trabajamos</p>
-              <h2 className="titular-2 max-w-[24ch]">{metodo.titulo}</h2>
+              <h2 className="titular-2 max-w-[24ch]">{pasos.titulo}</h2>
             </div>
             <ol className="mt-14 grid gap-y-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-5">
-              {metodo.pasos.map((paso, i) => (
+              {pasos.lista.map((paso, i) => (
                 <li key={paso.nombre} data-revelar className="relative border-t border-texto/20 pt-6 pr-7">
                   <span className="absolute -top-[5px] left-0 size-[9px] bg-marca-2" aria-hidden />
                   <span className="rotulo">{String(i + 1).padStart(2, '0')}</span>
@@ -175,6 +194,47 @@ export function PaginaCapacidad({ c }: { c: Capacidad }) {
             </ol>
           </div>
         </section>
+
+        {/* ── Preguntas frecuentes ── */}
+        {c.preguntas && (
+          <section className="clara pt-20 lg:pt-28">
+            <div className="contenedor">
+              <div className="cabeza-seccion" data-revelar>
+                <p className="rotulo">Preguntas frecuentes</p>
+                <h2 className="titular-2 max-w-[18ch]">Lo que nos preguntan antes de empezar.</h2>
+              </div>
+              <div className="mt-12 border-b border-texto/15 lg:mt-16 lg:ml-[20.75rem]" data-revelar>
+                {c.preguntas.map((p) => (
+                  <details key={p.pregunta} className="pregunta">
+                    <summary>
+                      <span>{p.pregunta}</span>
+                      <span className="pregunta-signo" aria-hidden />
+                    </summary>
+                    <p>{p.respuesta}</p>
+                  </details>
+                ))}
+              </div>
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row lg:ml-[20.75rem]" data-revelar>
+                <a href="#contacto" className="boton boton-primario">
+                  {boton}
+                  <Icono nombre="flecha" className="size-4" />
+                </a>
+                {whatsapp && (
+                  <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="boton boton-secundario">
+                    <Icono nombre="whatsapp" className="size-[1.125rem]" />
+                    Tengo otra pregunta
+                  </a>
+                )}
+              </div>
+            </div>
+            {preguntasParaGoogle && (
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(preguntasParaGoogle).replace(/</g, '\\u003c') }}
+              />
+            )}
+          </section>
+        )}
 
         {/* ── Las otras capacidades ── */}
         <section className="clara py-16 lg:py-20">
@@ -201,7 +261,7 @@ export function PaginaCapacidad({ c }: { c: Capacidad }) {
 
         <Cierre asunto={c.nombre} />
       </main>
-      <BotonFijo texto={boton} />
+      <BotonFijo texto={boton} whatsapp={whatsapp} />
       <Pie />
     </>
   );
