@@ -145,7 +145,7 @@ export const capacidades: {
       texto:
         'Un solo sistema para vender, comprar, facturar y cobrar, con todos tus canales sobre el mismo stock. Lo armamos nosotros, pasamos tu historial y te lo dejamos funcionando. Sin límite de usuarios.',
       entregables: [
-        'Todos tus canales sobre el mismo stock: local, tienda online, mayoristas, Mercado Libre y Tiendanube',
+        'Todos tus canales sobre el mismo stock: local, tienda online, mayoristas y Mercado Libre',
         'Stock con ubicaciones, varios depósitos y aviso de reposición',
         'Compras, recepción y cuentas corrientes de proveedores',
         'Punto de venta con caja, turnos y arqueo',
@@ -168,7 +168,7 @@ export const capacidades: {
         'Tesorería',
         'Facturación por ARCA',
         'Mercado Libre',
-        'Tiendanube',
+        'Tienda online',
         'MercadoPago',
         'Cuentas corrientes',
         'Inteligencia artificial',
@@ -193,15 +193,18 @@ export const capacidades: {
       // tengamos lo desarrollamos"). Qué está construido y qué no, función por
       // función, está en ValtusERP/reports/Valtus360_producto_2026-12.md.
       // Ocho tramos como máximo: es lo que contemplan las reglas del recorrido.
+      // No se nombra a ninguna empresa que compita con un servicio nuestro
+      // (pedido de Leo, 4/12/2026): ni otros sistemas de gestión ni otras
+      // plataformas de tiendas. Mercado Libre y MercadoPago sí: son canales.
       recorrido: {
         titulo: 'Un sistema. Todas las áreas de tu empresa.',
         lista: [
           {
             nombre: 'Vendés en todos lados, con un solo stock',
             texto:
-              'Local, tienda online, mayoristas, Mercado Libre y Tiendanube venden sobre el mismo stock. Lo que se vendió en un canal no se vuelve a vender en otro.',
+              'Local, tienda online, mayoristas y Mercado Libre venden sobre el mismo stock. Lo que se vendió en un canal no se vuelve a vender en otro.',
             puntos: [
-              'Mercado Libre y Tiendanube: los pedidos entran solos',
+              'Mercado Libre y tu tienda online: los pedidos entran solos',
               'Precios y stock al día en todos los canales',
               'Listas de precios por canal y por cliente',
             ],
@@ -319,9 +322,9 @@ export const capacidades: {
             'Nosotros. La puesta en marcha incluye el relevamiento, la carga de tus datos, la capacitación de cada puesto y el acompañamiento del primer mes. No hay cursos ni horas que se cobren aparte.',
         },
         {
-          pregunta: '¿Se conecta con Mercado Libre y Tiendanube?',
+          pregunta: '¿Se conecta con Mercado Libre y con mi tienda online?',
           respuesta:
-            'Sí. Los pedidos entran solos, el stock y los precios se actualizan en todos los canales y la factura sale automática. Y si querés tu tienda propia, también la hacemos nosotros.',
+            'Sí. Los pedidos entran solos, el stock y los precios se actualizan en todos los canales y la factura sale automática. Si ya tenés tienda online, la conectamos; y si querés una propia, la hacemos nosotros.',
         },
         {
           pregunta: '¿Y mi contador?',

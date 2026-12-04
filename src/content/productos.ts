@@ -91,7 +91,7 @@ export const PRODUCTOS: Producto[] = [
       'Preparación guiada: el sistema dice qué tomar y de dónde, en orden de recorrido',
       'App Android con lector de código de barras, sin teclear',
       'Varios depósitos, con transferencias entre ellos',
-      'Pedidos de Tienda Nube que entran solos, con reserva de stock',
+      'Pedidos de tu tienda online que entran solos, con reserva de stock',
       'Punto de venta en cada local, con caja, turnos y arqueo',
       'Cambios y devoluciones escaneando el ticket',
       'Portal mayorista con cuenta corriente y atraso por tramo',
@@ -109,7 +109,7 @@ export const PRODUCTOS: Producto[] = [
     recorrido: [
       {
         titulo: 'Entra el pedido',
-        texto: 'De Tienda Nube, del local o del mayorista, y reserva su stock.',
+        texto: 'De la tienda online, del local o del mayorista, y reserva su stock.',
       },
       {
         titulo: 'Se prepara',
@@ -135,8 +135,8 @@ export const PRODUCTOS: Producto[] = [
     ],
     preguntas: [
       {
-        p: 'Ya tengo Tienda Nube, ¿para qué otro sistema?',
-        r: 'Tienda Nube sabe lo que vendiste online. No sabe lo que vendiste en el local ni al mayorista, ni en qué estante está cada producto. Valtus360 junta todo y mantiene un solo stock.',
+        p: 'Ya tengo tienda online, ¿para qué otro sistema?',
+        r: 'Tu tienda sabe lo que vendiste online. No sabe lo que vendiste en el local ni al mayorista, ni en qué estante está cada producto. Valtus360 junta todo y mantiene un solo stock.',
       },
       {
         p: '¿Mis empleados lo van a poder usar?',

@@ -756,8 +756,8 @@ export function GestionCanales() {
     [AMBAR, 'ventas', 'Mercado Libre', 52],
     [CELESTE, 'tienda', 'Tienda online', 41],
     [VERDE, 'caja', 'Local Centro', 33],
-    [AZUL, 'clientes', 'Mayoristas', 14],
-    [HIELO, 'ventas', 'Tiendanube', 8],
+    [AZUL, 'camion', 'Mayoristas', 14],
+    [HIELO, 'clientes', 'WhatsApp', 8],
   ];
   return (
     <Marco titulo="Ventas · Canales">
