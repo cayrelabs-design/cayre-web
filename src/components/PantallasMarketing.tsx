@@ -23,7 +23,7 @@ import {
  * tarjetas, fichas, pastillas), pero acá el protagonista es la plata: lo que
  * se invirtió, lo que se vendió y lo que quedó. A propósito no hay dos armadas
  * igual: una cascada, un embudo, dos barras que se comparan, un catálogo con
- * fotos, tres piezas en prueba, una línea de tiempo, una barra partida y un
+ * fotos, tres anuncios en prueba, una línea de tiempo, una barra partida y un
  * buscador.
  *
  * Los datos son de ejemplo y continúan los de la pantalla grande de la
@@ -271,15 +271,15 @@ export function MktCatalogo() {
   );
 }
 
-/** Las piezas en prueba: gana la que vende, no la que más gusta. */
+/** Los anuncios en prueba: gana el que vende, no el que más gusta. */
 export function MktCreativos() {
   const piezas: [string, string, string, string, string][] = [
-    ['ambiente', 'Video', '$ 2.980', 'Ganadora', VERDE],
+    ['ambiente', 'Video', '$ 2.980', 'Ganador', VERDE],
     ['sofa', 'Foto', '$ 3.900', 'Sigue', CELESTE],
     ['butaca', 'Carrusel', '$ 6.200', 'Se apaga', CORAL],
   ];
   return (
-    <Marco titulo="Anuncios · Piezas en prueba">
+    <Marco titulo="Anuncios · En prueba">
       <div className="p-3">
         <div className="flex items-center justify-between">
           <p className="text-[12.5px] font-semibold text-white">Campaña Invierno</p>
@@ -308,7 +308,7 @@ export function MktCreativos() {
         <p className="mt-2.5 flex justify-between text-[8.5px] text-white/50">
           <span>Hacia dónde va la inversión</span>
           <span>
-            <b className="text-white">70 %</b> a la ganadora
+            <b className="text-white">70 %</b> al ganador
           </span>
         </p>
         <Tramos
@@ -319,7 +319,7 @@ export function MktCreativos() {
           ]}
         />
         <Nota>
-          El lunes entran <b className="text-white">piezas nuevas</b> a competir con la ganadora
+          Se decide con <b className="text-white">ventas</b>, no con «me gusta»
         </Nota>
       </div>
     </Marco>

@@ -335,7 +335,7 @@ export const PRODUCTOS: Producto[] = [
     // de marketing", y el que lee la propuesta también mira la web.
     rubro: 'Marketing medido en ventas',
     quien: 'Para el que ya tiene algo bueno para vender y necesita que se note',
-    resumen: 'Campañas, contenido y marca, medidos contra tu facturación.',
+    resumen: 'Publicidad y redes, medidas contra tu facturación.',
     titular: 'El sistema ordena la operación. El marketing la llena de ventas.',
     bajada:
       'Campañas en Meta y Google con un plan detrás, no publicaciones sueltas a ver qué pasa. Y un panel que cruza lo invertido con lo facturado y con el margen, no con los clics.',
@@ -347,10 +347,10 @@ export const PRODUCTOS: Producto[] = [
       'Medición contra la venta real: lo invertido, lo vendido y lo que te quedó',
       'Tus ventas reales vuelven a Meta y a Google, también las del local y las de WhatsApp',
       'Anuncios al día con tu stock y tu margen: lo agotado se pausa solo',
-      'Piezas nuevas todos los meses, puestas a prueba',
+      'Anuncios puestos a prueba: la inversión va al que vende',
       'Campañas a tu propia base por WhatsApp y correo, para que vuelvan a comprar',
       'Revisión de la tienda: si entra gente y no compra, el problema puede ser la tienda',
-      'Contenido, identidad y redes con una sola voz',
+      'Tus redes, con la misma voz que tus anuncios',
     ],
     incluye: [
       'Se contrata con o sin sistema',

@@ -793,7 +793,7 @@ export const capacidades: {
         'Publicidad en Meta, Google y Mercado Libre medida contra lo que facturaste y lo que te quedó, no contra los clics.',
       titular: 'Marketing que se mide contra lo que facturás.',
       texto:
-        'Antes de invertir un peso revisamos tu tienda. Después hacemos las campañas y las piezas, y conectamos tus ventas reales con Meta y Google. Vos ves cuánto pusiste, cuánto vendiste y cuánto te quedó.',
+        'Una agencia ve tus anuncios. Nosotros vemos también tus ventas, tu stock y tu margen, porque hacemos tu sistema y tu tienda. Por eso medimos contra lo que facturaste y lo que te quedó, y no contra los clics.',
       // Los cuatro primeros son los que se ven en la portada.
       entregables: [
         'Campañas en Meta, Google, Mercado Libre y TikTok',
@@ -802,10 +802,10 @@ export const capacidades: {
         'Las cuentas publicitarias, a tu nombre',
         'Tus ventas reales conectadas con Meta y Google, también las del local y las de WhatsApp',
         'Anuncios al día con tu stock y tu margen',
-        'Piezas nuevas todos los meses, puestas a prueba',
+        'Anuncios puestos a prueba: la inversión va al que vende',
         'Campañas a tu propia base por WhatsApp y correo, para que vuelvan a comprar',
         'Posicionamiento en Google, en el mapa y en las respuestas de inteligencia artificial',
-        'Contenido y redes con una sola voz',
+        'Tus redes, con la misma voz que tus anuncios',
         'Plan mensual por escrito',
       ],
       tituloSeo: 'Marketing digital medido en ventas: Meta, Google y Mercado Libre',
@@ -817,11 +817,12 @@ export const capacidades: {
         'Instagram',
         'Mercado Libre',
         'TikTok',
+        'Ventas, no clics',
         'Medido contra tu facturación',
         'Tu margen a la vista',
         'La venta vuelve a las plataformas',
         'Anuncios al día con tu stock',
-        'Piezas a prueba',
+        'Anuncios a prueba',
         'WhatsApp y correo',
         'Clientes que vuelven',
         'El mapa de Google',
@@ -829,10 +830,12 @@ export const capacidades: {
         'Las cuentas son tuyas',
         'Plan por escrito',
       ],
-      // Condiciones de la oferta, no resultados. Pendientes del visto bueno de
-      // Leo (ValtusERP/reports/ValtusMKT_producto_2026-12.md, sección 9).
-      // Cómo se cobra NO se publica: tampoco "no cobramos un porcentaje de tu
-      // inversión", que es una forma de decirlo.
+      // Condiciones de la oferta, no resultados. Aprobadas por Leo el 7/12/2026
+      // (ValtusERP/reports/ValtusMKT_producto_2026-12.md, sección 10).
+      // NO se publica (Leo, 7/12/2026): cómo se cobra, la permanencia ni un
+      // mínimo de inversión; es letra chica que se habla con cada cliente.
+      // Tampoco se promete producir contenido (fotos, videos, piezas): si un
+      // cliente lo pide, se terceriza. Redes sí.
       cifras: [
         { numero: '1', unidad: 'tablero', rotulo: 'Lo invertido, lo vendido y lo que te quedó, al día. Sin esperar el informe de fin de mes.' },
         { numero: '100', unidad: '%', rotulo: 'Tuyo. Las cuentas publicitarias, los públicos y los datos quedan a tu nombre.' },
@@ -868,7 +871,7 @@ export const capacidades: {
           {
             nombre: 'Meta y Google aprenden de tus ventas',
             texto:
-              'Conectamos tus ventas reales con las plataformas: las de la tienda, las de WhatsApp y las del local. Así aprenden a mostrarle tu anuncio a la gente que compra, no a la que solo mira.',
+              'La medición de siempre solo ve las ventas de la web, y no todas. Nosotros conectamos tus ventas reales: las de la tienda, las de WhatsApp y las del local. Así las plataformas aprenden a mostrarle tu anuncio a la gente que compra, no a la que solo mira.',
             puntos: [
               'También las ventas del local y las de WhatsApp',
               'Cada venta, con su importe',
@@ -879,7 +882,7 @@ export const capacidades: {
           {
             nombre: 'Se anuncia lo que hay y lo que deja',
             texto:
-              'Los anuncios siguen a tu stock y a tu margen. Lo que se agota se pausa solo, y la inversión va a los productos que más te dejan.',
+              'Una agencia no sabe qué te queda en el depósito ni cuánto te deja cada producto. Nosotros sí: lo que se agota se pausa solo, y la inversión va a lo que más te deja.',
             puntos: [
               'Sin stock, el anuncio se pausa solo',
               'Vuelve a salir cuando reponés',
@@ -888,20 +891,20 @@ export const capacidades: {
             pantalla: 'mktCatalogo',
           },
           {
-            nombre: 'Gana la pieza que vende',
+            nombre: 'Gana el anuncio que vende',
             texto:
-              'No discutimos qué anuncio gusta más. Probamos fotos, videos y textos distintos, y la inversión va a la pieza que consigue ventas más baratas.',
+              'No discutimos qué anuncio gusta más ni cuál junta más «me gusta». Ponemos varios a competir, y la inversión va al que consigue ventas más baratas.',
             puntos: [
-              'Piezas nuevas todos los meses',
-              'Fotos, videos y carruseles, a prueba',
-              'La que no vende se apaga',
+              'Varios anuncios compitiendo a la vez',
+              'Se decide con ventas, no con «me gusta»',
+              'El que no vende se apaga',
             ],
             pantalla: 'mktCreativos',
           },
           {
             nombre: 'Nadie espera una respuesta',
             texto:
-              'El que escribe por un anuncio a las diez de la noche recibe respuesta en el momento. Con nuestro agente de inteligencia artificial, esa consulta se convierte en una venta cobrada.',
+              'Un anuncio que trae una consulta y nadie la contesta es plata perdida. Con nuestro agente de inteligencia artificial, el que escribe a las diez de la noche recibe respuesta en el momento y puede pagar ahí mismo.',
             puntos: [
               'Respuesta al momento, a toda hora',
               'El pedido y el cobro, adentro del chat',
@@ -912,7 +915,7 @@ export const capacidades: {
           {
             nombre: 'Tus clientes vuelven a comprar',
             texto:
-              'El cliente más barato es el que ya te compró. Le escribimos por WhatsApp y por correo en el momento justo, y ves cuánto vendiste sin pagar un anuncio.',
+              'El cliente más barato es el que ya te compró. Lo habitual es mandarle un correo; nosotros también le escribimos por WhatsApp, en el momento justo. Y ves cuánto vendiste sin pagar un anuncio.',
             puntos: [
               'Al que hace tiempo no compra',
               'Al que dejó el carrito sin terminar',
@@ -923,7 +926,7 @@ export const capacidades: {
           {
             nombre: 'Te encuentran cuando te buscan',
             texto:
-              'Trabajamos tu sitio, tu ficha de Google y tu contenido para que aparezcas cuando buscan lo que vendés: en los resultados, en el mapa y en las respuestas de la inteligencia artificial.',
+              'Trabajamos tu sitio y tu ficha de Google para que aparezcas cuando buscan lo que vendés: en los resultados, en el mapa y en las respuestas de la inteligencia artificial.',
             puntos: [
               'Posicionamiento en Google, todos los meses',
               'Tu local en el mapa, con reseñas y horarios',
@@ -940,7 +943,7 @@ export const capacidades: {
           { nombre: 'El diagnóstico', texto: 'Miramos tu tienda, tus números y tus cuentas publicitarias. Te decimos qué hay que arreglar antes de invertir.' },
           { nombre: 'La medición', texto: 'Conectamos tus ventas con Meta y Google y armamos tu tablero. Desde el primer día se mide contra tu facturación.' },
           { nombre: 'El plan', texto: 'Por escrito: qué se va a hacer este mes, con cuánta inversión y qué vamos a medir.' },
-          { nombre: 'Las campañas', texto: 'Salen los anuncios y las piezas, y empiezan las pruebas. Lo que no vende se apaga.' },
+          { nombre: 'Las campañas', texto: 'Salen los anuncios y empiezan las pruebas. Lo que no vende se apaga.' },
           { nombre: 'La revisión', texto: 'Todos los meses nos sentamos con vos, con los números contra tu facturación, y armamos el plan siguiente.' },
         ],
       },
@@ -948,7 +951,7 @@ export const capacidades: {
         {
           pregunta: '¿En qué se diferencian de una agencia de marketing?',
           respuesta:
-            'En contra de qué se mide. Lo habitual es un informe con clics, alcance y «me gusta». Nosotros medimos contra lo que facturaste y lo que te quedó, y además trabajamos lo que hace que un anuncio venda: tu tienda, tu stock y la respuesta al cliente.',
+            'Una agencia ve tus anuncios y te manda un informe con clics, alcance y «me gusta». Nosotros vemos también tus ventas, tu stock y tu margen, porque hacemos tu sistema, tu tienda y tu atención. Por eso podemos medir contra lo que te quedó, pausar lo que no tiene stock y contestarle en el momento al que escribe.',
         },
         {
           pregunta: '¿Necesito tener un sistema de ustedes?',
@@ -963,12 +966,12 @@ export const capacidades: {
         {
           pregunta: '¿De quién son las cuentas publicitarias?',
           respuesta:
-            'Tuyas. Las cuentas, los públicos y el historial quedan a tu nombre desde el primer día. Si ya las tenés, trabajamos sobre las tuyas.',
+            'Tuyas. Las cuentas, los públicos y el historial quedan a tu nombre desde el primer día, y los podés ver cuando quieras. Si ya las tenés, trabajamos sobre las tuyas.',
         },
         {
           pregunta: '¿Cuánto tengo que invertir en publicidad?',
           respuesta:
-            'Lo definimos con vos en el diagnóstico, según tu margen y lo que querés lograr. Y si con ese presupuesto no vale la pena, te lo decimos antes de empezar.',
+            'Lo definimos con vos en el diagnóstico, según tu margen y lo que querés lograr. Antes de empezar sabés cuánto vas a invertir y en qué.',
         },
         {
           pregunta: '¿En cuánto tiempo se ven resultados?',
@@ -981,14 +984,14 @@ export const capacidades: {
             'Puede ser que no entre gente o puede ser la tienda. Lo miramos antes de proponerte invertir: traer visitas a una tienda que no convierte es plata tirada.',
         },
         {
-          pregunta: '¿Las fotos y los videos de los anuncios los hacen ustedes?',
+          pregunta: 'Ya hago publicidad y no sé si funciona. ¿Qué hago?',
           respuesta:
-            'Armamos las piezas: diseño, edición de video y textos, con tu material o con el que haga falta producir. Si se necesitan fotos o videos nuevos de tus productos, lo coordinamos con vos.',
+            'Empezamos por ahí. En el diagnóstico revisamos tus cuentas publicitarias y tus números, y te mostramos qué vendió de verdad cada peso que invertiste. Con eso a la vista, decidís.',
         },
         {
           pregunta: '¿También manejan las redes?',
           respuesta:
-            'Sí. Armamos el calendario de contenido con la misma voz que tus anuncios, para que tu marca diga lo mismo en todos lados.',
+            'Sí. Llevamos tus redes con la misma voz que tus anuncios, para que tu marca diga lo mismo en todos lados.',
         },
         {
           pregunta: '¿Hacen publicidad en Mercado Libre?',
@@ -999,11 +1002,6 @@ export const capacidades: {
           pregunta: '¿Cada cuánto veo los resultados?',
           respuesta:
             'Cuando quieras: el tablero está al día. Y una vez por mes lo revisamos juntos y definimos el plan del mes siguiente.',
-        },
-        {
-          pregunta: '¿Y si un día me quiero ir?',
-          respuesta:
-            'Te llevás todo. Las cuentas publicitarias, los públicos, las piezas y el historial son tuyos.',
         },
       ],
     },
