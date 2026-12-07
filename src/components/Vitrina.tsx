@@ -786,7 +786,7 @@ export const VITRINA_DE_SERVICIO: Record<string, Pareja> = {
   'crm-ia': ['crm', 'crmVenta'],
   'marketing-digital': ['marketing', 'mktResultado'],
   'visibilidad-en-tiempo-real': ['dashboards', 'dashAviso'],
-  'estudio-de-la-operacion': ['consultoria', 'tablero'],
+  'estudio-de-la-operacion': ['consultoria', 'consPrioridad'],
 };
 
 export const VITRINA_DE_PLATAFORMA: Record<string, Pareja> = {

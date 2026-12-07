@@ -22,6 +22,16 @@ import {
   DashSensores,
 } from './PantallasDashboards';
 import {
+  ConsAlcance,
+  ConsCircuito,
+  ConsCosto,
+  ConsEquipo,
+  ConsMedicion,
+  ConsPlan,
+  ConsPrioridad,
+  ConsSeguimiento,
+} from './PantallasConsultoria';
+import {
   MktBusqueda,
   MktCatalogo,
   MktCreativos,
@@ -823,6 +833,14 @@ export const PANTALLAS = {
   dashPronostico: DashPronostico,
   dashReparto: DashReparto,
   dashSensores: DashSensores,
+  consCircuito: ConsCircuito,
+  consMedicion: ConsMedicion,
+  consCosto: ConsCosto,
+  consPrioridad: ConsPrioridad,
+  consPlan: ConsPlan,
+  consEquipo: ConsEquipo,
+  consAlcance: ConsAlcance,
+  consSeguimiento: ConsSeguimiento,
 };
 
 export type ClaveDePantalla = keyof typeof PANTALLAS;

@@ -130,16 +130,213 @@ export const capacidades: {
       slug: 'estudio-de-la-operacion',
       nombre: 'Consultoría de operaciones',
       resumen:
-        'Relevamos el circuito real, medimos dónde se pierde tiempo, stock y margen, y definimos qué conviene resolver primero.',
-      titular: 'Antes de proponer tecnología, entendemos cómo trabaja tu empresa.',
+        'Estudiamos cómo trabaja tu empresa, medimos con tus números dónde se pierde tiempo, stock y plata, y te entregamos un plan por etapas de qué resolver primero.',
+      titular: 'Un diagnóstico que termina en un plan, no en un cajón.',
       texto:
-        'Entramos a la operación, área por área, y la seguimos de punta a punta: desde que entra un pedido hasta que se cobra y se entrega. De ahí sale qué conviene automatizar, qué simplificar y qué dejar como está.',
+        'Un consultor común te entrevista, te deja un informe y se va. Nosotros entramos a tu operación, la medimos con tus propios números y te entregamos un plan por etapas, con fechas. Y si querés, lo construimos nosotros: el que estudia es el que después responde.',
+      // Los cuatro primeros son los que se ven en la portada.
       entregables: [
-        'Relevamiento presencial, área por área',
-        'El circuito real por escrito: quién hace qué y con qué herramienta',
-        'Punto de partida medido con los números de tu propia operación',
-        'Qué automatizar, qué simplificar y qué tirar, por orden de prioridad',
-        'Alcance, etapas y condiciones cerrados antes de construir',
+        'El circuito real de tu empresa, del pedido a la cobranza',
+        'Cada problema medido en horas y en pesos, con tus números',
+        'Qué automatizar, qué simplificar y qué dejar como está',
+        'Un plan por etapas, con alcance y fechas por escrito',
+        'Relevamiento en tu empresa, área por área',
+        'Entrevistas con la gente que hace el trabajo',
+        'Cuánto te cuesta hoy procesar cada pedido',
+        'Por dónde empezar, y por qué',
+        'El plan presentado a vos y a tu equipo',
+        'El mismo equipo que estudia es el que construye',
+        'Volvemos a medir cuando está funcionando',
+      ],
+      tituloSeo: 'Consultoría de operaciones y procesos: diagnóstico y plan para tu empresa',
+      boton: 'Quiero mi diagnóstico',
+      whatsapp: 'Hola Valtus, quiero un diagnóstico de mi operación.',
+      cinta: [
+        'Diagnóstico',
+        'En tu empresa',
+        'Con tus números',
+        'Del pedido a la cobranza',
+        'Área por área',
+        'En horas y en pesos',
+        'Qué automatizar',
+        'Qué simplificar',
+        'Qué dejar como está',
+        'Plan por etapas',
+        'Con fechas',
+        'Por escrito',
+        'Tu equipo adentro',
+        'Lo construimos nosotros',
+        'Volvemos a medir',
+      ],
+      // Condiciones de la oferta, no resultados. No se publica cómo se cobra
+      // (Leo, 7/12/2026).
+      cifras: [
+        { numero: '3', unidad: 'respuestas', rotulo: 'Qué automatizar, qué simplificar y qué dejar como está. Por orden de prioridad.' },
+        { numero: '1', unidad: 'equipo', rotulo: 'El que estudia tu operación es el mismo que después la construye y responde.' },
+        { numero: '0', unidad: 'recetas', rotulo: 'No traemos el diagnóstico armado. Sale de tus números y de tu gente.' },
+      ],
+      // El servicio completo. La investigación y las decisiones están en el
+      // informe (ValtusERP/reports/ValtusConsultoria_producto_2026-12.md).
+      recorrido: {
+        titulo: 'Entramos, medimos y te decimos por dónde empezar.',
+        lista: [
+          {
+            nombre: 'Vemos cómo se trabaja de verdad',
+            texto:
+              'Lo que dice el procedimiento y lo que pasa en el depósito no siempre coinciden. Entramos a tu empresa y seguimos un pedido de punta a punta: quién lo toca, con qué herramienta y cuánto tarda en cada paso.',
+            puntos: [
+              'En tu empresa, área por área',
+              'Del pedido a la cobranza y a la entrega',
+              'Quién hace qué, y con qué herramienta',
+            ],
+            pantalla: 'consCircuito',
+          },
+          {
+            nombre: 'Escuchamos a quien hace el trabajo',
+            texto:
+              'El que carga el pedido dos veces sabe dónde está el problema mejor que nadie. Hablamos con ventas, depósito y administración, no solo con la dirección. Y tu equipo llega al cambio sabiendo por qué se hace.',
+            puntos: [
+              'Entrevistas con cada sector',
+              'Lo que se hace por costumbre y nadie revisó',
+              'Tu equipo, parte del plan desde el primer día',
+            ],
+            pantalla: 'consEquipo',
+          },
+          {
+            nombre: 'Medimos con tus números',
+            texto:
+              'Una opinión se discute; un número, no. Tomamos los datos de tus sistemas y de tus planillas y medimos cuánto tarda cada paso, cuántas veces se carga lo mismo y cuánto se pierde. Ese es tu punto de partida.',
+            puntos: [
+              'Con tus pedidos, tu stock y tu caja reales',
+              'Cuánto tarda cada paso de verdad',
+              'Un punto de partida para comparar después',
+            ],
+            pantalla: 'consMedicion',
+          },
+          {
+            nombre: 'Cada problema, en pesos',
+            texto:
+              'No todos los problemas valen lo mismo. A cada uno le ponemos lo que te cuesta por mes, en horas y en plata, para que decidas con la cuenta hecha y no por el que más molesta.',
+            puntos: [
+              'Cuánto te cuesta procesar cada pedido',
+              'Horas que se van en cargar dos veces',
+              'Ventas que se caen por falta de stock',
+            ],
+            pantalla: 'consCosto',
+          },
+          {
+            nombre: 'Qué automatizar, qué simplificar y qué dejar',
+            texto:
+              'No todo se arregla con un sistema. Hay cosas que conviene automatizar, cosas que alcanza con ordenar y cosas que funcionan bien y no hay que tocar. Te lo decimos, aunque signifique construir menos.',
+            puntos: [
+              'Cada proceso, con su recomendación',
+              'También lo que no conviene tocar',
+              'Por dónde empezar, y por qué',
+            ],
+            pantalla: 'consPrioridad',
+          },
+          {
+            nombre: 'Un plan por etapas, con fecha',
+            texto:
+              'El diagnóstico no termina en recomendaciones: termina en un plan. Etapas cortas, cada una con lo que resuelve y cuándo se entrega, ordenadas para que la primera ya te sirva sola.',
+            puntos: [
+              'Etapas que sirven por sí solas',
+              'Qué resuelve cada una, y cuándo',
+              'Sin frenar tu operación',
+            ],
+            pantalla: 'consPlan',
+          },
+          {
+            nombre: 'Todo cerrado antes de construir',
+            texto:
+              'Si seguís con nosotros, cada etapa arranca con su propuesta: qué incluye, qué no incluye y cuándo se entrega. La aprobás vos, por escrito, antes de que empecemos.',
+            puntos: [
+              'Alcance y plazo por escrito',
+              'Qué entra y qué no, sin sorpresas',
+              'El mismo equipo que hizo el diagnóstico',
+            ],
+            pantalla: 'consAlcance',
+          },
+          {
+            nombre: 'Volvemos a medir',
+            texto:
+              'Un diagnóstico sirve si después se nota. Cuando cada etapa está funcionando, volvemos a medir los mismos indicadores del punto de partida. Así sabés qué cambió, con números.',
+            puntos: [
+              'Los mismos indicadores, antes y después',
+              'Ajustamos lo que haga falta',
+              'No desaparecemos al entregar',
+            ],
+            pantalla: 'consSeguimiento',
+          },
+        ],
+      },
+      pasos: {
+        titulo: 'Primero entendemos. Después proponemos.',
+        lista: [
+          // Nombres cortos: en el teléfono cada uno tiene que entrar en un renglón del mazo.
+          { nombre: 'La reunión', texto: 'Nos contás qué te preocupa y qué querés lograr. Es sin cargo y salís sabiendo por dónde empezar.' },
+          { nombre: 'El relevamiento', texto: 'Entramos a tu empresa, seguimos el circuito de punta a punta y hablamos con cada sector.' },
+          { nombre: 'La medición', texto: 'Tomamos tus datos y medimos cuánto tarda y cuánto cuesta cada cosa.' },
+          { nombre: 'El plan', texto: 'Te presentamos qué automatizar, qué simplificar y qué dejar, por etapas y con fechas.' },
+          { nombre: 'Lo construimos', texto: 'Si querés, el mismo equipo lo construye y lo pone en marcha, etapa por etapa.' },
+        ],
+      },
+      preguntas: [
+        {
+          pregunta: '¿En qué se diferencia de una consultoría tradicional?',
+          respuesta:
+            'En tres cosas. Medimos con tus números, no solo con entrevistas. Te entregamos un plan con etapas y fechas, no una lista de recomendaciones. Y lo podemos construir nosotros: el que estudia es el que después responde.',
+        },
+        {
+          pregunta: '¿Me van a recomendar su propio sistema?',
+          respuesta:
+            'Solo si te conviene. El diagnóstico dice qué automatizar, qué se resuelve ordenando sin tecnología y qué dejar como está. Y si lo que ya usás sirve, te lo decimos.',
+        },
+        {
+          pregunta: '¿Estoy obligado a construir con ustedes después?',
+          respuesta:
+            'No. El plan es tuyo: lo podés llevar adelante con nosotros, con tu equipo o con quien elijas.',
+        },
+        {
+          pregunta: '¿Qué recibo al final?',
+          respuesta:
+            'Un informe corto y concreto: el circuito de tu empresa, lo que cuesta hoy cada problema, qué hacer con cada proceso y el plan por etapas, con fechas. Te lo presentamos a vos y a tu equipo.',
+        },
+        {
+          pregunta: '¿Cuánto tiempo lleva?',
+          respuesta:
+            'Depende del tamaño de tu operación y de cuántas áreas miremos. Antes de empezar tenés el plazo por escrito.',
+        },
+        {
+          pregunta: '¿Tengo que frenar la operación?',
+          respuesta:
+            'No. Trabajamos al lado de tu equipo mientras opera, que es justamente lo que queremos ver.',
+        },
+        {
+          pregunta: '¿Qué necesitan de mí?',
+          respuesta:
+            'Que nos abras la puerta: acceso a tus sistemas y a tus planillas para mirar los datos, y un rato de la gente de cada sector. Del resto nos ocupamos nosotros.',
+        },
+        {
+          pregunta: '¿Y si ya tengo un sistema?',
+          respuesta:
+            'Mejor: hay datos para medir. Muchas veces el problema no es el sistema sino cómo se usa, o lo que quedó afuera, en planillas. Te decimos qué se puede aprovechar.',
+        },
+        {
+          pregunta: '¿Mi empresa es muy chica para esto?',
+          respuesta:
+            'Si tenés pedidos, stock y gente que carga datos, hay algo para medir. El diagnóstico se ajusta al tamaño: en una empresa chica miramos el circuito completo; en una más grande, empezamos por el área que más duele.',
+        },
+        {
+          pregunta: '¿Cómo sé si después funcionó?',
+          respuesta:
+            'Porque volvemos a medir. Los indicadores del punto de partida se miden de nuevo cuando cada etapa está funcionando, y los comparamos con vos.',
+        },
+        {
+          pregunta: '¿Qué pasa con mis datos?',
+          respuesta:
+            'Son tuyos y son confidenciales. Los usamos solo para tu diagnóstico.',
+        },
       ],
     },
     {
