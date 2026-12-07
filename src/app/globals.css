@@ -175,6 +175,20 @@
     color: var(--color-texto-2);
   }
 
+  /* Lo contrario: una pieza de noche adentro de una sección clara (el chat
+     del asesor). Devuelve los colores de la web a los de siempre. */
+  .noche {
+    --color-fondo: #05080f;
+    --color-fondo-2: #0a1120;
+    --color-texto: #f4f5f7;
+    --color-texto-2: #aab2c5;
+    --color-texto-3: #7c88a3;
+    --color-marca-2: #4fb4ee;
+    --color-cian: #4fb4ee;
+    --color-white: #f4f5f7;
+    color: var(--color-texto-2);
+  }
+
   /* Los dos tamaños de titular del sitio. */
   .titular-1 {
     font-size: var(--text-titulo-1);
@@ -1342,7 +1356,7 @@
   }
   /* Con el chat del agente abierto, el botón de WhatsApp se guarda: la
      ventana ya trae su propio "Seguir por WhatsApp". */
-  .flotantes:has([role='dialog']) .flotante-whatsapp {
+  .flotantes:has([role='dialog']:not([hidden])) .flotante-whatsapp {
     visibility: hidden;
   }
   @media (max-width: 63.99rem) {
@@ -1669,7 +1683,7 @@
     display: none;
   }
 
-  /* En pantalla ancha: los seis nombres en letra grande, como un menú. Cada
+  /* En pantalla ancha: los siete nombres en letra grande, como un menú. Cada
      uno es un renglón con su línea y una flecha al final: se ve que se
      toca. El elegido queda en blanco, con la flecha en celeste; los demás,
      tenues pero legibles (antes quedaban tan apagados que
@@ -1796,6 +1810,9 @@
     .explorador-opcion:nth-child(6) .explorador-flecha svg {
       animation-delay: 0.8s;
     }
+    .explorador-opcion:nth-child(7) .explorador-flecha svg {
+      animation-delay: 0.96s;
+    }
     .explorador-opcion:has(input:checked) .explorador-flecha svg,
     .explorador-opcion:hover .explorador-flecha svg {
       animation: none;
@@ -1814,7 +1831,7 @@
     }
   }
 
-  /* La escena de un servicio. Hay seis, una encima de la otra; se ve la
+  /* La escena de un servicio. Hay siete, una encima de la otra; se ve la
      del servicio elegido. */
   .escena {
     position: relative;
@@ -1830,7 +1847,8 @@
   .explorador:has(input[value='s2']:checked) .escena[data-i='s2'],
   .explorador:has(input[value='s3']:checked) .escena[data-i='s3'],
   .explorador:has(input[value='s4']:checked) .escena[data-i='s4'],
-  .explorador:has(input[value='s5']:checked) .escena[data-i='s5'] {
+  .explorador:has(input[value='s5']:checked) .escena[data-i='s5'],
+  .explorador:has(input[value='s6']:checked) .escena[data-i='s6'] {
     display: flex;
   }
   /* El texto de la escena. El aire de arriba es el lugar de las pantallas. */
@@ -2027,59 +2045,6 @@
     }
     .abanico-abierto .vitrina-ventana {
       right: -6rem;
-    }
-  }
-
-  /* ── A medida: una doble página de revista ───────────────────────────
-     La única sección clara de la portada. Tres fotos de distinto tamaño,
-     desfasadas, cada una con su epígrafe debajo: sin tarjetas ni dibujos. */
-  .revista,
-  .revista-columna {
-    display: grid;
-    gap: 3rem;
-  }
-  .revista-foto {
-    overflow: hidden;
-    border-radius: 1.25rem;
-    background: #dcd9d0;
-  }
-  .revista-foto img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .revista-pieza:hover .revista-foto img {
-    transform: scale(1.045);
-  }
-  .revista-epigrafe {
-    display: grid;
-    grid-template-columns: 2.25rem 1fr;
-    gap: 0 0.75rem;
-    margin-top: 1.125rem;
-    padding-top: 1rem;
-    border-top: 1px solid color-mix(in srgb, var(--color-texto) 16%, transparent);
-  }
-  .revista-num {
-    padding-top: 0.2rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--color-texto-3);
-  }
-  @media (min-width: 64rem) {
-    .revista {
-      grid-template-columns: 6fr 5fr;
-      gap: 0 4.5rem;
-      align-items: start;
-    }
-    .revista-columna {
-      gap: 4.5rem;
-    }
-    /* La columna izquierda arranca más abajo que la derecha: dos tamaños,
-       dos alturas. */
-    .revista-columna:first-child {
-      margin-top: 7rem;
     }
   }
 

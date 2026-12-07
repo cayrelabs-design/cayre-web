@@ -7,8 +7,8 @@ import { contacto } from '@/content/landing';
 /**
  * Los botones que flotan abajo a la derecha, en todo el sitio.
  *
- * Son dos: WhatsApp y, arriba, "Probá nuestro agente" (el chat con nuestro
- * propio agente de IA). El segundo solo aparece si el chat está encendido:
+ * Son dos: WhatsApp y, arriba, "Hablá con un asesor" (el chat con nuestro
+ * propio agente de IA, que atiende como un ejecutivo comercial). El segundo solo aparece si el chat está encendido:
  * lo decide el servidor (`agenteActivo`, en src/lib/agente/activo.ts) y llega
  * acá por la propiedad `chat`.
  *

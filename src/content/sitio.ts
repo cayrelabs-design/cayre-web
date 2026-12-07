@@ -15,7 +15,7 @@
 //    cartel de avance ("en curso", "en diseño"). Decisión del dueño, 2/12/2026.
 //    Sin nombre del cliente salvo autorización expresa.
 //  · E-commerce, CRM + IA y marketing digital van con nombre propio: son tres
-//    de las seis capacidades y tienen que leerse de un vistazo.
+//    de las siete capacidades y tienen que leerse de un vistazo.
 
 import type { ClaveDePantalla } from '@/components/MuroDeSoluciones';
 
@@ -43,6 +43,7 @@ export const servicios: { etiqueta: string; titulo: string; orden: string[]; gan
     'crm-ia',
     'marketing-digital',
     'visibilidad-en-tiempo-real',
+    'desarrollo-a-medida',
     'estudio-de-la-operacion',
   ],
   gancho: {
@@ -51,6 +52,7 @@ export const servicios: { etiqueta: string; titulo: string; orden: string[]; gan
     'crm-ia': 'Agentes de inteligencia artificial que atienden y venden a toda hora.',
     'marketing-digital': 'Campañas que se miden en ventas, no en clics.',
     'visibilidad-en-tiempo-real': 'Tu empresa entera en una pantalla, mientras pasa.',
+    'desarrollo-a-medida': 'La app de tu empresa, conectada a tu stock, tus pedidos y tu caja.',
     'estudio-de-la-operacion': 'Miramos tu negocio de punta a punta y te decimos por dónde empezar.',
   },
 };
@@ -124,7 +126,7 @@ export const capacidades: {
   lista: Capacidad[];
 } = {
   etiqueta: '01 — Capacidades',
-  titulo: 'Seis frentes. Un solo equipo responsable.',
+  titulo: 'Siete frentes. Un solo equipo responsable.',
   lista: [
     {
       slug: 'estudio-de-la-operacion',
@@ -784,7 +786,7 @@ export const capacidades: {
       prueba: {
         pregunta: '¿Puedo probarlo antes de contratar?',
         respuesta:
-          'Sí, ahora mismo. El chat de esta web lo atiende nuestro propio agente de inteligencia artificial: tocá «Probá nuestro agente», preguntale lo que quieras y mirá cómo responde. El tuyo va a saber de tu negocio lo que este sabe del nuestro.',
+          'Sí, ahora mismo. El chat de esta web lo atiende nuestro propio agente de inteligencia artificial: tocá «Hablá con un asesor», preguntale lo que quieras y mirá cómo responde y cómo te deja pedida una reunión. El tuyo va a saber de tu negocio lo que este sabe del nuestro.',
       },
       cinta: [
         'WhatsApp oficial',
@@ -1427,38 +1429,245 @@ export const capacidades: {
         },
       ],
     },
+    {
+      slug: 'desarrollo-a-medida',
+      nombre: 'Apps y desarrollo a medida',
+      resumen:
+        'Diseñamos y construimos la app o el sistema que tu operación necesita y no existe: para tus clientes, tus vendedores, tu reparto o tu depósito, conectada a tu stock, tus pedidos y tu caja.',
+      titular: 'Si no existe, lo construimos. Conectado a tu negocio.',
+      texto:
+        'Una app suelta es una isla: hay que cargarle los datos a mano y al mes nadie la abre. Las nuestras nacen conectadas a tu stock, tus pedidos y tu caja, las probás en tu celular antes de que se construyan y se publican a nombre de tu empresa. Y medimos si se usan.',
+      // Los cuatro primeros son los que se ven en la portada.
+      entregables: [
+        'Apps para Android y iPhone, con un solo desarrollo',
+        'Conectadas a tu stock, tus pedidos y tu caja reales',
+        'La probás en tu celular antes de que se construya',
+        'Alcance, etapas y fechas por escrito',
+        'Apps para tus clientes: pedir, pagar y seguir su compra',
+        'Apps para tu equipo: vendedores, reparto y depósito',
+        'Funcionan sin señal donde hace falta',
+        'Avisos al celular',
+        'Sistemas a medida para lo que ningún programa resuelve',
+        'Publicadas a nombre de tu empresa',
+        'Medimos cuánto se usa y la ajustamos',
+      ],
+      tituloSeo: 'Desarrollo de apps y software a medida para empresas',
+      boton: 'Quiero mi app',
+      whatsapp: 'Hola Valtus, quiero hacer una app para mi empresa.',
+      cinta: [
+        'Apps para Android',
+        'Apps para iPhone',
+        'Un solo desarrollo',
+        'Para tus clientes',
+        'Para tus vendedores',
+        'Para el reparto',
+        'Para el depósito',
+        'Conectada a tu stock',
+        'Sin señal',
+        'Avisos al celular',
+        'Prototipo primero',
+        'Por etapas',
+        'A nombre de tu empresa',
+        'Medimos el uso',
+        'Sistemas a medida',
+      ],
+      // Condiciones de la oferta, no resultados. No se publica cómo se cobra
+      // ni se prometen plazos (informe ValtusApps_producto_2026-12.md).
+      cifras: [
+        { numero: '1', unidad: 'desarrollo', rotulo: 'Una sola app para Android y iPhone. No se hace dos veces lo mismo.' },
+        { numero: '0', unidad: 'cargas a mano', rotulo: 'La app lee y escribe en tu sistema: el pedido entra solo y el stock es el real.' },
+        { numero: '2', unidad: 'tiendas', rotulo: 'Publicada en Google Play y en App Store, a nombre de tu empresa.' },
+      ],
+      recorrido: {
+        titulo: 'De la idea a la app que tu gente usa todos los días.',
+        lista: [
+          {
+            nombre: 'Empezamos por el problema',
+            texto:
+              'Antes de dibujar una pantalla entendemos qué tarea hay que resolver, quién la hace hoy y cuánto tarda. A veces la respuesta no es una app, y te lo decimos.',
+            puntos: [
+              'Qué tarea resuelve, y para quién',
+              'Cómo se hace hoy, paso por paso',
+              'Si no hace falta una app, te lo decimos',
+            ],
+            pantalla: 'appProblema',
+          },
+          {
+            nombre: 'La probás antes de construirla',
+            texto:
+              'No aprobás un documento: aprobás algo que se toca. Te entregamos un prototipo que se abre en tu celular y se recorre como la app real. Lo cambiás las veces que haga falta, cuando cambiar todavía es fácil.',
+            puntos: [
+              'Un prototipo en tu propio celular',
+              'Probado con quienes la van a usar',
+              'Los cambios, antes de construir',
+            ],
+            pantalla: 'appPrototipo',
+          },
+          {
+            nombre: 'Conectada a tu operación',
+            texto:
+              'Es lo que separa una app que se usa de una que se abandona. La nuestra lee tu stock real, carga el pedido en tu sistema y registra el cobro. Nadie vuelve a pasar nada a mano.',
+            puntos: [
+              'Stock, precios y clientes reales',
+              'El pedido entra solo a tu sistema',
+              'Con el sistema que ya usás, o sobre los nuestros',
+            ],
+            pantalla: 'appConectada',
+          },
+          {
+            nombre: 'Para tus clientes',
+            texto:
+              'Tu cliente pide cuando quiere, sin esperar a que lo atiendan: ve lo que hay, con sus precios, repite el pedido de siempre en un toque y sigue la entrega desde el celular.',
+            puntos: [
+              'Pedir, pagar y seguir la compra',
+              'Con su lista de precios y tu stock real',
+              'Avisos al celular cuando sale el pedido',
+            ],
+            pantalla: 'appCliente',
+          },
+          {
+            nombre: 'Para tu equipo en la calle',
+            texto:
+              'El vendedor toma el pedido en el local del cliente, el reparto registra la entrega con la firma y el depósito arma con el celular. Y si se corta la señal, la app sigue: guarda todo y lo envía sola cuando vuelve.',
+            puntos: [
+              'Vendedores, reparto y depósito',
+              'Funciona sin señal donde hace falta',
+              'Todo queda registrado en el momento',
+            ],
+            pantalla: 'appEquipo',
+          },
+          {
+            nombre: 'También sistemas a medida',
+            texto:
+              'Hay operaciones que ningún programa hecho resuelve: un portal para tus proveedores, el circuito propio de tu rubro, el control de un proceso que solo existe en tu empresa. Lo estudiamos, lo diseñamos y lo construimos.',
+            puntos: [
+              'Portales para clientes y proveedores',
+              'Circuitos propios de tu rubro',
+              'Sobre plataformas que ya funcionan, no de cero',
+            ],
+            pantalla: 'appSistema',
+          },
+          {
+            nombre: 'Publicada a nombre de tu empresa',
+            texto:
+              'Tu app aparece en las tiendas con el nombre de tu empresa y en tus propias cuentas. Te acompañamos en el alta, la publicamos y la mantenemos al día cada vez que cambian los teléfonos o las reglas de las tiendas.',
+            puntos: [
+              'En Google Play y en App Store',
+              'Las cuentas son de tu empresa',
+              'Nosotros la publicamos y la actualizamos',
+            ],
+            pantalla: 'appTienda',
+          },
+          {
+            nombre: 'Medimos si se usa',
+            texto:
+              'Una app publicada no es una app que funciona. Después de lanzarla medimos cuánta gente la abre y cuánto de tu operación pasa por ella, y ajustamos lo que frena el uso.',
+            puntos: [
+              'Cuántos la usan, semana a semana',
+              'Cuánto de tu operación pasa por la app',
+              'Ajustes con el uso real a la vista',
+            ],
+            pantalla: 'appUso',
+          },
+        ],
+      },
+      pasos: {
+        titulo: 'Primero la probás. Después la construimos.',
+        lista: [
+          // Nombres cortos: en el teléfono cada uno tiene que entrar en un renglón del mazo.
+          { nombre: 'La reunión', texto: 'Nos contás qué querés resolver y quién lo va a usar. Es sin cargo y salís sabiendo si hace falta una app.' },
+          { nombre: 'El prototipo', texto: 'Diseñamos cada pantalla y te la damos para tocar en tu celular, con tu gente.' },
+          { nombre: 'El alcance', texto: 'Qué hace la app, qué no, las etapas y las fechas. Por escrito, antes de construir.' },
+          { nombre: 'La construcción', texto: 'Por etapas, conectada a tu sistema y probada con quienes la van a usar.' },
+          { nombre: 'La publicación', texto: 'En las tiendas, a nombre de tu empresa. Después medimos el uso y la ajustamos.' },
+        ],
+      },
+      preguntas: [
+        {
+          pregunta: '¿Hacen apps para Android y para iPhone?',
+          respuesta:
+            'Sí, con un solo desarrollo: la misma app funciona en los dos y se publica en las dos tiendas.',
+        },
+        {
+          pregunta: '¿Necesito una app o me alcanza con una web?',
+          respuesta:
+            'Depende de la tarea. Si se usa todos los días, sin señal o con avisos al celular, conviene una app. Si es algo ocasional, muchas veces alcanza con una web que se instala desde el navegador, sin pasar por las tiendas. Te lo decimos antes de empezar.',
+        },
+        {
+          pregunta: '¿Se conecta con el sistema que ya uso?',
+          respuesta:
+            'Si tu sistema permite conectarse, sí: la app lee y escribe ahí. Si no lo permite, o todavía no tenés un sistema, la armamos sobre nuestras plataformas, que ya resuelven stock, pedidos, clientes y caja.',
+        },
+        {
+          pregunta: '¿Puedo verla antes de que la construyan?',
+          respuesta:
+            'Sí. Antes de construir te entregamos un prototipo que se abre en tu celular y se toca como la app real. Lo cambiás las veces que haga falta.',
+        },
+        {
+          pregunta: '¿Funciona sin internet?',
+          respuesta:
+            'Donde hace falta, sí: en el reparto, en el depósito o en la calle. La app guarda lo que se hace y lo envía sola cuando vuelve la señal. Queda definido en el alcance.',
+        },
+        {
+          pregunta: '¿A nombre de quién se publica?',
+          respuesta:
+            'De tu empresa. La app aparece en las tiendas con tu nombre y en tus cuentas. El alta de esas cuentas es un trámite tuyo, y te acompañamos en cada paso.',
+        },
+        {
+          pregunta: '¿Cuánto tarda?',
+          respuesta:
+            'Depende de lo que haga la app. Antes de empezar tenés las etapas y las fechas por escrito. La aprobación de cada tienda la hacen Google y Apple, y esos tiempos no dependen de nosotros.',
+        },
+        {
+          pregunta: '¿Mi gente la va a usar?',
+          respuesta:
+            'Es la pregunta que más nos importa. Por eso la diseñamos con quienes la van a usar, la probamos con ellos antes de construirla y después medimos el uso real.',
+        },
+        {
+          pregunta: '¿Qué pasa después de publicarla?',
+          respuesta:
+            'No desaparecemos. Medimos cuánto se usa, corregimos lo que haga falta y la mantenemos al día cuando cambian los teléfonos y las tiendas.',
+        },
+        {
+          pregunta: '¿Hacen también sistemas que no son apps?',
+          respuesta:
+            'Sí. Portales para clientes o proveedores, circuitos propios de tu rubro, lo que ningún programa hecho resuelve. Lo construimos sobre nuestras plataformas para no arrancar de cero.',
+        },
+        {
+          pregunta: '¿Y si todavía no sé bien qué necesito?',
+          respuesta:
+            'Es lo más común. Empezamos por entender qué tarea querés resolver y quién la va a hacer. La primera reunión es sin cargo.',
+        },
+      ],
+    },
   ],
 };
 
 export const capacidadPorSlug = (slug: string) => capacidades.lista.find((c) => c.slug === slug);
 
-export type Proyecto = {
-  clave: 'logistica' | 'ecosistema';
-  sector: string;
-  titulo: string;
-  texto: string;
-};
-
-export const proyectos: { etiqueta: string; titulo: string; texto: string; lista: Proyecto[] } = {
-  etiqueta: 'Soluciones a medida',
-  titulo: 'Si no existe, lo construimos.',
+/**
+ * El asesor en vivo: la sección de la portada donde el visitante habla con
+ * nuestro agente de inteligencia artificial, que atiende como un ejecutivo
+ * comercial. Ocupa el lugar que tenía "Soluciones a medida" (decisión del
+ * dueño, 7/12/2026). La conversación está en src/components/Conversacion.tsx.
+ */
+export const asesor = {
+  etiqueta: 'Asesor en vivo',
+  titulo: 'Contanos qué te complica.',
   texto:
-    'Hay operaciones que ningún sistema enlatado resuelve. Las estudiamos, diseñamos la solución y la construimos de cero.',
-  lista: [
-    {
-      clave: 'logistica',
-      sector: 'Logística y distribución',
-      titulo: 'Seguimiento en vivo para una red logística',
-      texto: 'Cada unidad, cada entrega y cada demora, visibles en un solo tablero mientras ocurren.',
-    },
-    {
-      clave: 'ecosistema',
-      sector: 'Retail con sucursales',
-      titulo: 'Venta online, sucursales y agentes de IA en un solo sistema',
-      texto:
-        'Comercio electrónico, gestión interna de todas las sucursales y atención automatizada, sobre una misma base.',
-    },
+    'Nuestro asesor es una inteligencia artificial que conoce cada servicio y cada plataforma de Valtus. Te escucha, te dice qué te conviene y te deja pedida una reunión con un ejecutivo del equipo.',
+  puntos: [
+    { titulo: 'Responde al momento', texto: 'A cualquier hora, sin esperar a que alguien se desocupe.' },
+    { titulo: 'Te orienta de verdad', texto: 'Te dice si te conviene que lo hagamos nosotros o una plataforma para usar vos.' },
+    { titulo: 'Termina en una persona', texto: 'Si querés avanzar, un ejecutivo te llama para la primera reunión, sin cargo.' },
   ],
+  nota: 'Es el mismo tipo de agente que armamos para atender a los clientes de tu empresa.',
+  notaEnlace: { href: '/capacidades/crm-ia', etiqueta: 'Conocé CRM + IA' },
+  // Lo que se muestra en lugar del chat si está apagado (sin clave cargada).
+  sinChat: {
+    titulo: 'Hablá con un ejecutivo',
+    texto: 'Escribinos por WhatsApp o pedí una reunión. La primera es sin cargo: salís sabiendo por dónde empezar.',
+  },
 };
 
 export const metodo = {
@@ -1532,6 +1741,6 @@ export const cierre = {
 export const menu = [
   { href: '/#capacidades', etiqueta: 'Servicios' },
   { href: '/#plataformas', etiqueta: 'Plataformas' },
-  { href: '/#proyectos', etiqueta: 'A medida' },
+  { href: '/#asesor', etiqueta: 'Asesor en vivo' },
   { href: '/#metodo', etiqueta: 'Cómo trabajamos' },
 ];

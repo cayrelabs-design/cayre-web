@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { type ClaveDePantalla, Foto, PANTALLAS } from './MuroDeSoluciones';
+import { Telefono } from './PantallasApps';
 import { VentanaTableroGestion } from './PantallasGestion';
 
 /**
@@ -723,6 +724,84 @@ function VentanaPos() {
   );
 }
 
+/* ── Apps a medida: la app y lo que pasa en el sistema ────────────────── */
+function VentanaApps() {
+  const renglones: [string, string, string][] = [
+    ['12', 'Yerba 1 kg', '$ 74.400'],
+    ['24', 'Aceite 900 ml', '$ 75.600'],
+    ['10', 'Arroz 1 kg', '$ 34.300'],
+  ];
+  const pasos: [string, string, string][] = [
+    ['Entró el pedido', 'Desde la app de Almacén Don Pepe', '10:42'],
+    ['Stock reservado', '46 unidades · Depósito central', '10:42'],
+    ['Factura emitida', 'Factura A 0003-00018422', '10:43'],
+    ['Reparto asignado', 'Zona norte · sale hoy', '10:44'],
+  ];
+  const cifras: [string, string][] = [
+    ['312', 'clientes con la app'],
+    ['68 %', 'de los pedidos entran por la app'],
+    ['14', 'entregas en reparto hoy'],
+  ];
+  return (
+    <Grande titulo="App de pedidos · Distribuidora Norte">
+      <div className="flex">
+        {/* La app, en el teléfono del cliente. */}
+        <div className="flex w-[13.75rem] flex-none items-center justify-center border-r border-white/[0.07] bg-white/[0.025] py-4">
+          <Telefono className="h-[19.5rem] w-[10.75rem]">
+            <div className="flex h-full flex-col px-3 pt-1 pb-3">
+              <p className="text-[9.5px] text-white/50">Hola, Almacén Don Pepe</p>
+              <b className="text-[13px] text-white">Tu pedido</b>
+              <span className="mt-2 rounded-lg bg-[#1089c6]/20 px-2 py-1.5 text-[9.5px] font-semibold text-[#4fb4ee]">Repetir mi último pedido</span>
+              <ul className="mt-2 flex flex-col text-[10px] text-white/80">
+                {renglones.map(([cantidad, nombre, importe]) => (
+                  <li key={nombre} className="flex items-center gap-1.5 border-b border-white/[0.08] py-1.5">
+                    <span className="grid size-[1.125rem] flex-none place-items-center rounded-md bg-white/10 text-[9px] font-semibold text-white">{cantidad}</span>
+                    <span className="min-w-0 flex-1 truncate">{nombre}</span>
+                    <span className="text-white/55">{importe}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-auto flex items-end justify-between pb-2 text-[9.5px] text-white/55">
+                Total <b className="text-[15px] leading-none text-white">$ 184.300</b>
+              </p>
+              <p className="rounded-full bg-[#3dd68c] py-2 text-center text-[10.5px] font-bold text-[#05080f]">Confirmar pedido</p>
+            </div>
+          </Telefono>
+        </div>
+
+        {/* Lo que ese pedido movió en el sistema, sin que nadie lo cargue. */}
+        <div className="min-w-0 flex-1 p-3.5">
+          <div className="grid grid-cols-3 gap-2">
+            {cifras.map(([numero, rotulo]) => (
+              <div key={rotulo} className="rounded-lg border border-white/[0.08] bg-white/[0.04] p-2.5">
+                <b className="block text-[17px] leading-none tracking-tight text-white">{numero}</b>
+                <span className="mt-1.5 block text-[9px] leading-snug text-white/50">{rotulo}</span>
+              </div>
+            ))}
+          </div>
+          <div className="mt-3.5 flex items-baseline justify-between">
+            <b className="text-[13px] text-white">Pedido #4821 · $ 184.300</b>
+            <span className="text-[9px] text-white/45">En tu sistema, sin cargarlo</span>
+          </div>
+          <ul className="relative mt-2.5 flex flex-col gap-2">
+            <span className="absolute top-3 bottom-3 left-[9px] w-px bg-white/15" aria-hidden />
+            {pasos.map(([paso, detalle, hora]) => (
+              <li key={paso} className="relative flex items-center gap-2.5 rounded-lg bg-white/[0.04] py-1.5 pr-2.5 pl-0">
+                <span className="grid size-[19px] flex-none place-items-center rounded-full bg-[#123524] text-[10px] font-bold text-[#3dd68c]">✓</span>
+                <span className="min-w-0 flex-1 leading-tight">
+                  <b className="block text-[10.5px] font-semibold text-white">{paso}</b>
+                  <span className="block truncate text-[9px] text-white/50">{detalle}</span>
+                </span>
+                <span className="flex-none text-[9px] text-white/45">{hora}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Grande>
+  );
+}
+
 const VENTANAS = {
   tienda: VentanaTienda,
   gestion: VentanaGestion,
@@ -731,6 +810,7 @@ const VENTANAS = {
   marketing: VentanaMarketing,
   dashboards: VentanaDashboards,
   consultoria: VentanaConsultoria,
+  apps: VentanaApps,
   pos: VentanaPos,
 };
 
@@ -787,6 +867,7 @@ export const VITRINA_DE_SERVICIO: Record<string, Pareja> = {
   'marketing-digital': ['marketing', 'mktResultado'],
   'visibilidad-en-tiempo-real': ['dashboards', 'dashAviso'],
   'estudio-de-la-operacion': ['consultoria', 'consPrioridad'],
+  'desarrollo-a-medida': ['apps', 'appConectada'],
 };
 
 export const VITRINA_DE_PLATAFORMA: Record<string, Pareja> = {

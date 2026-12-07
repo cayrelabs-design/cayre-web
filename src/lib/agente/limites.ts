@@ -20,3 +20,10 @@ export const MAX_POR_CONEXION = 15;
 
 /** Mensajes por hora entre todas las conexiones, por servidor. */
 export const MAX_POR_HORA = 400;
+
+/**
+ * Cuántos contactos y pedidos de reunión se guardan desde una misma conexión
+ * cada diez minutos (cuenta junto con el formulario de contacto). Pasado ese
+ * número, el asesor deriva al WhatsApp en vez de anotar.
+ */
+export const MAX_REUNIONES_POR_CONEXION = 4;

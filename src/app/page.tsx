@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Asesor } from '@/components/Asesor';
 import { Capacidades } from '@/components/Capacidades';
 import { Cierre } from '@/components/Cierre';
 import { Encabezado } from '@/components/Encabezado';
@@ -6,7 +7,6 @@ import { Metodo } from '@/components/Metodo';
 import { Pie } from '@/components/Pie';
 import { Plataformas } from '@/components/Plataformas';
 import { Portada } from '@/components/Portada';
-import { Proyectos } from '@/components/Proyectos';
 import { Revelador } from '@/components/Revelador';
 import { contacto, redes, whatsappNumero } from '@/content/landing';
 
@@ -18,9 +18,9 @@ export const metadata: Metadata = { alternates: { canonical: '/' } };
  * La portada, de arriba hacia abajo:
  *
  *   Portada      el titular y el muro de soluciones
- *   Capacidades  los seis servicios, en un explorador
+ *   Capacidades  los siete servicios, en un explorador
  *   Plataformas  los tres productos propios, en abanico, y los rubros
- *   Proyectos    lo que se hace a medida (azul pleno)
+ *   Asesor       el chat con nuestro asesor de IA (la única sección clara)
  *   Método       cómo se trabaja: el mazo de cinco pasos
  *   Cierre       la pregunta y el formulario de contacto
  */
@@ -61,7 +61,7 @@ export default function Inicio() {
         <Portada />
         <Capacidades />
         <Plataformas />
-        <Proyectos />
+        <Asesor />
         <Metodo />
         <Cierre />
       </main>

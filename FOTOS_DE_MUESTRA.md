@@ -1,8 +1,7 @@
 # Fotos de muestra
 
 Fotos que aparecen dentro de las pantallas de ejemplo del sitio (el muro de
-la portada y las escenas de servicios y plataformas) y en la sección
-"Soluciones a medida". Son de
+la portada y las escenas de servicios y plataformas). Son de
 Unsplash, con la licencia de Unsplash: uso comercial libre, sin atribución
 obligatoria. No son productos de ningún cliente.
 
@@ -19,7 +18,5 @@ obligatoria. No son productos de ningún cliente.
 | gorra.webp   | unsplash.com/photos (id 1691256676359-20e5c6d4bc92) |
 | campera.webp | unsplash.com/photos (id 1543076447-215ad9ba6923) |
 | remera-v.webp | unsplash.com/photos (id 1620799139507-2a76f79a2f4d) |
-| medida-local.webp | unsplash.com/photos (id 1729487151777-b4be9098ecbb) |
-| medida-logistica.webp | unsplash.com/photos (id 1492168732976-2676c584c675) |
 
 Para ver cada una: `https://images.unsplash.com/photo-<id>`.

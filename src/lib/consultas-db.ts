@@ -1,4 +1,5 @@
 import 'server-only';
+import { createHash } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
 
 // Solo el servidor habla con la base, y lo hace con la clave secreta.
@@ -22,6 +23,17 @@ function cliente() {
   const clave = process.env.SUPABASE_SECRET_KEY;
   if (!url || !clave) return null;
   return createClient(url, clave, { auth: { persistSession: false, autoRefreshToken: false } });
+}
+
+/**
+ * La dirección de la conexión no se guarda: se guarda un resumen irreversible,
+ * que alcanza para contar envíos de la misma conexión sin conservar el dato.
+ */
+export function huellaDeIp(ip: string | null | undefined) {
+  if (!ip) return null;
+  return createHash('sha256')
+    .update(`${process.env.CONSULTAS_SAL ?? 'valtus'}:${ip}`)
+    .digest('hex');
 }
 
 export function baseConfigurada() {

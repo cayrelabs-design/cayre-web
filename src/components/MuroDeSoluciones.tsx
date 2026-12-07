@@ -31,6 +31,7 @@ import {
   ConsPrioridad,
   ConsSeguimiento,
 } from './PantallasConsultoria';
+import { AppCliente, AppConectada, AppEquipo, AppProblema, AppPrototipo, AppSistema, AppTienda, AppUso } from './PantallasApps';
 import {
   MktBusqueda,
   MktCatalogo,
@@ -841,6 +842,14 @@ export const PANTALLAS = {
   consEquipo: ConsEquipo,
   consAlcance: ConsAlcance,
   consSeguimiento: ConsSeguimiento,
+  appProblema: AppProblema,
+  appPrototipo: AppPrototipo,
+  appConectada: AppConectada,
+  appCliente: AppCliente,
+  appEquipo: AppEquipo,
+  appSistema: AppSistema,
+  appTienda: AppTienda,
+  appUso: AppUso,
 };
 
 export type ClaveDePantalla = keyof typeof PANTALLAS;

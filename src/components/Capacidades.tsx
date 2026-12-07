@@ -6,7 +6,7 @@ import { Vitrina, VITRINA_DE_SERVICIO } from './Vitrina';
 /**
  * Los servicios: un explorador.
  *
- * A la izquierda, los seis nombres en letra grande, como un menú: cada uno
+ * A la izquierda, los siete nombres en letra grande, como un menú: cada uno
  * con su línea y una flecha al final, y arriba una pista que dice
  * qué hacer (en una prueba, sin eso no se entendía que se tocaban). A la
  * derecha, una escena
@@ -14,7 +14,7 @@ import { Vitrina, VITRINA_DE_SERVICIO } from './Vitrina';
  * de un sistema real, y una chica encima), su titular, lo que incluye y el
  * botón. Al tocar un nombre, la escena cambia y las pantallas entran.
  *
- * Por dentro los nombres son una opción de seis (<input type="radio">) y el
+ * Por dentro los nombres son una opción de siete (<input type="radio">) y el
  * cambio lo hace el CSS: anda sin JavaScript y se recorre con las flechas del
  * teclado. En el teléfono los nombres pasan a ser una fila de botones que se
  * desliza con el dedo.

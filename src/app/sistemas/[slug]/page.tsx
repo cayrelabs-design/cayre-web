@@ -9,9 +9,9 @@ import { SISTEMAS } from '@/content/productos';
  * Las tres salen de la misma lista (src/content/productos.ts). Agregar un
  * sistema a esa lista crea su página sola.
  *
- * Solo los SISTEMAS tienen página. ValtusCorp tiene su sección en la portada
- * (/#proyectos) y ValtusMKT su tarjeta: son servicios, no algo que se contrata
- * y se usa.
+ * Solo los SISTEMAS tienen página acá. Lo que se hace con horas de trabajo
+ * (apps a medida, marketing, consultoría) son servicios y viven en
+ * /capacidades: no son algo que se contrata y se usa.
  */
 
 // Se arman al publicar, no en cada visita: son páginas fijas, y así cargan tan
