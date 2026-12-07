@@ -12,6 +12,16 @@ import {
 } from './PantallasGestion';
 import { CrmAgente, CrmBandeja, CrmCampana, CrmEmbudo, CrmFicha, CrmOrigen, CrmPruebas, CrmVenta } from './PantallasCrm';
 import {
+  DashAviso,
+  DashFuentes,
+  DashHoy,
+  DashPregunta,
+  DashPronostico,
+  DashRentabilidad,
+  DashReparto,
+  DashSensores,
+} from './PantallasDashboards';
+import {
   MktBusqueda,
   MktCatalogo,
   MktCreativos,
@@ -805,6 +815,14 @@ export const PANTALLAS = {
   mktRespuesta: MktRespuesta,
   mktRecompra: MktRecompra,
   mktBusqueda: MktBusqueda,
+  dashHoy: DashHoy,
+  dashFuentes: DashFuentes,
+  dashAviso: DashAviso,
+  dashPregunta: DashPregunta,
+  dashRentabilidad: DashRentabilidad,
+  dashPronostico: DashPronostico,
+  dashReparto: DashReparto,
+  dashSensores: DashSensores,
 };
 
 export type ClaveDePantalla = keyof typeof PANTALLAS;

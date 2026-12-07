@@ -1009,16 +1009,217 @@ export const capacidades: {
       slug: 'visibilidad-en-tiempo-real',
       nombre: 'Dashboards',
       resumen:
-        'Flotas, depósitos y sucursales a la vista mientras operan: seguimiento en vivo, sensores, visión por computadora y drones.',
-      titular: 'La operación a la vista mientras ocurre, no en el informe del mes siguiente.',
+        'Ventas, stock, caja, cobranzas y reparto en una sola pantalla que se actualiza sola, te avisa por WhatsApp y te contesta lo que le preguntes.',
+      titular: 'Enterate hoy, no en el informe del mes que viene.',
       texto:
-        'Cuando la operación está repartida entre vehículos, depósitos y sucursales, el problema es enterarse a tiempo. Diseñamos e integramos la tecnología para verla en vivo y para que el sistema avise antes de que alguien tenga que ir a mirar.',
+        'Los reportes de tu sistema muestran un sistema por vez, y un tablero común hay que acordarse de abrirlo. El nuestro junta todo tu negocio en una pantalla, se actualiza solo y te avisa por WhatsApp cuando algo se sale de lo normal.',
+      // Los cuatro primeros son los que se ven en la portada.
       entregables: [
+        'Ventas, stock, caja, cobranzas y reparto en una sola pantalla',
+        'Avisos en tu WhatsApp cuando algo se sale de lo normal',
+        'Preguntas en castellano, contestadas con tus números',
+        'Datos que llegan solos, sin planillas ni cargas a mano',
+        'El resumen del día, todas las mañanas',
+        'Rentabilidad por producto, sucursal y canal',
+        'Proyección de caja con lo que entra y lo que sale',
+        'Una vista para cada rol: dueño, sucursal, depósito',
         'Seguimiento en vivo de unidades y entregas',
-        'Tableros de operación que se alimentan solos',
-        'Lectura con escáner, código de barras y QR en cada movimiento',
-        'Integración de sensores y cámaras al sistema',
-        'Relevamiento de depósitos con drones e imagen infrarroja',
+        'Sensores, cámaras y relevamiento con drones, en el mismo tablero',
+      ],
+      tituloSeo: 'Dashboards y tableros de control en vivo para empresas',
+      boton: 'Quiero mi tablero',
+      whatsapp: 'Hola Valtus, quiero ver mi empresa en un tablero.',
+      cinta: [
+        'Ventas',
+        'Stock',
+        'Caja',
+        'Cobranzas',
+        'Reparto',
+        'En vivo',
+        'En tu celular',
+        'Avisos por WhatsApp',
+        'Resumen de cada mañana',
+        'Preguntale',
+        'Rentabilidad',
+        'Proyección de caja',
+        'Sin planillas',
+        'Todas tus sucursales',
+        'Sensores y cámaras',
+        'Lo armamos nosotros',
+      ],
+      // Condiciones de la oferta, no resultados. No se publica cómo se cobra,
+      // la permanencia ni mínimos (Leo, 7/12/2026).
+      cifras: [
+        { numero: '1', unidad: 'pantalla', rotulo: 'Ventas, stock, caja, cobranzas y reparto de todas tus sucursales, en el mismo lugar.' },
+        { numero: '0', unidad: 'planillas', rotulo: 'Los datos llegan solos desde tus sistemas. Nadie exporta, copia ni pega.' },
+        { numero: '8', unidad: 'AM', rotulo: 'A esa hora ya tenés en tu WhatsApp el resumen de ayer. Y si algo se sale de lo normal, te enterás en el momento.' },
+      ],
+      // El producto completo. Qué está hecho y qué falta armar está en el
+      // informe (ValtusERP/reports/ValtusDashboards_producto_2026-12.md).
+      recorrido: {
+        titulo: 'Un tablero que te avisa, te contesta y se adelanta.',
+        lista: [
+          {
+            nombre: 'Tu empresa en una pantalla',
+            texto:
+              'Ventas, caja, stock, cobranzas y entregas de todas tus sucursales, con un semáforo por área. Abrís el celular y en diez segundos sabés cómo viene el día.',
+            puntos: [
+              'Todas las sucursales y los canales, juntos',
+              'En el celular, en la computadora o en una pantalla del local',
+              'Cada rol ve lo suyo: dueño, sucursal, depósito',
+            ],
+            pantalla: 'dashHoy',
+          },
+          {
+            nombre: 'Se alimenta solo y los números coinciden',
+            texto:
+              'El problema de casi todos los tableros es de dónde sacan los datos: una planilla que alguien actualiza cuando puede. Nosotros conectamos tus sistemas y, antes de mostrarte un gráfico, comprobamos con vos que los números coinciden. Si el sistema de gestión es el nuestro, ya viene conectado.',
+            puntos: [
+              'Tu sistema, tu tienda, bancos, MercadoPago y publicidad',
+              'También tus planillas, si las seguís usando',
+              'El mismo número en la caja, en el banco y en el tablero',
+            ],
+            pantalla: 'dashFuentes',
+          },
+          {
+            nombre: 'Te avisa antes de que vayas a mirar',
+            texto:
+              'Un tablero que hay que acordarse de abrir termina sin que nadie lo mire. El tuyo te escribe por WhatsApp: el resumen todas las mañanas y un aviso cuando algo se sale de lo normal.',
+            puntos: [
+              'El resumen de ayer, cada mañana',
+              'Avisos de stock, caja, ventas y cobranzas',
+              'Vos elegís qué te avisa, y a quién',
+            ],
+            pantalla: 'dashAviso',
+          },
+          {
+            nombre: 'Le preguntás como a un gerente',
+            texto:
+              'No dependés de quien sabe armar el informe ni esperás a que tenga tiempo. Escribís la pregunta en castellano y te contesta con el número y el gráfico, sobre todo tu negocio y no sobre un solo sistema.',
+            puntos: [
+              'Preguntas en castellano, sin fórmulas',
+              'Responde con tus datos, no con generalidades',
+              'Te propone la pregunta siguiente',
+            ],
+            pantalla: 'dashPregunta',
+          },
+          {
+            nombre: 'Sabés qué te deja plata',
+            texto:
+              'Vender mucho no es ganar mucho. Ves el margen de cada producto, cada sucursal y cada canal, y encontrás lo que se vende bien y deja poco.',
+            puntos: [
+              'Margen por producto, sucursal y canal',
+              'Lo que más se vende contra lo que más deja',
+              'Con tus costos reales, al día',
+            ],
+            pantalla: 'dashRentabilidad',
+          },
+          {
+            nombre: 'Ves lo que viene',
+            texto:
+              'Con los cheques, las cuentas a cobrar y los pagos que ya están cargados, el tablero proyecta tu caja. El faltante lo ves con semanas de anticipación, no el día que hay que pagar.',
+            puntos: [
+              'Proyección de caja de los próximos 30 días',
+              'Qué producto se va a agotar, y cuándo',
+              'Las cobranzas que vencen esta semana',
+            ],
+            pantalla: 'dashPronostico',
+          },
+          {
+            nombre: 'La calle, en vivo',
+            texto:
+              'Dónde está cada unidad, qué entrega viene demorada y cuál no se pudo hacer. Sin llamar a nadie para preguntar.',
+            puntos: [
+              'Cada unidad y cada entrega, en el mapa',
+              'Aviso cuando una entrega se demora',
+              'El cliente recibe el estado de su pedido',
+            ],
+            pantalla: 'dashReparto',
+          },
+          {
+            nombre: 'También lo que ningún sistema registra',
+            texto:
+              'Hay cosas que no pasan por una caja ni por un escáner. Las sumamos con sensores, cámaras y drones, y llegan al mismo tablero.',
+            puntos: [
+              'Temperatura, puertas y consumo, con sensores',
+              'Cámaras que cuentan gente, filas y movimientos',
+              'Inventario del depósito con drones',
+            ],
+            pantalla: 'dashSensores',
+          },
+        ],
+      },
+      pasos: {
+        titulo: 'Lo armamos con tus números, no con un ejemplo.',
+        lista: [
+          // Nombres cortos: en el teléfono cada uno tiene que entrar en un renglón del mazo.
+          { nombre: 'Tus preguntas', texto: 'Empezamos por lo que necesitás saber para decidir, no por los gráficos: qué mirás todos los días y de qué te enterás tarde.' },
+          { nombre: 'Tus datos', texto: 'Conectamos tus sistemas, tus bancos y tus planillas, y revisamos con vos que los números coincidan.' },
+          { nombre: 'Tu tablero', texto: 'Lo armamos con tus datos reales y lo ajustamos hasta que lo que ves sea lo que usás.' },
+          { nombre: 'Tus avisos', texto: 'Definimos qué te avisa, a quién y por dónde. Y sale el primer resumen de la mañana.' },
+          { nombre: 'Lo afinamos', texto: 'Tu negocio cambia y el tablero también. Lo revisamos con vos y lo vamos mejorando.' },
+        ],
+      },
+      preguntas: [
+        {
+          pregunta: '¿En qué se diferencia de los reportes que ya trae mi sistema?',
+          respuesta:
+            'Un reporte muestra un sistema por vez y hay que ir a buscarlo. El tablero junta todos, se actualiza solo, te avisa cuando algo se sale de lo normal y te contesta lo que le preguntes.',
+        },
+        {
+          pregunta: 'Ya tengo un tablero y nadie lo mira. ¿Por qué este sería distinto?',
+          respuesta:
+            'Porque no hay que abrirlo: el resumen llega todas las mañanas a tu WhatsApp y los avisos llegan cuando pasa algo. Y porque lo armamos a partir de las decisiones que tomás, no de los gráficos que se pueden hacer.',
+        },
+        {
+          pregunta: '¿Necesito tener un sistema de ustedes?',
+          respuesta:
+            'No. Conectamos el sistema que tengas, tu tienda, tus bancos y tus planillas. Si además tenés nuestro sistema de gestión, el tablero ya viene conectado y los datos están al momento.',
+        },
+        {
+          pregunta: '¿Y si hoy mis datos están desordenados?',
+          respuesta:
+            'Es lo más común, y es parte del trabajo. Antes de armar el tablero ordenamos de dónde sale cada número, para que confíes en lo que ves.',
+        },
+        {
+          pregunta: '¿Cada cuánto se actualizan los datos?',
+          respuesta:
+            'Depende de la fuente. Con nuestro sistema, al momento. Con otros, tan seguido como lo permita cada uno. En el tablero siempre ves de cuándo es cada dato.',
+        },
+        {
+          pregunta: '¿Lo puedo ver en el celular?',
+          respuesta:
+            'Sí, está pensado para abrirlo en el teléfono. Y el resumen del día y los avisos te llegan por WhatsApp, sin abrir nada.',
+        },
+        {
+          pregunta: '¿Quién ve qué?',
+          respuesta:
+            'Cada persona ve lo que le corresponde: el dueño, todo; el encargado, su sucursal; el depósito, sus pedidos. Los permisos los definís vos.',
+        },
+        {
+          pregunta: '¿Tengo que saber de planillas o de informes?',
+          respuesta:
+            'No. El tablero lo armamos nosotros, y lo que quieras saber se lo preguntás escribiendo, en castellano.',
+        },
+        {
+          pregunta: '¿Puedo pedir cambios después?',
+          respuesta:
+            'Sí. El tablero se ajusta cuando tu negocio cambia: un indicador nuevo, una sucursal más, otro aviso.',
+        },
+        {
+          pregunta: '¿Hacen seguimiento de flota y de entregas?',
+          respuesta:
+            'Sí. Ves cada unidad y cada entrega en el mapa, con un aviso cuando algo se demora.',
+        },
+        {
+          pregunta: '¿Y sensores, cámaras o drones?',
+          respuesta:
+            'Sí, cuando la operación lo necesita: la temperatura de una cámara de frío, la gente en un local, el inventario de un depósito. Lo diseñamos a medida y llega al mismo tablero.',
+        },
+        {
+          pregunta: '¿De quién son los datos?',
+          respuesta: 'Tuyos. Los podés exportar cuando quieras.',
+        },
       ],
     },
   ],
