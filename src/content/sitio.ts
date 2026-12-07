@@ -790,16 +790,221 @@ export const capacidades: {
       slug: 'marketing-digital',
       nombre: 'Marketing digital',
       resumen:
-        'Campañas, contenido y posicionamiento medidos contra la venta cerrada, no contra los clics.',
+        'Publicidad en Meta, Google y Mercado Libre medida contra lo que facturaste y lo que te quedó, no contra los clics.',
       titular: 'Marketing que se mide contra lo que facturás.',
       texto:
-        'Planificamos y ejecutamos la pauta, el contenido y el posicionamiento con un plan detrás. Y como el sistema sabe qué se vendió, la medición es contra la facturación y el margen, no contra el alcance.',
+        'Antes de invertir un peso revisamos tu tienda. Después hacemos las campañas y las piezas, y conectamos tus ventas reales con Meta y Google. Vos ves cuánto pusiste, cuánto vendiste y cuánto te quedó.',
+      // Los cuatro primeros son los que se ven en la portada.
       entregables: [
-        'Estrategia y campañas en Meta y Google Ads',
-        'Contenido, identidad y redes con una sola voz',
-        'Medición contra la venta real: invertido, facturado y margen',
-        'Revisión de la tienda antes de invertir en traerle gente',
+        'Campañas en Meta, Google, Mercado Libre y TikTok',
+        'Tablero al día: lo invertido, lo vendido y lo que te quedó',
+        'Revisión de tu tienda antes de invertir en traerle gente',
+        'Las cuentas publicitarias, a tu nombre',
+        'Tus ventas reales conectadas con Meta y Google, también las del local y las de WhatsApp',
+        'Anuncios al día con tu stock y tu margen',
+        'Piezas nuevas todos los meses, puestas a prueba',
+        'Campañas a tu propia base por WhatsApp y correo, para que vuelvan a comprar',
+        'Posicionamiento en Google, en el mapa y en las respuestas de inteligencia artificial',
+        'Contenido y redes con una sola voz',
         'Plan mensual por escrito',
+      ],
+      tituloSeo: 'Marketing digital medido en ventas: Meta, Google y Mercado Libre',
+      boton: 'Quiero vender más',
+      whatsapp: 'Hola Valtus, quiero hacer publicidad que se mida en ventas.',
+      cinta: [
+        'Meta',
+        'Google',
+        'Instagram',
+        'Mercado Libre',
+        'TikTok',
+        'Medido contra tu facturación',
+        'Tu margen a la vista',
+        'La venta vuelve a las plataformas',
+        'Anuncios al día con tu stock',
+        'Piezas a prueba',
+        'WhatsApp y correo',
+        'Clientes que vuelven',
+        'El mapa de Google',
+        'Respuestas de IA',
+        'Las cuentas son tuyas',
+        'Plan por escrito',
+      ],
+      // Condiciones de la oferta, no resultados. Pendientes del visto bueno de
+      // Leo (ValtusERP/reports/ValtusMKT_producto_2026-12.md, sección 9).
+      // Cómo se cobra NO se publica: tampoco "no cobramos un porcentaje de tu
+      // inversión", que es una forma de decirlo.
+      cifras: [
+        { numero: '1', unidad: 'tablero', rotulo: 'Lo invertido, lo vendido y lo que te quedó, al día. Sin esperar el informe de fin de mes.' },
+        { numero: '100', unidad: '%', rotulo: 'Tuyo. Las cuentas publicitarias, los públicos y los datos quedan a tu nombre.' },
+        { numero: '0', unidad: 'intermediarios', rotulo: 'Lo que invertís en publicidad va directo a Meta y a Google. No pasa por nosotros.' },
+      ],
+      // El producto completo. Qué está hecho y qué falta armar está en el
+      // informe. No se nombra a ningún competidor ni se promete un resultado.
+      recorrido: {
+        titulo: 'Publicidad que sabe lo que vendiste.',
+        lista: [
+          {
+            nombre: 'Medimos contra lo que te queda',
+            texto:
+              'No te mostramos clics ni «me gusta». Cruzamos lo que invertiste con lo que facturaste y con lo que costó la mercadería, y ves cuánto te quedó de verdad.',
+            puntos: [
+              'Lo invertido, lo vendido y lo que te quedó',
+              'Cuánto costó conseguir cada venta',
+              'Al día, sin esperar el informe de fin de mes',
+            ],
+            pantalla: 'mktResultado',
+          },
+          {
+            nombre: 'Primero revisamos tu tienda',
+            texto:
+              'Traer gente a una tienda que no convierte es plata tirada. Antes de invertir miramos dónde se te va la venta y lo arreglamos.',
+            puntos: [
+              'Dónde abandona el que entra a tu tienda',
+              'Velocidad, envíos, cuotas y medios de pago',
+              'Lo que hay que arreglar, antes del primer anuncio',
+            ],
+            pantalla: 'mktDiagnostico',
+          },
+          {
+            nombre: 'Meta y Google aprenden de tus ventas',
+            texto:
+              'Conectamos tus ventas reales con las plataformas: las de la tienda, las de WhatsApp y las del local. Así aprenden a mostrarle tu anuncio a la gente que compra, no a la que solo mira.',
+            puntos: [
+              'También las ventas del local y las de WhatsApp',
+              'Cada venta, con su importe',
+              'No depende de lo que alcance a ver el navegador',
+            ],
+            pantalla: 'mktSenal',
+          },
+          {
+            nombre: 'Se anuncia lo que hay y lo que deja',
+            texto:
+              'Los anuncios siguen a tu stock y a tu margen. Lo que se agota se pausa solo, y la inversión va a los productos que más te dejan.',
+            puntos: [
+              'Sin stock, el anuncio se pausa solo',
+              'Vuelve a salir cuando reponés',
+              'Más inversión donde hay más margen',
+            ],
+            pantalla: 'mktCatalogo',
+          },
+          {
+            nombre: 'Gana la pieza que vende',
+            texto:
+              'No discutimos qué anuncio gusta más. Probamos fotos, videos y textos distintos, y la inversión va a la pieza que consigue ventas más baratas.',
+            puntos: [
+              'Piezas nuevas todos los meses',
+              'Fotos, videos y carruseles, a prueba',
+              'La que no vende se apaga',
+            ],
+            pantalla: 'mktCreativos',
+          },
+          {
+            nombre: 'Nadie espera una respuesta',
+            texto:
+              'El que escribe por un anuncio a las diez de la noche recibe respuesta en el momento. Con nuestro agente de inteligencia artificial, esa consulta se convierte en una venta cobrada.',
+            puntos: [
+              'Respuesta al momento, a toda hora',
+              'El pedido y el cobro, adentro del chat',
+              'Sabés qué anuncio trajo cada venta',
+            ],
+            pantalla: 'mktRespuesta',
+          },
+          {
+            nombre: 'Tus clientes vuelven a comprar',
+            texto:
+              'El cliente más barato es el que ya te compró. Le escribimos por WhatsApp y por correo en el momento justo, y ves cuánto vendiste sin pagar un anuncio.',
+            puntos: [
+              'Al que hace tiempo no compra',
+              'Al que dejó el carrito sin terminar',
+              'Por WhatsApp y por correo, a tu propia base',
+            ],
+            pantalla: 'mktRecompra',
+          },
+          {
+            nombre: 'Te encuentran cuando te buscan',
+            texto:
+              'Trabajamos tu sitio, tu ficha de Google y tu contenido para que aparezcas cuando buscan lo que vendés: en los resultados, en el mapa y en las respuestas de la inteligencia artificial.',
+            puntos: [
+              'Posicionamiento en Google, todos los meses',
+              'Tu local en el mapa, con reseñas y horarios',
+              'Tu marca en las respuestas de la inteligencia artificial',
+            ],
+            pantalla: 'mktBusqueda',
+          },
+        ],
+      },
+      pasos: {
+        titulo: 'Primero el diagnóstico. Después la inversión.',
+        lista: [
+          // Nombres cortos: en el teléfono cada uno tiene que entrar en un renglón del mazo.
+          { nombre: 'El diagnóstico', texto: 'Miramos tu tienda, tus números y tus cuentas publicitarias. Te decimos qué hay que arreglar antes de invertir.' },
+          { nombre: 'La medición', texto: 'Conectamos tus ventas con Meta y Google y armamos tu tablero. Desde el primer día se mide contra tu facturación.' },
+          { nombre: 'El plan', texto: 'Por escrito: qué se va a hacer este mes, con cuánta inversión y qué vamos a medir.' },
+          { nombre: 'Las campañas', texto: 'Salen los anuncios y las piezas, y empiezan las pruebas. Lo que no vende se apaga.' },
+          { nombre: 'La revisión', texto: 'Todos los meses nos sentamos con vos, con los números contra tu facturación, y armamos el plan siguiente.' },
+        ],
+      },
+      preguntas: [
+        {
+          pregunta: '¿En qué se diferencian de una agencia de marketing?',
+          respuesta:
+            'En contra de qué se mide. Lo habitual es un informe con clics, alcance y «me gusta». Nosotros medimos contra lo que facturaste y lo que te quedó, y además trabajamos lo que hace que un anuncio venda: tu tienda, tu stock y la respuesta al cliente.',
+        },
+        {
+          pregunta: '¿Necesito tener un sistema de ustedes?',
+          respuesta:
+            'No, se contrata solo y trabajamos con la tienda que tengas. Si además tenés nuestro sistema de gestión o nuestra tienda, las ventas, el stock y el margen llegan solos a la medición, sin cargar nada a mano.',
+        },
+        {
+          pregunta: '¿La inversión en publicidad la pago aparte?',
+          respuesta:
+            'Sí. Lo que invertís va directo a Meta, a Google o a Mercado Libre, con tu medio de pago. No pasa por nosotros.',
+        },
+        {
+          pregunta: '¿De quién son las cuentas publicitarias?',
+          respuesta:
+            'Tuyas. Las cuentas, los públicos y el historial quedan a tu nombre desde el primer día. Si ya las tenés, trabajamos sobre las tuyas.',
+        },
+        {
+          pregunta: '¿Cuánto tengo que invertir en publicidad?',
+          respuesta:
+            'Lo definimos con vos en el diagnóstico, según tu margen y lo que querés lograr. Y si con ese presupuesto no vale la pena, te lo decimos antes de empezar.',
+        },
+        {
+          pregunta: '¿En cuánto tiempo se ven resultados?',
+          respuesta:
+            'Depende de tu rubro y de cómo esté tu tienda hoy, y no te vamos a prometer un número. Lo que sí ves desde el primer mes es en qué se fue cada peso y qué vendió.',
+        },
+        {
+          pregunta: 'Tengo tienda y no vende. ¿Es un problema de publicidad?',
+          respuesta:
+            'Puede ser que no entre gente o puede ser la tienda. Lo miramos antes de proponerte invertir: traer visitas a una tienda que no convierte es plata tirada.',
+        },
+        {
+          pregunta: '¿Las fotos y los videos de los anuncios los hacen ustedes?',
+          respuesta:
+            'Armamos las piezas: diseño, edición de video y textos, con tu material o con el que haga falta producir. Si se necesitan fotos o videos nuevos de tus productos, lo coordinamos con vos.',
+        },
+        {
+          pregunta: '¿También manejan las redes?',
+          respuesta:
+            'Sí. Armamos el calendario de contenido con la misma voz que tus anuncios, para que tu marca diga lo mismo en todos lados.',
+        },
+        {
+          pregunta: '¿Hacen publicidad en Mercado Libre?',
+          respuesta:
+            'Sí. Si vendés ahí, manejamos tu publicidad adentro de Mercado Libre y la medimos igual que el resto: contra lo que vendiste y lo que te quedó.',
+        },
+        {
+          pregunta: '¿Cada cuánto veo los resultados?',
+          respuesta:
+            'Cuando quieras: el tablero está al día. Y una vez por mes lo revisamos juntos y definimos el plan del mes siguiente.',
+        },
+        {
+          pregunta: '¿Y si un día me quiero ir?',
+          respuesta:
+            'Te llevás todo. Las cuentas publicitarias, los públicos, las piezas y el historial son tuyos.',
+        },
       ],
     },
     {

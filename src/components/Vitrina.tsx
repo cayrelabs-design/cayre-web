@@ -784,7 +784,7 @@ export const VITRINA_DE_SERVICIO: Record<string, Pareja> = {
   'e-commerce': ['tienda', 'mayoristaDeLaTienda'],
   'sistemas-de-gestion': ['gestionTablero', 'gestionVentas'],
   'crm-ia': ['crm', 'crmVenta'],
-  'marketing-digital': ['marketing', 'tienda'],
+  'marketing-digital': ['marketing', 'mktResultado'],
   'visibilidad-en-tiempo-real': ['dashboards', 'seguimiento'],
   'estudio-de-la-operacion': ['consultoria', 'tablero'],
 };

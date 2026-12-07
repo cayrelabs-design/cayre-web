@@ -11,6 +11,16 @@ import {
   GestionVentas,
 } from './PantallasGestion';
 import { CrmAgente, CrmBandeja, CrmCampana, CrmEmbudo, CrmFicha, CrmOrigen, CrmPruebas, CrmVenta } from './PantallasCrm';
+import {
+  MktBusqueda,
+  MktCatalogo,
+  MktCreativos,
+  MktDiagnostico,
+  MktRecompra,
+  MktRespuesta,
+  MktResultado,
+  MktSenal,
+} from './PantallasMarketing';
 
 /**
  * El muro de soluciones: la imagen de la portada.
@@ -787,6 +797,14 @@ export const PANTALLAS = {
   crmEmbudo: CrmEmbudo,
   crmCampana: CrmCampana,
   crmOrigen: CrmOrigen,
+  mktResultado: MktResultado,
+  mktDiagnostico: MktDiagnostico,
+  mktSenal: MktSenal,
+  mktCatalogo: MktCatalogo,
+  mktCreativos: MktCreativos,
+  mktRespuesta: MktRespuesta,
+  mktRecompra: MktRecompra,
+  mktBusqueda: MktBusqueda,
 };
 
 export type ClaveDePantalla = keyof typeof PANTALLAS;
