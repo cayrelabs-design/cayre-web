@@ -31,6 +31,7 @@ import {
   ConsPrioridad,
   ConsSeguimiento,
 } from './PantallasConsultoria';
+import { PosArqueo, PosCobro, PosPrecios, PosReporte, PosTalles, ValpaqChofer, ValpaqIngreso, ValpaqLiquidacion, ValpaqRutas, ValpaqSeguimiento } from './PantallasPlataformas';
 import { AppCliente, AppConectada, AppEquipo, AppProblema, AppPrototipo, AppSistema, AppTienda, AppUso } from './PantallasApps';
 import {
   MktBusqueda,
@@ -850,6 +851,16 @@ export const PANTALLAS = {
   appSistema: AppSistema,
   appTienda: AppTienda,
   appUso: AppUso,
+  posCobro: PosCobro,
+  posTalles: PosTalles,
+  posArqueo: PosArqueo,
+  posPrecios: PosPrecios,
+  posReporte: PosReporte,
+  valpaqIngreso: ValpaqIngreso,
+  valpaqRutas: ValpaqRutas,
+  valpaqChofer: ValpaqChofer,
+  valpaqSeguimiento: ValpaqSeguimiento,
+  valpaqLiquidacion: ValpaqLiquidacion,
 };
 
 export type ClaveDePantalla = keyof typeof PANTALLAS;

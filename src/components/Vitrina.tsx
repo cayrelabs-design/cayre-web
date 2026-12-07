@@ -802,6 +802,86 @@ function VentanaApps() {
   );
 }
 
+/* ── Valpaq: la operación del día de un reparto ───────────────────────── */
+function VentanaValpaq() {
+  const rutas: [string, string, number, number][] = [
+    ['Zona norte', 'M. Sosa', 92, 108],
+    ['Centro', 'L. Paz', 101, 104],
+    ['Zona oeste', 'R. Díaz', 74, 96],
+    ['Zona sur', 'J. Vera', 88, 102],
+  ];
+  const origenes: [string, number, string][] = [
+    ['Mercado Libre', 812, '#4fb4ee'],
+    ['Tiendas online', 304, '#3dd68c'],
+    ['Planilla', 104, '#a9defa'],
+    ['A mano', 28, '#f5a524'],
+  ];
+  const novedades: [string, string, string][] = [
+    ['Ausente', 'Av. Mitre 1420 · se reprograma', '13:42'],
+    ['Dirección incorrecta', 'Calle 12 n.º 380 · avisado a la tienda', '13:20'],
+  ];
+  return (
+    <Grande titulo="Valpaq · Operación de hoy">
+      <div className="flex">
+        <Lateral marca="Valpaq" items={['Hoy', 'Envíos', 'Rutas', 'Choferes', 'Clientes', 'Liquidaciones']} activo="Hoy" />
+        <div className="min-w-0 flex-1 p-3.5">
+          <div className="grid grid-cols-4 gap-2">
+            <Cifra rotulo="Envíos de hoy" valor="1.248" />
+            <Cifra rotulo="Entregados" valor="986" verde />
+            <Cifra rotulo="En camino" valor="228" />
+            <Cifra rotulo="Con novedad" valor="34" />
+          </div>
+          <div className="mt-3 grid grid-cols-[1.35fr_1fr] gap-3">
+            <div>
+              <p className="flex items-baseline justify-between text-[11px] font-semibold text-white">
+                Rutas en la calle <span className="text-[9px] font-normal text-white/45">14 choferes</span>
+              </p>
+              <ul className="mt-1.5 flex flex-col">
+                {rutas.map(([zona, chofer, hechas, total]) => (
+                  <li key={zona} className="flex items-center gap-2.5 border-b border-white/[0.07] py-[0.4375rem] text-[10px]">
+                    <span className="w-[4.75rem] flex-none leading-tight">
+                      <b className="block font-semibold text-white">{zona}</b>
+                      <span className="text-[8.5px] text-white/45">{chofer}</span>
+                    </span>
+                    <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                      <span className="block h-full rounded-full bg-[#4fb4ee]" style={{ width: `${Math.round((hechas / total) * 100)}%` }} />
+                    </span>
+                    <span className="w-[3.25rem] flex-none text-right text-white/70">
+                      {hechas} / {total}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold text-white">Por dónde entraron</p>
+              <ul className="mt-1.5 flex flex-col gap-1.5">
+                {origenes.map(([origen, cantidad, color]) => (
+                  <li key={origen} className="flex items-center gap-2 text-[10px] text-white/75">
+                    <span className="size-2 flex-none rounded-[3px]" style={{ background: color }} />
+                    <span className="flex-1">{origen}</span>
+                    <b className="font-semibold text-white">{cantidad}</b>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <p className="mt-3 text-[11px] font-semibold text-white">Novedades</p>
+          <ul className="mt-1.5 flex flex-col gap-1.5">
+            {novedades.map(([tipo, detalle, hora]) => (
+              <li key={tipo} className="flex items-center gap-2.5 rounded-lg bg-white/[0.045] px-2.5 py-1.5 text-[10px]">
+                <span className="flex-none rounded-full bg-[#f5a524]/20 px-2 py-0.5 text-[9px] font-semibold text-[#f5a524]">{tipo}</span>
+                <span className="min-w-0 flex-1 truncate text-white/65">{detalle}</span>
+                <span className="flex-none text-[9px] text-white/40">{hora}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Grande>
+  );
+}
+
 const VENTANAS = {
   tienda: VentanaTienda,
   gestion: VentanaGestion,
@@ -811,6 +891,7 @@ const VENTANAS = {
   dashboards: VentanaDashboards,
   consultoria: VentanaConsultoria,
   apps: VentanaApps,
+  valpaq: VentanaValpaq,
   pos: VentanaPos,
 };
 
@@ -873,5 +954,6 @@ export const VITRINA_DE_SERVICIO: Record<string, Pareja> = {
 export const VITRINA_DE_PLATAFORMA: Record<string, Pareja> = {
   valtus360: ['gestion', 'tablero'],
   crm: ['crm', 'campana'],
-  pos: ['pos', 'deposito'],
+  pos: ['pos', 'posTalles'],
+  valpaq: ['valpaq', 'valpaqChofer'],
 };

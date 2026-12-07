@@ -4,18 +4,26 @@ import Link from 'next/link';
 import { useActionState, useEffect, useRef, useState } from 'react';
 import { enviarConsulta } from '@/app/acciones';
 import { contacto } from '@/content/landing';
+import { PRUEBA } from '@/content/productos';
 import { type CampoConsulta, estadoInicial } from '@/lib/consulta';
 import { Icono } from './Icono';
 
 // Los campos son una línea, no una caja (clase campo-linea, en globals.css).
 const estiloCampo = 'campo-linea';
 
-export function FormularioConsulta({ asunto: asuntoDeLaPagina = '' }: { asunto?: string }) {
+/**
+ * El formulario del cierre.
+ *
+ * Con `prueba` (el nombre de una plataforma) es el pedido de prueba gratis:
+ * mismos campos y mismo guardado, con otras palabras y el asunto
+ * "Prueba gratis · Plataforma" adelante del mensaje.
+ */
+export function FormularioConsulta({ asunto: asuntoDeLaPagina = '', prueba }: { asunto?: string; prueba?: string }) {
   const [estado, accion, enviando] = useActionState(enviarConsulta, estadoInicial);
   const inicio = useRef<HTMLInputElement>(null);
   // Por qué servicio escriben. En una página de servicio ya se sabe; en la
   // portada lo dice el botón que tocaron ("Quiero esto" lleva data-asunto).
-  const [asunto, setAsunto] = useState(asuntoDeLaPagina);
+  const [asunto, setAsunto] = useState(prueba ? `Prueba gratis · ${prueba}` : asuntoDeLaPagina);
 
   useEffect(() => {
     const alTocar = (e: MouseEvent) => {
@@ -36,9 +44,11 @@ export function FormularioConsulta({ asunto: asuntoDeLaPagina = '' }: { asunto?:
     return (
       <div role="status" className="flex flex-col gap-4 border-t border-texto/20 pt-8">
         <p className="font-display text-titulo-3 font-medium tracking-tight text-texto">
-          Recibimos tu consulta.
+          {prueba ? PRUEBA.cierre.recibido : 'Recibimos tu consulta.'}
         </p>
-        <p className="text-lectura text-texto-2">Te respondemos en menos de 4 horas hábiles.</p>
+        <p className="text-lectura text-texto-2">
+          {prueba ? PRUEBA.cierre.recibidoTexto : 'Te respondemos en menos de 4 horas hábiles.'}
+        </p>
         <a
           href={`mailto:${contacto.email}`}
           className="boton boton-secundario self-start"
@@ -108,13 +118,13 @@ export function FormularioConsulta({ asunto: asuntoDeLaPagina = '' }: { asunto?:
         <p className="-mt-3 text-chico text-texto-3 sm:col-span-2">Con uno de los dos alcanza.</p>
       </div>
 
-      <Campo etiqueta="Qué querés resolver" nombre="mensaje" error={error('mensaje')}>
+      <Campo etiqueta={prueba ? PRUEBA.cierre.campo : 'Qué querés resolver'} nombre="mensaje" error={error('mensaje')}>
         <textarea
           id="mensaje"
           name="mensaje"
           rows={3}
           required
-          placeholder="Contalo como se lo contarías a un colega."
+          placeholder={prueba ? PRUEBA.cierre.ayuda : 'Contalo como se lo contarías a un colega.'}
           defaultValue={valor('mensaje')}
           {...aria('mensaje', error('mensaje'))}
           className={`${estiloCampo} resize-y`}
@@ -142,7 +152,7 @@ export function FormularioConsulta({ asunto: asuntoDeLaPagina = '' }: { asunto?:
         disabled={enviando}
         className="boton boton-primario self-start disabled:opacity-60"
       >
-        {enviando ? 'Enviando…' : 'Enviar consulta'}
+        {enviando ? 'Enviando…' : prueba ? PRUEBA.cierre.enviar : 'Enviar consulta'}
         {!enviando && <Icono nombre="flecha" className="size-4" />}
       </button>
 

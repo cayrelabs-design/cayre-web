@@ -1,18 +1,21 @@
 import Link from 'next/link';
-import { SISTEMAS } from '@/content/productos';
+import { PRUEBA, SISTEMAS } from '@/content/productos';
 import { plataformas } from '@/content/sitio';
 import { Icono } from './Icono';
 import { Vitrina, VITRINA_DE_PLATAFORMA } from './Vitrina';
 
 /**
- * Las plataformas propias: tres paneles que se abren como un abanico.
+ * Las plataformas: cuatro paneles que se abren como un abanico.
  *
- * Los tres productos están uno al lado del otro. El elegido ocupa casi todo
+ * Los cuatro productos están uno al lado del otro. El elegido ocupa casi todo
  * el ancho, en azul pleno, con su pantalla grande al lado, qué hace y los
- * botones; los otros dos quedan como franjas angostas con el nombre. Al tocar
+ * botones; los otros quedan como franjas angostas con el nombre. Al tocar
  * una franja, se abre esa y se cierra la anterior.
  *
- * Por dentro es una opción de tres (<input type="radio">, con la franja como
+ * Son productos que el cliente usa por su cuenta: el botón principal lleva a
+ * empezar la prueba gratis, en la página de cada una.
+ *
+ * Por dentro es una opción de cuatro (<input type="radio">, con la franja como
  * su etiqueta) y el cambio lo hace el CSS: anda sin JavaScript y se recorre
  * con las flechas del teclado. En el teléfono los paneles van uno debajo del
  * otro. Los datos salen de src/content/productos.ts, los mismos de cada
@@ -75,8 +78,8 @@ export function Plataformas() {
                       ))}
                     </ul>
                     <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                      <Link href="/#contacto" className="boton boton-primario">
-                        Quiero verlo funcionando
+                      <Link href={sistema.registro ?? `/sistemas/${p.slug}#probar`} className="boton boton-primario">
+                        {PRUEBA.boton}
                         <Icono nombre="flecha" className="size-4" />
                       </Link>
                       <Link href={`/sistemas/${p.slug}`} className="boton boton-secundario">

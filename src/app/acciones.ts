@@ -3,6 +3,7 @@
 import { headers } from 'next/headers';
 import { esquemaContacto } from '@/lib/agente/contacto';
 import { type CampoConsulta, type EstadoConsulta, esquemaConsulta } from '@/lib/consulta';
+import { SISTEMAS } from '@/content/productos';
 import { capacidades, plataformas } from '@/content/sitio';
 import { baseConfigurada, consultasRecientes, guardarConsulta, huellaDeIp } from '@/lib/consultas-db';
 
@@ -10,8 +11,13 @@ const MAXIMO_POR_CONEXION = 3; // consultas cada 10 minutos desde una misma cone
 const TIEMPO_MINIMO_MS = 3000; // una persona tarda más que esto en completar el formulario
 
 // De qué página o botón vino la consulta. Solo se aceptan los nombres de
-// nuestros servicios y plataformas: cualquier otra cosa se descarta.
-const ASUNTOS = new Set([...capacidades.lista.map((c) => c.nombre), ...plataformas.lista.map((p) => p.nombre)]);
+// nuestros servicios y plataformas, y el pedido de prueba gratis de cada
+// plataforma: cualquier otra cosa se descarta.
+const ASUNTOS = new Set([
+  ...capacidades.lista.map((c) => c.nombre),
+  ...plataformas.lista.map((p) => p.nombre),
+  ...SISTEMAS.map((p) => `Prueba gratis · ${p.nombre}`),
+]);
 
 function texto(datos: FormData, campo: string) {
   const valor = datos.get(campo);

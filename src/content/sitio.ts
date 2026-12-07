@@ -35,7 +35,7 @@ export const portada = {
  * en `capacidades`, más abajo.
  */
 export const servicios: { etiqueta: string; titulo: string; orden: string[]; gancho: Record<string, string> } = {
-  etiqueta: 'Qué hacemos',
+  etiqueta: 'Servicios · Lo hacemos nosotros',
   titulo: 'Todo lo que tu empresa necesita para crecer.',
   orden: [
     'e-commerce',
@@ -1688,28 +1688,36 @@ export const metodo = {
 };
 
 export const plataformas = {
-  etiqueta: 'Plataformas propias',
-  titulo: 'No arrancamos de cero.',
+  // Las plataformas las usa el cliente por su cuenta (Leo, 7/12/2026): se
+  // registra, la prueba 7 días gratis y sigue con una suscripción mensual.
+  etiqueta: 'Plataformas · Las usás vos',
+  titulo: 'Listas para usar. Probalas 7 días gratis.',
   texto:
-    'Tenemos tres plataformas propias funcionando todos los días. Tu proyecto se construye sobre ellas: menos espera, menos riesgo.',
+    'Cuatro plataformas para usar por tu cuenta. Te registrás, hacemos una videollamada de inducción y la probás 7 días gratis. Si te sirve, seguís con una suscripción mensual.',
   lista: [
     {
       slug: 'valtus360',
-      rubro: 'Operación completa',
+      rubro: 'Gestión integral',
       nombre: 'Valtus360',
-      texto: 'Depósito, locales, mayorista y tienda online sobre un solo stock, con caja, tesorería y permisos por rol.',
+      texto: 'Ventas, stock, compras, facturación y tesorería sobre una sola base, con todos tus canales.',
     },
     {
       slug: 'crm',
       rubro: 'Comercial con IA',
       nombre: 'ValtusCRM',
-      texto: 'Atención y venta por todos los canales, con agentes de inteligencia artificial adentro del sistema.',
+      texto: 'Agentes de inteligencia artificial que atienden, venden y cobran por WhatsApp, Instagram y Mercado Libre.',
     },
     {
       slug: 'pos',
       rubro: 'Punto de venta',
       nombre: 'ValtusPOS',
-      texto: 'Venta, caja e inventario para comercios y sucursales, listo para crecer hacia la operación completa.',
+      texto: 'Venta, facturación, stock y caja para comercios de mostrador, con uno o varios locales.',
+    },
+    {
+      slug: 'valpaq',
+      rubro: 'Última milla',
+      nombre: 'Valpaq',
+      texto: 'Envíos, rutas, choferes y liquidaciones para el reparto de tiendas online y de Mercado Libre.',
     },
   ],
   industriasTitulo: 'Industrias',
@@ -1719,6 +1727,8 @@ export const plataformas = {
     'Fabricación e importación',
     'Consumo masivo',
     'Indumentaria',
+    'Comercios de mostrador',
+    'Mensajería y última milla',
   ],
 };
 

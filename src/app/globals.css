@@ -1894,7 +1894,7 @@
   }
 
   /* ── Las plataformas: el abanico ──────────────────────────────────────
-     Tres paneles. El elegido se abre en azul; los otros quedan como franjas
+     Cuatro paneles. El elegido se abre en azul; los otros quedan como franjas
      con el nombre. En el teléfono van uno debajo del otro. */
   .abanico {
     display: flex;
@@ -1985,8 +1985,10 @@
       flex: 1 1 0;
       min-width: 0;
     }
+    /* Con cuatro paneles: el abierto pesa 12 y los tres cerrados 1 cada
+       uno, así el abierto ocupa 12/15 = 80 % del ancho. */
     .abanico-panel:has(input:checked) {
-      flex-grow: 8;
+      flex-grow: 12;
     }
     /* La franja: el "+" arriba y el nombre de costado, de abajo hacia arriba. */
     .abanico-cerrado {
@@ -2013,7 +2015,7 @@
     .abanico-abierto {
       position: absolute;
       inset: 0 auto 0 0;
-      width: calc((100cqw - 1.5rem) * 0.8);
+      width: calc((100cqw - 2.25rem) * 0.8);
     }
     .abanico-abierto .escena-ficha {
       max-width: 36rem;
