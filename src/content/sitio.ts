@@ -1019,12 +1019,12 @@ export const capacidades: {
         'Avisos en tu WhatsApp cuando algo se sale de lo normal',
         'Preguntas en castellano, contestadas con tus números',
         'Datos que llegan solos, sin planillas ni cargas a mano',
-        'El resumen del día, todas las mañanas',
+        'El resumen del día, en tu WhatsApp',
         'Rentabilidad por producto, sucursal y canal',
         'Proyección de caja con lo que entra y lo que sale',
         'Una vista para cada rol: dueño, sucursal, depósito',
         'Seguimiento en vivo de unidades y entregas',
-        'Sensores, cámaras y relevamiento con drones, en el mismo tablero',
+        'Sensores y cámaras, en el mismo tablero',
       ],
       tituloSeo: 'Dashboards y tableros de control en vivo para empresas',
       boton: 'Quiero mi tablero',
@@ -1038,7 +1038,7 @@ export const capacidades: {
         'En vivo',
         'En tu celular',
         'Avisos por WhatsApp',
-        'Resumen de cada mañana',
+        'Resumen diario',
         'Preguntale',
         'Rentabilidad',
         'Proyección de caja',
@@ -1048,11 +1048,14 @@ export const capacidades: {
         'Lo armamos nosotros',
       ],
       // Condiciones de la oferta, no resultados. No se publica cómo se cobra,
-      // la permanencia ni mínimos (Leo, 7/12/2026).
+      // la permanencia ni mínimos, ni "usuarios sin límite", ni a qué hora
+      // llega el resumen (Leo, 7/12/2026). Los drones no se nombran en ninguna
+      // parte de la web: son un proyecto a futuro. Las aplicaciones de terceros
+      // se conectan "siempre que lo permitan"; se nombran las que ya sabemos.
       cifras: [
         { numero: '1', unidad: 'pantalla', rotulo: 'Ventas, stock, caja, cobranzas y reparto de todas tus sucursales, en el mismo lugar.' },
         { numero: '0', unidad: 'planillas', rotulo: 'Los datos llegan solos desde tus sistemas. Nadie exporta, copia ni pega.' },
-        { numero: '8', unidad: 'AM', rotulo: 'A esa hora ya tenés en tu WhatsApp el resumen de ayer. Y si algo se sale de lo normal, te enterás en el momento.' },
+        { numero: '10', unidad: 'segundos', rotulo: 'Lo que tardás en saber cómo viene el día. Y si algo se sale de lo normal, te llega un aviso al WhatsApp.' },
       ],
       // El producto completo. Qué está hecho y qué falta armar está en el
       // informe (ValtusERP/reports/ValtusDashboards_producto_2026-12.md).
@@ -1073,20 +1076,20 @@ export const capacidades: {
           {
             nombre: 'Se alimenta solo y los números coinciden',
             texto:
-              'El problema de casi todos los tableros es de dónde sacan los datos: una planilla que alguien actualiza cuando puede. Nosotros conectamos tus sistemas y, antes de mostrarte un gráfico, comprobamos con vos que los números coinciden. Si el sistema de gestión es el nuestro, ya viene conectado.',
+              'El problema de casi todos los tableros es de dónde sacan los datos: una planilla que alguien actualiza cuando puede. Nosotros conectamos las aplicaciones que usás, siempre que permitan sacar sus datos, y antes de mostrarte un gráfico comprobamos con vos que los números coinciden. Si el sistema de gestión es el nuestro, ya viene conectado.',
             puntos: [
-              'Tu sistema, tu tienda, bancos, MercadoPago y publicidad',
-              'También tus planillas, si las seguís usando',
-              'El mismo número en la caja, en el banco y en el tablero',
+              'Ya conectamos Mercado Libre, MercadoPago, Meta y Google',
+              'También tu tienda online y tus planillas',
+              'El mismo número en la caja, en tu sistema y en el tablero',
             ],
             pantalla: 'dashFuentes',
           },
           {
             nombre: 'Te avisa antes de que vayas a mirar',
             texto:
-              'Un tablero que hay que acordarse de abrir termina sin que nadie lo mire. El tuyo te escribe por WhatsApp: el resumen todas las mañanas y un aviso cuando algo se sale de lo normal.',
+              'Un tablero que hay que acordarse de abrir termina sin que nadie lo mire. El tuyo te escribe por WhatsApp: el resumen del día y un aviso cuando algo se sale de lo normal.',
             puntos: [
-              'El resumen de ayer, cada mañana',
+              'El resumen del día, sin abrir nada',
               'Avisos de stock, caja, ventas y cobranzas',
               'Vos elegís qué te avisa, y a quién',
             ],
@@ -1139,11 +1142,11 @@ export const capacidades: {
           {
             nombre: 'También lo que ningún sistema registra',
             texto:
-              'Hay cosas que no pasan por una caja ni por un escáner. Las sumamos con sensores, cámaras y drones, y llegan al mismo tablero.',
+              'Hay cosas que no pasan por una caja ni por un escáner. Las sumamos con sensores y cámaras, y llegan al mismo tablero.',
             puntos: [
               'Temperatura, puertas y consumo, con sensores',
               'Cámaras que cuentan gente, filas y movimientos',
-              'Inventario del depósito con drones',
+              'Un aviso cuando algo se sale de lo normal',
             ],
             pantalla: 'dashSensores',
           },
@@ -1154,9 +1157,9 @@ export const capacidades: {
         lista: [
           // Nombres cortos: en el teléfono cada uno tiene que entrar en un renglón del mazo.
           { nombre: 'Tus preguntas', texto: 'Empezamos por lo que necesitás saber para decidir, no por los gráficos: qué mirás todos los días y de qué te enterás tarde.' },
-          { nombre: 'Tus datos', texto: 'Conectamos tus sistemas, tus bancos y tus planillas, y revisamos con vos que los números coincidan.' },
+          { nombre: 'Tus datos', texto: 'Conectamos las aplicaciones que usás y tus planillas, y revisamos con vos que los números coincidan.' },
           { nombre: 'Tu tablero', texto: 'Lo armamos con tus datos reales y lo ajustamos hasta que lo que ves sea lo que usás.' },
-          { nombre: 'Tus avisos', texto: 'Definimos qué te avisa, a quién y por dónde. Y sale el primer resumen de la mañana.' },
+          { nombre: 'Tus avisos', texto: 'Definimos qué te avisa, a quién y por dónde. Y sale el primer resumen.' },
           { nombre: 'Lo afinamos', texto: 'Tu negocio cambia y el tablero también. Lo revisamos con vos y lo vamos mejorando.' },
         ],
       },
@@ -1169,12 +1172,17 @@ export const capacidades: {
         {
           pregunta: 'Ya tengo un tablero y nadie lo mira. ¿Por qué este sería distinto?',
           respuesta:
-            'Porque no hay que abrirlo: el resumen llega todas las mañanas a tu WhatsApp y los avisos llegan cuando pasa algo. Y porque lo armamos a partir de las decisiones que tomás, no de los gráficos que se pueden hacer.',
+            'Porque no hay que abrirlo: el resumen del día llega a tu WhatsApp y los avisos llegan cuando pasa algo. Y porque lo armamos a partir de las decisiones que tomás, no de los gráficos que se pueden hacer.',
         },
         {
           pregunta: '¿Necesito tener un sistema de ustedes?',
           respuesta:
-            'No. Conectamos el sistema que tengas, tu tienda, tus bancos y tus planillas. Si además tenés nuestro sistema de gestión, el tablero ya viene conectado y los datos están al momento.',
+            'No. Conectamos las aplicaciones que ya usás, siempre que permitan sacar sus datos. Ya trabajamos con Mercado Libre, MercadoPago, Meta y Google, y sumamos tus planillas. Si además tenés nuestro sistema de gestión, el tablero ya viene conectado y los datos están al momento.',
+        },
+        {
+          pregunta: '¿Y si mi sistema no deja sacar los datos?',
+          respuesta:
+            'Te lo decimos antes de empezar. En el primer paso revisamos qué se puede conectar y qué no, y vemos con vos cómo resolverlo.',
         },
         {
           pregunta: '¿Y si hoy mis datos están desordenados?',
@@ -1212,9 +1220,9 @@ export const capacidades: {
             'Sí. Ves cada unidad y cada entrega en el mapa, con un aviso cuando algo se demora.',
         },
         {
-          pregunta: '¿Y sensores, cámaras o drones?',
+          pregunta: '¿Y sensores o cámaras?',
           respuesta:
-            'Sí, cuando la operación lo necesita: la temperatura de una cámara de frío, la gente en un local, el inventario de un depósito. Lo diseñamos a medida y llega al mismo tablero.',
+            'Sí, cuando la operación lo necesita: la temperatura de una cámara de frío, la gente en un local, un portón que quedó abierto. Lo diseñamos a medida y llega al mismo tablero.',
         },
         {
           pregunta: '¿De quién son los datos?',
@@ -1228,7 +1236,7 @@ export const capacidades: {
 export const capacidadPorSlug = (slug: string) => capacidades.lista.find((c) => c.slug === slug);
 
 export type Proyecto = {
-  clave: 'logistica' | 'ecosistema' | 'deposito';
+  clave: 'logistica' | 'ecosistema';
   sector: string;
   titulo: string;
   texto: string;
@@ -1252,13 +1260,6 @@ export const proyectos: { etiqueta: string; titulo: string; texto: string; lista
       titulo: 'Venta online, sucursales y agentes de IA en un solo sistema',
       texto:
         'Comercio electrónico, gestión interna de todas las sucursales y atención automatizada, sobre una misma base.',
-    },
-    {
-      clave: 'deposito',
-      sector: 'Depósitos',
-      titulo: 'Control de depósito con drones e infrarrojo',
-      texto:
-        'Inventario y detección de anomalías sin detener la operación ni subir a una persona a la estantería.',
     },
   ],
 };

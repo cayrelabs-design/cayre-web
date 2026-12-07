@@ -20,7 +20,6 @@ obligatoria. No son productos de ningún cliente.
 | campera.webp | unsplash.com/photos (id 1543076447-215ad9ba6923) |
 | remera-v.webp | unsplash.com/photos (id 1620799139507-2a76f79a2f4d) |
 | medida-local.webp | unsplash.com/photos (id 1729487151777-b4be9098ecbb) |
-| medida-deposito.webp | unsplash.com/photos (id 1640517526259-8e5aacbebf71) |
 | medida-logistica.webp | unsplash.com/photos (id 1492168732976-2676c584c675) |
 
 Para ver cada una: `https://images.unsplash.com/photo-<id>`.

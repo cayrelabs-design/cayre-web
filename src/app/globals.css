@@ -2076,13 +2076,10 @@
     .revista-columna {
       gap: 4.5rem;
     }
-    /* La columna izquierda arranca más abajo que la derecha, y la tercera
-       foto va corrida hacia la derecha: tres tamaños, tres alturas. */
+    /* La columna izquierda arranca más abajo que la derecha: dos tamaños,
+       dos alturas. */
     .revista-columna:first-child {
       margin-top: 7rem;
-    }
-    .revista-corrida {
-      margin-left: 30%;
     }
   }
 

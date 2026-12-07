@@ -91,8 +91,8 @@ export function DashHoy() {
 export function DashFuentes() {
   const fuentes: [ClaveDeTrazo, string, string][] = [
     ['tablero', 'Sistema de gestión', 'Ventas, stock y caja'],
-    ['ventas', 'Tienda online', 'Pedidos y visitas'],
-    ['tesoreria', 'Bancos y MercadoPago', 'Cobros y saldos'],
+    ['ventas', 'Mercado Libre', 'Ventas y preguntas'],
+    ['caja', 'MercadoPago', 'Cobros'],
     ['megafono', 'Meta y Google', 'Lo invertido'],
     ['factura', 'Tus planillas', 'Las que ya usás'],
   ];
@@ -130,7 +130,7 @@ export function DashFuentes() {
             </span>
             <p className="mt-1.5 text-[8px] text-white/55">Ventas de hoy</p>
             <b className="block text-[11.5px] leading-tight tracking-tight text-white">$ 8.412.300</b>
-            <p className="mt-1 text-[7.5px] leading-snug text-white/50">El mismo en la caja, en el banco y en tu tablero</p>
+            <p className="mt-1 text-[7.5px] leading-snug text-white/50">El mismo en la caja, en tu sistema y en tu tablero</p>
           </div>
         </div>
         <p className="mt-2.5 flex items-start gap-1.5 text-[9px] leading-snug text-white/55">
@@ -146,7 +146,7 @@ export function DashFuentes() {
   );
 }
 
-/** Los avisos: el resumen de la mañana y la alerta, en el WhatsApp del dueño. */
+/** Los avisos: el resumen del día y la alerta, en el WhatsApp del dueño. */
 export function DashAviso() {
   return (
     <Marco titulo="WhatsApp · Avisos de tu tablero">
@@ -164,7 +164,6 @@ export function DashAviso() {
               <b style={{ color }}>{valor}</b>
             </p>
           ))}
-          <p className="mt-1 text-right font-mono text-[7.5px] text-white/35">08:00</p>
         </div>
         <div
           className="mt-2 max-w-[88%] rounded-[12px] rounded-bl-[4px] px-2.5 py-2"
@@ -411,7 +410,7 @@ export function DashSensores() {
   const lecturas: [ClaveDeTrazo, string, string, string, string][] = [
     ['reloj', 'Cámara de frío', '4,2 °C', 'En rango', VERDE],
     ['candado', 'Portón del depósito', 'Abierto hace 14 min', 'Avisado', AMBAR],
-    ['stock', 'Dron · Pasillo 4', '2 posiciones no coinciden', 'Revisar', CORAL],
+    ['onda', 'Consumo eléctrico', '18 % arriba de lo normal', 'Revisar', CORAL],
   ];
   // Las personas que detecta la cámara: una fila frente a la caja.
   const personas = [58, 92, 124, 158, 190, 222];

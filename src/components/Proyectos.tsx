@@ -20,7 +20,6 @@ import { Icono } from './Icono';
 const FOTOS: Record<Proyecto['clave'], { archivo: string; ancho: number; alto: number }> = {
   ecosistema: { archivo: 'medida-local', ancho: 900, alto: 1125 },
   logistica: { archivo: 'medida-logistica', ancho: 800, alto: 1067 },
-  deposito: { archivo: 'medida-deposito', ancho: 1000, alto: 750 },
 };
 
 function Pieza({ clave, numero, forma, className = '' }: { clave: Proyecto['clave']; numero: number; forma: string; className?: string }) {
@@ -69,8 +68,7 @@ export function Proyectos() {
             <Pieza clave="ecosistema" numero={1} forma="aspect-[4/5]" />
           </div>
           <div className="revista-columna">
-            <Pieza clave="logistica" numero={2} forma="aspect-[4/3]" />
-            <Pieza clave="deposito" numero={3} forma="aspect-[4/3] lg:aspect-square" className="revista-corrida" />
+            <Pieza clave="logistica" numero={2} forma="aspect-[4/3] lg:aspect-[3/4]" />
           </div>
         </div>
       </div>
